@@ -1375,8 +1375,8 @@
   subject: nist-ai-rmf
   title_en: NIST publishes a draft 2.0 of its AI risk framework, renamed the SI RMF
   title_ja: NIST が AI リスクフレームワークの 2.0 草案を公開、名称は SI RMF に
-  summary_en: NIST released the draft Super Intelligence Risk Management Framework (SI RMF 2.0), the first update to the 2023 AI RMF 1.0, and is taking public comments until February 8, 2027.
-  summary_ja: NIST が、2023 年の AI RMF 1.0 の初の改訂となる Super Intelligence Risk Management Framework (SI RMF 2.0) の草案を公開した。パブリックコメントは 2027 年 2 月 8 日まで受け付ける。
+  summary_en: NIST released the draft Super Intelligence Risk Management Framework (SI RMF 2.0), the successor to the 2023 AI RMF 1.0, and is taking public comments until February 8, 2027.
+  summary_ja: NIST が、2023 年の AI RMF 1.0 の後継となる Super Intelligence Risk Management Framework (SI RMF 2.0) の草案を公開した。パブリックコメントは 2027 年 2 月 8 日まで受け付ける。
   context_en: NIST says the draft responds to the 2025 White House AI Action Plan, keeps the structure of 1.0 and is backward-compatible with it.
   context_ja: NIST によると、草案は 2025 年のホワイトハウスの AI Action Plan を受けたもので、1.0 の構成を保ち、後方互換性がある。
   source: https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks
