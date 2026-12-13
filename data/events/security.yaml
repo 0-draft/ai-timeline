@@ -28,7 +28,7 @@
   context_en: NIST says AI RMF 1.0 is being revised under the White House AI Action Plan. In February 2026 NIST's CAISI followed with an AI Agent Standards Initiative focused on agent identity and authorization.
   context_ja: NIST によると、AI RMF 1.0 はホワイトハウスの AI Action Plan のもとで改訂中である。2026 年 2 月には NIST の CAISI が、エージェントの ID と認可を扱う AI Agent Standards Initiative を始めた。
   source: https://www.nist.gov/itl/ai-risk-management-framework
-  evidence: Released on January 26, 2023, the Framework was developed through a consensus-driven, open, transparent, and collaborative process
+  evidence: The Framework was developed through an open and consensus-driven process that included extensive public input
   tags:
     - nist
     - standard
@@ -1368,3 +1368,20 @@
     - coding-agents
     - microsoft
     - threat-intelligence
+
+- date: 2026-12-09
+  track: security
+  kind: standard
+  subject: nist-ai-rmf
+  title_en: NIST publishes a draft 2.0 of its AI risk framework, renamed the SI RMF
+  title_ja: NIST が AI リスクフレームワークの 2.0 草案を公開、名称は SI RMF に
+  summary_en: NIST released the draft Super Intelligence Risk Management Framework (SI RMF 2.0), the first update to the 2023 AI RMF 1.0, and is taking public comments until February 8, 2027.
+  summary_ja: NIST が、2023 年の AI RMF 1.0 の初の改訂となる Super Intelligence Risk Management Framework (SI RMF 2.0) の草案を公開した。パブリックコメントは 2027 年 2 月 8 日まで受け付ける。
+  context_en: NIST says the draft responds to the White House's July 2025 AI Action Plan and to feedback from organizations using the 2023 framework.
+  context_ja: NIST によると、草案はホワイトハウスの 2025 年 7 月の AI Action Plan と、2023 年版を使ってきた組織からの意見を受けたもの。
+  source: https://www.nist.gov/itl/ai-risk-management-framework
+  evidence: revises the guidelines in response to the July 2025 White House AI Action Plan
+  tags:
+    - nist
+    - standard
+    - governance
