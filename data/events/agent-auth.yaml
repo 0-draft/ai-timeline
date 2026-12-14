@@ -1153,3 +1153,35 @@
     - delegation
     - service-accounts
     - cloud-agents
+
+- date: 2026-12-14
+  track: agent-auth
+  kind: product
+  subject: aws
+  title_en: AWS extends aws login and MCP sign-in sessions to up to 90 days
+  title_ja: AWS が aws login と MCP のサインインセッションを最長 90 日に延長
+  summary_en: AWS says Sign-In Duration, previously capped at 12 hours for the OAuth session behind aws login, can be set per IAM user or role up to 90 days. Access tokens stay short-lived, and admins can list and revoke sessions.
+  summary_ja: AWS によると、aws login の OAuth セッションは従来 12 時間が上限だったが、IAM ユーザーやロールごとに最長 90 日まで設定できる。アクセストークンは短命のままで、管理者はセッションの一覧表示と失効ができる。
+  source: https://aws.amazon.com/blogs/security/extend-aws-sign-in-duration-up-to-90-days-for-aws-cli-sdk-and-mcp/
+  evidence: Administrators can configure Sign-In Duration for individual IAM users and roles for up to 90 days
+  tags:
+    - aws
+    - oauth
+    - mcp
+    - session
+
+- date: 2026-12-09
+  track: agent-auth
+  kind: product
+  subject: google
+  title_en: Google lets AI Ultra subscribers connect their plan to third-party coding agents
+  title_ja: Google が AI Ultra の契約をサードパーティのコーディングエージェントに接続可能にする
+  summary_en: In a pilot through January 9, 2027, Google AI Ultra subscribers can sign in from Amp, OpenCode, Pi and other listed agents to use Gemini 4 models. Google says the grant is inference-only, with no access to Gmail or Drive.
+  summary_ja: 2027 年 1 月 9 日までのパイロットで、Google AI Ultra の契約者は Amp、OpenCode、Pi などの対象エージェントからサインインして Gemini 4 を使える。Google によると付与されるのは推論のみで、Gmail や Drive には触れない。
+  source: https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/
+  evidence: Connecting grants eligible apps inference-only permissions to run Gemini model requests on your Google AI Ultra plan.
+  tags:
+    - google
+    - gemini
+    - delegation
+    - coding-agents

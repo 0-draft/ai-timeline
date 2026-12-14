@@ -1385,3 +1385,21 @@
     - nist
     - standard
     - governance
+
+- date: 2026-12-14
+  track: security
+  kind: incident
+  subject: artex
+  title_en: Microsoft links DEUTZ updater supply chain attack to an agentic offensive framework
+  title_ja: Microsoft が DEUTZ の更新ツールへのサプライチェーン攻撃にエージェント型攻撃フレームワークの関与を報告
+  summary_en: Microsoft says attackers breached the update channel of DEUTZ's SerDia software and pushed credential-stealing malware to over a thousand devices at hundreds of organizations, using what it assesses as an ARTEX-derived framework.
+  summary_ja: Microsoft によると、攻撃者は DEUTZ の SerDia の更新チャネルを侵害し、数百組織の 1,000 台超にクレデンシャル窃取マルウェアを配信した。ARTEX 派生の可能性があるフレームワークが使われたと Microsoft は見ている。
+  context_en: Microsoft says the collection script was revised and re-delivered seven times in under two hours. It also says script patterns alone do not prove an agentic framework directed the operation.
+  context_ja: Microsoft によると、収集スクリプトは 2 時間足らずで 7 回改訂・再配信された。ただし同社は、スクリプトの傾向だけではエージェント型フレームワークが指揮したとは言えないとも述べている。
+  source: https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+  evidence: We observed the revision and re-delivery of the collection script seven times in under two hours
+  tags:
+    - artex
+    - supply-chain
+    - credential-theft
+    - agentic-attack
