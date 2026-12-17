@@ -1909,7 +1909,7 @@
   subject: openai
   title_en: OpenAI introduces GPT-6.3 Astra
   title_ja: OpenAI が GPT-6.3 Astra を公開
-  summary_en: OpenAI calls GPT-6.3 Astra its new flagship model. It says Astra can take in sound directly as tokens, and that ChatGPT Plus, Pro and Business usage is 3x that of GPT-6.2 Astra.
+  summary_en: OpenAI calls GPT-6.3 Astra its new flagship model. It says Astra can take in sound directly as tokens, and that ChatGPT Plus, Pro and Business usage limits are 3x those of GPT-6.2 Astra.
   summary_ja: OpenAI が新たなフラッグシップモデルとして GPT-6.3 Astra を公開。音声をトークンとして直接処理でき、ChatGPT の Plus・Pro・Business では GPT-6.2 Astra の 3 倍の利用枠になると OpenAI は述べている。
   source: https://openai.com/index/introducing-gpt-6-3-astra
   evidence: We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.
