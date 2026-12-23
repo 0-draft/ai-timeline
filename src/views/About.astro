@@ -22,7 +22,7 @@ const ja = lang === "ja";
         <>
           <p>
             ここに載っているのは、起きた日付と出典が付いた「出来事」だけです。要約や見出しは後から直せますが、出来事は消さずに積み上げます。
-            柱状図、週ごとのページ、対応表はすべてこの記録から作られます。
+            年表、週ごとのページ、対応表はすべてこの記録から作られます。
           </p>
           <p>
             どの項目にも、出典のページから一字一句そのまま写した短い引用が付いています。毎週日曜にスクリプトが元のページを取りにいき、引用がまだ載っているかを確かめます。
@@ -37,7 +37,7 @@ const ja = lang === "ja";
         <>
           <p>
             Everything here is an event with a date and a source. Titles and summaries can be rewritten later; events are not removed, only added.
-            The column, the weekly pages and the support table are all built from that one record.
+            The timeline, the weekly pages and the support table are all built from that one record.
           </p>
           <p>
             Each entry carries a short phrase copied word for word from its source. Every Sunday a script fetches the pages again and checks the phrases are still there.
@@ -52,7 +52,7 @@ const ja = lang === "ja";
     }
   </div>
 
-  <h2>{ja ? "四つの層" : "Four tracks"}</h2>
+  <h2>{ja ? "四つの分野" : "Four tracks"}</h2>
   <dl class="tracks">
     {
       TRACKS.map((tr) => (

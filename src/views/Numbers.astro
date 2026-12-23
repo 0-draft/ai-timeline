@@ -59,7 +59,7 @@ function fmtValue(v: number, unit: string): string {
             <h2>{s.title[lang]}</h2>
             <p class="src">{s.sourceName}</p>
           </figcaption>
-          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${s.title[lang]}: ${s.points.map((p) => `${p.date} ${fmtValue(p.value, s.unit)}`).join(", ")}`}>
+          <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`${s.title[lang]}: ${s.points.map((p) => `${p.date} ${fmtValue(p.value, s.unit)}`).join(", ")}`}>
             <line x1={PAD.l} x2={W - PAD.r} y1={g.base} y2={g.base} class="axis" />
             <path d={g.d} class="line" />
             <text x={first.cx} y={g.base + 15} class="yr" text-anchor="start">{g.firstYear}</text>
@@ -178,6 +178,11 @@ function fmtValue(v: number, unit: string): string {
   }
 
   .val {
+    /* The line may run under the first label. */
+    stroke: var(--paper);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    paint-order: stroke;
     font-size: 12px;
     fill: var(--ink-soft);
     font-variant-numeric: tabular-nums;

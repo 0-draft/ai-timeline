@@ -103,7 +103,8 @@ const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.githu
     justify-content: space-between;
     gap: 0.75rem 2rem;
     padding-block: 1.25rem 1rem;
-    border-bottom: 1px solid var(--rule);
+    /* Drawn inside the gutter, so it lines up with the rules in the page. */
+    background: linear-gradient(var(--rule), var(--rule)) bottom / calc(100% - 2 * var(--gutter)) 1px no-repeat;
   }
 
   .brand {
@@ -162,7 +163,7 @@ const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.githu
   .foot {
     margin-top: 5rem;
     padding-block: 1.5rem 3rem;
-    border-top: 1px solid var(--rule);
+    background: linear-gradient(var(--rule), var(--rule)) top / calc(100% - 2 * var(--gutter)) 1px no-repeat;
     color: var(--ink-soft);
     font-size: 0.875rem;
     display: grid;

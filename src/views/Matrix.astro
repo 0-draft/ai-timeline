@@ -49,7 +49,9 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
 <section class="wrap scrub" aria-label={lang === "ja" ? "日付" : "Date"}>
   <div class="when">
     <output id="when" for="month">{monthLabel(months.at(-1)!)}</output>
-    <span class="count"><output id="count">{counts.at(-1)}</output> / {cells.length}</span>
+    <span class="count">
+      {lang === "ja" ? `記録済みの対応 ${cells.length} 件のうち ` : ""}<output id="count">{counts.at(-1)}</output>{lang === "ja" ? " 件" : ` of the ${cells.length} supported features on record`}
+    </span>
   </div>
   <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" class="steps" role="img" aria-label={t.cellsFilled}>
     <path d={area} class="area" />
@@ -74,7 +76,13 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
 </section>
 
 <section class="wrap">
-  <div class="scroll">
+  <p class="legend">
+    <span><span class="key on" aria-hidden="true"></span>{lang === "ja" ? "対応（出典あり）" : "Supported, with source"}</span>
+    <span><span class="key observed" aria-hidden="true"></span>{lang === "ja" ? "その時点で対応を確認（初出日は不明）" : "Confirmed by that date; first release unknown"}</span>
+    <span><span class="key off" aria-hidden="true"></span>{lang === "ja" ? "選んだ月にはまだ対応していない" : "Not yet supported in the chosen month"}</span>
+    <span><span class="key unknown" aria-hidden="true">?</span>{lang === "ja" ? "出典が見つかっていない" : "No source found"}</span>
+  </p>
+  <div class="scroll" role="region" tabindex="0" aria-label={lang === "ja" ? "対応表（横にスクロールできます）" : "Support table, scrolls sideways"}>
     <table class="grid">
       <thead>
         <tr>
@@ -129,12 +137,6 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
       </tbody>
     </table>
   </div>
-  <p class="legend">
-    <span class="key on"></span>{lang === "ja" ? "対応（出典あり）" : "Supported, with source"}
-    <span class="key observed"></span>{lang === "ja" ? "その時点で対応を確認（初出日は不明）" : "Confirmed by that date; first release unknown"}
-    <span class="key off"></span>{lang === "ja" ? "選んだ月にはまだ対応していない" : "Not yet supported in the chosen month"}
-    <span class="key unknown"></span>{lang === "ja" ? "出典が見つかっていない" : "No source found"}
-  </p>
 </section>
 
 <script>
@@ -174,7 +176,7 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
   td.unknown {
     text-align: center;
     color: var(--ink-soft);
-    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
     font-size: 0.75rem;
   }
 
@@ -203,11 +205,13 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
 
   .when {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 1rem;
+    gap: 0 1rem;
   }
 
   #when {
+    white-space: nowrap;
     font-size: clamp(1.75rem, 4vw, 2.75rem);
     font-weight: 800;
     font-stretch: 100%;
@@ -271,6 +275,8 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
   }
 
   .scroll {
+    /* Positioned, so the visually hidden labels in the cells are clipped with it. */
+    position: relative;
     overflow-x: auto;
   }
 
@@ -310,8 +316,12 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
     margin-top: 0.2rem;
   }
 
-  tbody th {
-    white-space: nowrap;
+  .grid th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 13rem;
+    background: var(--paper);
   }
 
   .client {
@@ -358,12 +368,18 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
     background: transparent;
   }
 
+  .legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   .legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem 0.5rem;
-    margin-top: 1rem;
+    gap: 0.4rem 1.3rem;
+    margin-bottom: 1.25rem;
     font-size: 0.8125rem;
     color: var(--ink-soft);
   }
@@ -372,11 +388,6 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
     width: 1rem;
     height: 0.8rem;
     border: 1px solid var(--rule);
-    margin-left: 0.8rem;
-  }
-
-  .key:first-child {
-    margin-left: 0;
   }
 
   .key.on {
@@ -390,5 +401,23 @@ const monthLabel = (ym: string) => fmtDate(`${ym}-01`, lang, "month");
 
   .key.off {
     background: repeating-linear-gradient(135deg, transparent 0 3px, var(--rule) 3px 4px);
+  }
+
+  .key.unknown {
+    border: 0;
+    height: auto;
+    text-align: center;
+  }
+
+  @media (max-width: 44rem) {
+    .grid {
+      min-width: 60rem;
+    }
+    .grid th:first-child {
+      width: 7.5rem;
+    }
+    .client {
+      line-height: 1.25;
+    }
   }
 </style>
