@@ -1410,8 +1410,8 @@
   subject: google
   title_en: Google DeepMind describes a security oversight agent for autonomous AI agents
   title_ja: Google DeepMind が自律エージェント向けのセキュリティ監視エージェントを説明
-  summary_en: Google DeepMind says its oversight agent checks agent actions before they run, mostly with code rules and selective AI calls. It reports 4x fewer successful attacks than an AI-only monitor, and has begun rolling out in Antigravity and the Gemini app.
-  summary_ja: Google DeepMind によると、監視エージェントはエージェントの行動を実行前に検査し、判断の大半をコードで行い AI は選択的に使う。AI のみの監視より攻撃成功が 4 分の 1 になったとし、Antigravity と Gemini アプリで展開を始めた。
+  summary_en: Google DeepMind says its oversight agent checks agent actions before they run, mostly with code rules and selective AI calls. In its own adversarial test, 4x fewer attacks got through than with an AI-only monitor. An initial rollout has begun in Antigravity and the Gemini app.
+  summary_ja: Google DeepMind によると、監視エージェントはエージェントの行動を実行前に検査し、判断の大半をコードで行い AI は選択的に使う。自社の攻撃テストでは、成功した攻撃が AI のみの監視の 4 分の 1 だった。Antigravity と Gemini アプリで初期展開を始めた。
   source: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
   evidence: It already protects tens of millions of live internal developer actions at Google
   tags:
@@ -1426,8 +1426,8 @@
   subject: anthropic
   title_en: "Anthropic reports early OSS Scanner results: 594 projects, 21,337 issues patched"
   title_ja: Anthropic が OSS Scanner の初期結果を公表、594 プロジェクトで 21,337 件が修正
-  summary_en: Anthropic says 594 projects enrolled in OSS Scanner since October and maintainers patched 21,337 reported issues. It reports a 35% patch rate for high and critical reports, and adds GitHub Security Advisories reporting.
-  summary_ja: Anthropic によると、10 月以降 594 プロジェクトが OSS Scanner に参加し、メンテナが報告された 21,337 件を修正した。高・重大報告の修正率は 35% で、GitHub Security Advisories 経由の報告も追加した。
+  summary_en: Anthropic says 594 projects enrolled in OSS Scanner since October and maintainers patched 21,337 reported issues. They have patched 36% of the scanner's high and critical reports. Projects can now opt in to findings as private GitHub security advisories.
+  summary_ja: Anthropic によると、10 月以降 594 プロジェクトが OSS Scanner に参加し、メンテナが報告された 21,337 件を修正した。スキャナーによる高・重大報告の修正率は 36%。希望するプロジェクトは、GitHub の非公開セキュリティアドバイザリで報告を受け取れるようになった。
   source: https://www.anthropic.com/research/oss-scanner-dec-2026
   evidence: Since then, 594 projects have enrolled, and their maintainers have patched 21,337 scanner-reported issues.
   tags:
@@ -1442,8 +1442,8 @@
   subject: anthropic
   title_en: Anthropic disrupts a deceptive recruitment operation that used Claude
   title_ja: Anthropic が Claude を使った欺瞞的な兵員募集作戦を阻止
-  summary_en: Anthropic says it banned at least 12 accounts used by a Moscow software company to run recruitment for Russia's war, using Claude for back-office software and scripts. Anthropic, OpenAI and Meta each acted on the operation.
-  summary_ja: Anthropic によると、モスクワのソフトウェア企業が Claude をバックオフィス用ソフトや勧誘台本の作成に使っていた少なくとも 12 アカウントを停止した。Anthropic、OpenAI、Meta がそれぞれ対応した。
+  summary_en: Anthropic says a Moscow software company ran recruitment of foreign nationals for Russia's war through at least 12 accounts, using Claude for back-office software and scripts. Anthropic, OpenAI and Meta each banned or suspended the accounts involved on their services.
+  summary_ja: Anthropic によると、モスクワのソフトウェア企業が少なくとも 12 アカウントを使い、ロシアの戦争に外国人を勧誘していた。Claude は事務用ソフトや勧誘台本の作成に使われた。Anthropic、OpenAI、Meta がそれぞれ関係アカウントを停止した。
   source: https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
   evidence: it was one of at least 12 accounts being used in a larger operation to recruit foreign nationals
   tags:
@@ -1457,8 +1457,8 @@
   subject: aws
   title_en: AWS describes agentic offensive frameworks such as ARTEX in routine use by attackers
   title_ja: AWS が ARTEX など攻撃用エージェントフレームワークの日常的な利用を解説
-  summary_en: AWS says agentic offensive frameworks moved from prototypes to routine tooling in late 2026, citing CrowdStrike's 91-fold rise in AI-assisted intrusions. It advises closing exposed keys and over-privileged identities.
-  summary_ja: AWS は、2026 年後半に攻撃用エージェントフレームワークが試作段階から日常的な道具になったと述べ、CrowdStrike の AI 支援侵入 91 倍増を引く。露出した鍵や過剰権限の ID を塞ぐことを勧める。
+  summary_en: AWS says agentic offensive frameworks moved from prototypes to routine tooling in late 2026, and cites CrowdStrike's count of a 91-fold rise in AI-assisted intrusions between July and November. It advises closing exposed keys and over-privileged identities.
+  summary_ja: AWS は、2026 年後半に攻撃用エージェントフレームワークが試作段階から日常的な道具になったと述べ、CrowdStrike の集計では AI を使った侵入が 7 月から 11 月で 91 倍に増えたと紹介している。露出した鍵や過剰権限の ID を塞ぐことを勧める。
   source: https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/
   evidence: In the second half of 2026, agentic offensive frameworks moved from research prototypes to routine tooling for criminals and state-linked actors.
   tags:
