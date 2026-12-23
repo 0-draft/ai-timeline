@@ -6,8 +6,8 @@ A dated record of AI products, how people use them, their security incidents, an
 
 ## What the site shows
 
-- **Column**: every entry, by quarter and by track. Newest at the top, and a band gets thicker when more happened that quarter. Click an entry to see its summary and quote.
-- **Client support**: which AI clients can use remote MCP servers, OAuth, DCR, CIMD and so on, and since when. Drag the date slider to watch support spread.
+- **Timeline**: every entry, by quarter and by track. Newest at the top, and a quarter gets taller when more happened in it. Click an entry to see its summary and quote.
+- **MCP client support**: which AI clients can use remote MCP servers, OAuth, DCR, CIMD and so on, and since when. Drag the date slider to watch support spread.
 - **Numbers**: published figures over time (ChatGPT weekly users, developer survey results, MCP SDK downloads and others), each point linked to its page.
 - **Weekly**: one page per week with everything recorded that week.
 - **Entry pages**: one page per entry with its summary, why it matters, the quote and what kind of page it came from, related entries, and what happened elsewhere the same days.
@@ -79,7 +79,7 @@ Append to `data/events/<track>.yaml`:
 data/events/       one YAML file per track
 data/series.yaml   numeric series for /numbers/
 data/matrix.yaml   client support table for /matrix/
-data/notes.yaml    margin notes on the column, one per quarter at most
+data/notes.yaml    margin notes on the timeline, one per quarter at most
 data/sources.yaml  feeds the weekly collector reads
 scripts/           validate, verify, collect, and the weekly draft step
 scripts/mark.mjs   redraws the wordmark and favicon from Source Serif 4 (not part of the build)

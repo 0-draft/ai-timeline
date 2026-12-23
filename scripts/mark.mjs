@@ -1,8 +1,9 @@
 // Draws the wordmark (src/assets/mark.svg) and the favicon (public/favicon.svg)
 // as outlines from Source Serif 4 Bold, so neither depends on a web font.
 //
-// The idea: "AI" is set whole; "timeline" is cut once across the x-height and
-// the lower half is slipped sideways, like beds offset along a fault.
+// The wordmark is set whole: with the cut below it read as struck-through text.
+// The favicon's "t" is cut once across the x-height and the lower half slipped
+// sideways, like beds offset along a fault.
 //
 // Not part of the build. To redraw:
 //   npm i --no-save opentype.js @fontsource/source-serif-4
@@ -57,7 +58,7 @@ const w = layout("AI timeline", true);
 const vb = `0 ${(-cap - 2).toFixed(1)} ${(w.width + 4).toFixed(1)} ${(cap + 2).toFixed(1)}`;
 writeFileSync(
   new URL("../src/assets/mark.svg", import.meta.url),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="AI timeline"><g fill="currentColor"><path d="${w.solid}"/>${faulted("f", w.cut, w.splitX - 2, w.width, 0.4, 0.48, 4)}</g></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="AI timeline"><g fill="currentColor"><path d="${w.solid}${w.cut}"/></g></svg>`,
 );
 
 // Favicon: the "t" alone, on the paper colour

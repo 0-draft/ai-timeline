@@ -1,6 +1,7 @@
 ---
 import { topics } from "../lib/graph.ts";
 import { UI, href, fmtDate, type Lang } from "../lib/i18n.ts";
+import TrackKey from "../components/TrackKey.astro";
 import Strip from "../components/Strip.astro";
 
 interface Props {
@@ -14,6 +15,7 @@ const list = topics();
 <section class="wrap intro">
   <h1>{t.topics}</h1>
   <p class="lead">{t.topicsLead}</p>
+  <TrackKey lang={lang} />
 </section>
 
 <section class="wrap">
@@ -71,7 +73,7 @@ const list = topics();
   }
   .tag {
     grid-area: tag;
-    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
     font-weight: 600;
   }
   .n {

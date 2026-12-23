@@ -6,6 +6,7 @@ import { host, SOURCE_KIND_LABEL } from "../lib/source.ts";
 import Drawer from "../components/Drawer.astro";
 import EntryCard from "../components/EntryCard.astro";
 import Strip from "../components/Strip.astro";
+import TrackKey from "../components/TrackKey.astro";
 
 interface Props {
   lang: Lang;
@@ -30,14 +31,33 @@ const counts = Object.fromEntries(TRACKS.map((tr) => [tr, events.filter((e) => e
 const newest = [...events].sort((a, b) => b.date.localeCompare(a.date));
 const latest = newest.slice(0, 6);
 const latestWeek = isoWeek(newest[0].date);
-const hosts = new Set(events.map((e) => host(e.source))).size;
-const seriesPoints = series.reduce((n, s) => n + s.points.length, 0);
-const stats = [
-  [events.length, lang === "ja" ? "件の出来事" : "dated entries"],
-  [hosts, lang === "ja" ? "の出典サイト" : "source sites"],
-  [matrix.cells.length, lang === "ja" ? "の対応表セル" : "support-table cells"],
-  [seriesPoints, lang === "ja" ? "の数値" : "published figures"],
-] as const;
+// The other ways into the same record, each by the question it answers.
+const ways = [
+  {
+    href: "matrix/",
+    title: { en: "Which AI clients support MCP, and how do they sign in?", ja: "どの AI クライアントが MCP に対応し、どうサインインするか" },
+    text: {
+      en: `${matrix.clients.length} clients and ${matrix.capabilities.length} features in one table, with the month each was supported.`,
+      ja: `${matrix.clients.length} のクライアントと ${matrix.capabilities.length} の機能を、対応した月とともに一つの表に。`,
+    },
+  },
+  {
+    href: "numbers/",
+    title: { en: "How many people use it?", ja: "どれくらいの人が使っているか" },
+    text: {
+      en: `${series.length} published figures charted over time, from ChatGPT users to developer surveys.`,
+      ja: `ChatGPT の利用者数から開発者調査まで、公表された ${series.length} 種類の数字の推移。`,
+    },
+  },
+  {
+    href: "topics/",
+    title: { en: "What happened with one subject?", ja: "一つの話題で何が起きてきたか" },
+    text: {
+      en: "Every entry on MCP, prompt injection, OAuth or any other tag, on one page each.",
+      ja: "MCP、プロンプトインジェクション、OAuth など、タグごとに全項目を 1 ページに。",
+    },
+  },
+];
 
 const payload = Object.fromEntries(
   events.map((e) => [
@@ -71,24 +91,29 @@ const payload = Object.fromEntries(
   </div>
   <figure class="profile">
     <Strip events={events} lang={lang} height={96} labels />
-    <figcaption class="kicker">{lang === "ja" ? "四半期ごとの件数。色は層。" : "Entries per quarter, coloured by track."}</figcaption>
+    <figcaption>
+      <p>{lang === "ja" ? `四半期ごとの件数（全 ${events.length} 件）` : `Entries per quarter, ${events.length} in all`}</p>
+      <TrackKey lang={lang} />
+    </figcaption>
   </figure>
-  <dl class="stats">
-    {
-      stats.map(([n, label]) => (
-        <div>
-          <dt class="num">{n.toLocaleString("en")}</dt>
-          <dd>{label}</dd>
-        </div>
-      ))
-    }
-  </dl>
+  <nav class="ways" aria-label={lang === "ja" ? "知りたいことから探す" : "Start from a question"}>
+    <ul>
+      {
+        ways.map((w) => (
+          <li>
+            <a href={href(lang, w.href)}>{w.title[lang]}</a>
+            <p>{w.text[lang]}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </section>
 
 <section class="wrap latest" aria-labelledby="latest-h">
   <header>
     <h2 id="latest-h">{lang === "ja" ? "最近の記録" : "Recently recorded"}</h2>
-    <a href={href(lang, `weeks/${latestWeek}/`)}>{fmtWeek(latestWeek, lang)} →</a>
+    <a href={href(lang, `weeks/${latestWeek}/`)}>{lang === "ja" ? `${fmtWeek(latestWeek, lang)}をすべて見る` : `All of week ${Number(latestWeek.split("-W")[1])}`}</a>
   </header>
   <div class="cards">
     {latest.map((e) => <EntryCard event={e} lang={lang} />)}
@@ -96,7 +121,7 @@ const payload = Object.fromEntries(
 </section>
 
 <div class="wrap tools">
-  <div class="legend" role="group" aria-label={lang === "ja" ? "表示する層" : "Tracks to show"}>
+  <div class="legend" role="group" aria-label={lang === "ja" ? "表示する分野" : "Tracks to show"}>
     {
       TRACKS.map((tr) => (
         <button type="button" class="chip" data-track={tr} aria-pressed="true">
@@ -116,11 +141,16 @@ const payload = Object.fromEntries(
     />
     <output id="hits" class="kicker" aria-live="polite"></output>
   </label>
-  <p class="hint">{t.newestTop}</p>
+  <p class="hint">
+    {t.newestTop}
+    <span class="phone">
+      {lang === "ja" ? "帯を押すと内容が開きます。見出しで読むなら" : " Tap a bar to open its entry. To read titles instead, go "}<a href={href(lang, "weeks/")}>{lang === "ja" ? "週ごとの一覧" : "week by week"}</a>{lang === "ja" ? "へ。" : "."}
+    </span>
+  </p>
 </div>
 
 <div class="wrap">
-  <div class="column" role="table" aria-label={lang === "ja" ? "四半期ごとの柱状図" : "Column by quarter"}>
+  <div class="column" role="table" aria-label={lang === "ja" ? "四半期ごとの年表" : "Timeline by quarter"}>
     <div class="row head" role="row">
       <span role="columnheader" class="qcol"><span class="visually-hidden">{lang === "ja" ? "四半期" : "Quarter"}</span></span>
       {
@@ -228,8 +258,42 @@ const payload = Object.fromEntries(
     gap: 0.35rem;
   }
 
-  .stats {
+  .profile figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 1.5rem;
+    margin-top: 0.3rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .ways {
     grid-column: 1 / -1;
+    margin-top: 1.25rem;
+  }
+
+  .ways ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem 2.5rem;
+  }
+
+  .ways a {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .ways p {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+    max-width: 44ch;
   }
 
   @media (max-width: 56rem) {
@@ -243,39 +307,13 @@ const payload = Object.fromEntries(
     font-weight: 800;
     letter-spacing: -0.02em;
     max-width: 22ch;
+    text-wrap: balance;
   }
 
   :lang(ja) h1 {
     font-size: clamp(1.8rem, 4vw, 3rem);
     letter-spacing: 0;
     line-height: 1.3;
-  }
-
-  .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2.5rem;
-    margin: 0.6rem 0 0;
-  }
-
-  .stats div {
-    display: grid;
-    gap: 0.05rem;
-    border-top: 2px solid var(--ink);
-    padding-top: 0.35rem;
-    min-width: 7.5rem;
-  }
-
-  .stats dt {
-    font-size: 1.75rem;
-    font-weight: 600;
-    line-height: 1.1;
-  }
-
-  .stats dd {
-    margin: 0;
-    font-size: 0.8125rem;
-    color: var(--ink-soft);
   }
 
   .latest {
@@ -289,7 +327,12 @@ const payload = Object.fromEntries(
     gap: 1rem;
     border-bottom: 2px solid var(--ink);
     padding-bottom: 0.35rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* The heading's rule already closes off the first row. */
+  .latest .cards > :global(.card) {
+    border-top: 0;
   }
 
   .latest h2 {
@@ -304,7 +347,7 @@ const payload = Object.fromEntries(
   .latest .cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    gap: 0.4rem 2rem;
+    gap: 0.4rem 2.5rem;
   }
 
   .tools {
@@ -362,6 +405,10 @@ const payload = Object.fromEntries(
     grid-column: 1 / -1;
     color: var(--ink-soft);
     font-size: 0.875rem;
+  }
+
+  .phone {
+    display: none;
   }
 
   .find {
@@ -491,7 +538,6 @@ const payload = Object.fromEntries(
     display: block;
     text-decoration: none;
     background: color-mix(in oklab, var(--c) 24%, var(--paper));
-    border-left: 4px solid var(--c);
     padding: 0.18rem 0.4rem 0.2rem;
     font-size: 0.8125rem;
     font-stretch: 78%;
@@ -563,10 +609,13 @@ const payload = Object.fromEntries(
     .lanehead small {
       display: none;
     }
+    .phone {
+      display: inline;
+    }
     .bed {
-      height: 0.6rem;
+      /* With the gap, 24px from one bar to the next: the least a finger can pick out. */
+      height: 1.35rem;
       padding: 0;
-      border-left-width: 0;
       background: var(--c);
     }
     .bed-title {

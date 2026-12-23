@@ -2,6 +2,7 @@
 import { TRACKS, weekRange } from "../lib/data.ts";
 import { weeks } from "../lib/weeks.ts";
 import { UI, TRACK_LABEL, href, fmtWeek, fmtDate, type Lang } from "../lib/i18n.ts";
+import TrackKey from "../components/TrackKey.astro";
 
 interface Props {
   lang: Lang;
@@ -15,6 +16,7 @@ const years = [...new Set(all.map((w) => w.week.slice(0, 4)))];
 <section class="wrap intro">
   <h1>{t.nav.weeks}</h1>
   <p class="lead">{t.weeksLead}</p>
+  <TrackKey lang={lang} cells />
 </section>
 
 <section class="wrap">

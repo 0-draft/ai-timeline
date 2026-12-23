@@ -1,0 +1,43 @@
+---
+// Which colour is which track. Shown wherever a chart uses the colours without naming them.
+import { TRACKS } from "../lib/data.ts";
+import { TRACK_LABEL, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+  /** Also explain the hollow mark that stands for a change in the client support table. */
+  cells?: boolean;
+}
+const { lang, cells = false } = Astro.props;
+---
+
+<ul class="trackkey" aria-label={lang === "ja" ? "色と分野" : "What the colours mean"}>
+  {TRACKS.map((tr) => <li data-track={tr}>{TRACK_LABEL[tr][lang]}</li>)}
+  {cells && <li class="cell">{lang === "ja" ? "MCP クライアント対応表の更新" : "Change in MCP client support"}</li>}
+</ul>
+
+<style>
+  .trackkey {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  li::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--c);
+  }
+  .cell::before {
+    border: 2px solid var(--auth);
+  }
+</style>

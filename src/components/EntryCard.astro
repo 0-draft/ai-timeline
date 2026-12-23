@@ -34,7 +34,7 @@ const kind = e.sourceKind;
         <blockquote class={e.evidence ? "" : "missing"}>{e.evidence ?? t.unverified}</blockquote>
         <p class="src">
           <a href={e.source} rel="noopener" target="_blank">{host(e.source)}</a>
-          <span> · {SOURCE_KIND_LABEL[kind][lang]}</span>
+          <span>({SOURCE_KIND_LABEL[kind][lang]})</span>
         </p>
       </>
     )
@@ -44,13 +44,15 @@ const kind = e.sourceKind;
 <style>
   .card {
     display: grid;
+    align-content: start;
     gap: 0.3rem;
-    padding: 0.7rem 0 0.8rem 0.9rem;
-    border-left: 3px solid var(--c);
+    padding: 0.7rem 0 0.8rem;
+    border-top: 1px solid var(--rule);
     scroll-margin-top: 1.5rem;
   }
   .card:target {
     background: color-mix(in oklab, var(--c) 14%, var(--paper));
+    box-shadow: 0 0 0 0.6rem color-mix(in oklab, var(--c) 14%, var(--paper));
   }
   .kicker {
     display: flex;
@@ -58,8 +60,17 @@ const kind = e.sourceKind;
     gap: 0.15rem 0.7rem;
   }
   .tr {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
     color: var(--ink);
     font-weight: 600;
+  }
+  .tr::before {
+    content: "";
+    width: 0.7rem;
+    height: 0.7rem;
+    background: var(--c);
   }
   .cve {
     color: var(--ink);
