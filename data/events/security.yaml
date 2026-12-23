@@ -1307,7 +1307,7 @@
   context_en: Microsoft says GitHub user Autumn-27 published ARTEX in July 2026 with a Chinese interface and removed it in October, but forks keep spreading. Four days earlier, Amazon reported a China-nexus actor running Cairn, another open-source pentest agent framework.
   context_ja: Microsoft によると、ARTEX は 2026 年 7 月に GitHub ユーザー Autumn-27 が中国語の UI で公開し、10 月に削除したが、フォークが広がり続けている。4 日前には Amazon が、中国系の攻撃者が別のオープンソースのペンテスト用エージェント Cairn を動かしていたと報告した。
   source: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
-  evidence: the AI-powered penetration testing framework ARTEX has been abused by many threat actors
+  evidence: the agentic offensive framework (AOF) ARTEX has been abused by many threat actors
   tags:
     - artex
     - threat-intelligence
