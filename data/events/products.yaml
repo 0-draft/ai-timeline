@@ -1917,3 +1917,21 @@
     - gpt-6
     - astra
     - multimodal
+
+- date: 2026-12-17
+  track: products
+  kind: protocol
+  subject: mcp-spec
+  title_en: Swift SDK for MCP reaches Tier 1 with 1.0 release
+  title_ja: MCP の Swift SDK が 1.0 とともに Tier 1 に到達
+  summary_en: The official Swift SDK is now a Tier 1 MCP SDK, with 1.0.0 supporting the 2026-07-28 spec, including OAuth 2.1 with CIMD and DCR, and Enterprise-Managed Authorization.
+  summary_ja: 公式 Swift SDK が Tier 1 となり、1.0.0 が 2026-07-28 版仕様に対応。CIMD・DCR 対応の OAuth 2.1 と Enterprise-Managed Authorization も含む。
+  context_en: It joins the TypeScript, Python, C#, Go, Rust and Ruby SDKs at Tier 1. The post says the SDK is maintained in collaboration with Apple.
+  context_ja: TypeScript、Python、C#、Go、Rust、Ruby の各 SDK と並ぶ Tier 1 となった。記事によると Apple と協力して保守している。
+  source: https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/
+  evidence: The official Swift SDK for the Model Context Protocol is now a Tier 1 SDK
+  tags:
+    - mcp
+    - sdk
+    - swift
+    - oauth

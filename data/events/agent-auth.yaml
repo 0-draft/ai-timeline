@@ -1185,3 +1185,19 @@
     - gemini
     - delegation
     - coding-agents
+
+- date: 2026-12-22
+  track: agent-auth
+  kind: product
+  subject: auth0
+  title_en: Auth0 releases MCP SDKs in early release for JavaScript, FastMCP and Python
+  title_ja: Auth0 が JavaScript・FastMCP・Python 向け MCP SDK を早期リリース
+  summary_en: Auth0 says its MCP SDKs verify tokens, publish protected resource metadata and exchange the caller's token for one that works only on a downstream API and still identifies that user.
+  summary_ja: Auth0 によると、MCP SDK はトークン検証と保護リソースメタデータの公開に加え、呼び出し元のトークンを下流 API 専用かつ同じユーザーを示すトークンに交換する。
+  source: https://auth0.com/blog/secure-mcp-server-auth0-mc-sdks/
+  evidence: The Auth0 MCP SDKs—now in early release for JavaScript, FastMCP, and Python
+  tags:
+    - auth0
+    - mcp
+    - token-exchange
+    - delegation
