@@ -47,6 +47,16 @@ const canonical = new URL(href(lang, path), Astro.site ?? "https://0-draft.githu
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description ?? t.tagline} />
     <meta name="theme-color" content="#e4e8e2" />
+    <!-- page views, counted without cookies; the host is in the path because every site shares one GoatCounter account -->
+    <script is:inline>
+      window.goatcounter = { path: (p) => location.host + p };
+    </script>
+    <script
+      is:inline
+      async
+      data-goatcounter="https://kanywst.goatcounter.com/count"
+      src="https://gc.zgo.at/count.js"
+    ></script>
   </head>
   <body>
     <header class="masthead wrap">
