@@ -105,12 +105,12 @@
       date_precision: year
       value: 18
       source: https://www.pewresearch.org/chart/the-share-of-americans-who-say-they-use-chatgpt-has-more-than-doubled-since-2023/
-      evidence: "% of U.S. adults who say they ever use ChatGPT Year Percent 2023 18% 2024 23% 2025 34% 2026 44%"
+      evidence: "The share of Americans who say they use ChatGPT has more than doubled since 2023 Year Percent 2023 18% 2024 23% 2025 34% 2026 44%"
     - date: 2024-01-01
       date_precision: year
       value: 23
       source: https://www.pewresearch.org/chart/the-share-of-americans-who-say-they-use-chatgpt-has-more-than-doubled-since-2023/
-      evidence: "% of U.S. adults who say they ever use ChatGPT Year Percent 2023 18% 2024 23% 2025 34% 2026 44%"
+      evidence: "The share of Americans who say they use ChatGPT has more than doubled since 2023 Year Percent 2023 18% 2024 23% 2025 34% 2026 44%"
     - date: 2025-01-01
       date_precision: year
       value: 34
