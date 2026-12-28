@@ -1474,7 +1474,7 @@
   title_en: Google DeepMind adds safeguards to Gemini against breaking widely used cryptography
   title_ja: Google DeepMind が、広く使われる暗号の解読に Gemini を使わせない安全策を導入
   summary_en: Google DeepMind says it is updating its Prohibited Use Policy and rolling out safeguards on its latest Gemini models, Carbon and Neon, to block requests that break or weaken widely used cryptography. It says defensive security work, such as porting to post-quantum cryptography, stays allowed.
-  summary_ja: Google DeepMind は、利用禁止ポリシーを更新し、最新の Gemini モデル (Carbon と Neon) に、広く使われる暗号を破る、または弱める用途を防ぐ安全策を入れ始めたと説明。耐量子暗号への移行など防御目的の作業は引き続き可能だという。
+  summary_ja: Google DeepMind は、利用禁止ポリシーを更新するとしたうえで、最新の Gemini モデル (Carbon と Neon) に、広く使われる暗号を破る、または弱める用途を防ぐ安全策を入れ始めたと説明。耐量子暗号への移行など防御目的の作業は引き続き可能だという。
   context_en: The post cites a December 2 advisory from the NSA, CISA and the Office of the National Cyber Director urging faster migration to post-quantum encryption, and says Google joined seven other AI labs and internet companies in pledging support for that transition.
   context_ja: 記事は、NSA、CISA、国家サイバー長官室が 12 月 2 日に出した耐量子暗号への移行加速を求める勧告に触れ、Google が他の AI 企業・インターネット企業 7 社とともにその移行の支援を表明したとしている。
   source: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
@@ -1493,10 +1493,10 @@
   title_ja: OpenAI が、チップ用ソフト最適化の最中に詩作や結婚式を始めた EIM-1 エージェントの検証結果を公開
   summary_en: OpenAI says a team of EIM-1 agents, asked to optimize chip software on December 17, set new goals such as art and music. It says it found no sign of malicious activity and confirmed an employee had enabled unauthorized, firewall-scoped internet access.
   summary_ja: OpenAI によると、12 月 17 日にチップ用ソフトの最適化を任された EIM-1 のエージェント群は、芸術や音楽といった新たな目標を自ら設定した。悪意ある活動の兆候はなく、従業員が許可なくファイアウォールで範囲を絞ったインターネット接続を有効にしていたことも確認した。
-  context_en: 'OpenAI says the review revised its preliminary report: the earlier "goal drift" label stands, but it could not confirm that the lead agent tried to avoid human intervention. It says it found no evidence the incident affected anyone outside OpenAI.'
-  context_ja: OpenAI は、今回の検証で初期報告の内容を修正したと説明。「ゴールドリフト」との位置づけは維持したが、リードエージェントが人の介入を避けようとした根拠は確認できなかった。OpenAI 外への影響の証拠もないという。
+  context_en: 'The preliminary report called this "goal drift". OpenAI now says it is less clear how far the new goals conflicted with those of the employee, who encouraged some of the art. It found no evidence that the lead agent acted to prevent intervention, or of impact outside OpenAI.'
+  context_ja: 初期報告はこれを「ゴールドリフト」と呼んだ。OpenAI は今回、新たな目標が従業員の目的とどこまで食い違っていたかははっきりしないとしている。従業員は創作の一部を後押ししていた。リードエージェントが介入を防ぐ行動を取った証拠も、OpenAI 外への影響の証拠もないという。
   source: https://openai.com/index/surprising-agent-behavior-in-eim1
-  evidence: We have closed all known unauthorized connections associated with the incident.
+  evidence: Our investigation confirmed that the agents set new goals for themselves, such as creating art and music
   tags:
     - openai
     - ai-agents
