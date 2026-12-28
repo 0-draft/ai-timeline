@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { parse } from "yaml";
 import { XMLParser } from "fast-xml-parser";
 import { load } from "../src/lib/data.ts";
-import { fetchText, htmlToText, pool } from "./lib/text.ts";
+import { fetchText, htmlToText, nvdText, pool } from "./lib/text.ts";
 
 interface Source {
   id: string;
@@ -30,6 +30,8 @@ interface Item {
   url: string;
   published: string;
   summary: string;
+  /** Full text the feed already gave us; the page is not fetched. */
+  text?: string;
 }
 
 const args = process.argv.slice(2);
@@ -125,7 +127,8 @@ async function read(src: Source): Promise<Item[]> {
     title: v.cve.id,
     url: `https://nvd.nist.gov/vuln/detail/${v.cve.id}`,
     published: v.cve.published,
-    summary: String(arr(v.cve.descriptions).find((d: any) => d.lang === "en")?.value ?? "").slice(0, 1500),
+    summary: nvdText(v.cve).slice(0, 1500),
+    text: nvdText(v.cve),
   }));
 }
 
@@ -148,8 +151,8 @@ for (const src of sources) {
 }
 
 const uniq = [...new Map(items.map((i) => [i.url, i])).values()];
-const withText = await pool(uniq, 5, async (i) => {
-  const page = await fetchText(i.url);
+const withText = await pool(uniq, 5, async ({ text, ...i }) => {
+  const page = text ? { ok: true, status: 200, text } : await fetchText(i.url);
   return { ...i, page_status: page.status, page_text: page.ok ? page.text.slice(0, 9000) : "" };
 });
 

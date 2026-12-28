@@ -100,8 +100,28 @@ export function decode(bytes: Uint8Array, contentType: string): string {
   return new TextDecoder().decode(bytes);
 }
 
+/** The English description of a CVE record from the NVD API. */
+export function nvdText(cve: any): string {
+  return String((cve?.descriptions ?? []).find((d: any) => d.lang === "en")?.value ?? "");
+}
+
+// An NVD detail page is filled in by script: its HTML says only "NVD - Home".
+const NVD_PAGE = /^https:\/\/nvd\.nist\.gov\/vuln\/detail\/(CVE-\d{4}-\d+)\/?$/i;
+
+async function fetchNvd(id: string, timeoutMs: number): Promise<Fetched> {
+  const res = await fetch(`https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${id.toUpperCase()}`, {
+    headers: { "user-agent": UA },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) return { ok: false, status: res.status, text: "" };
+  const text = nvdText((await res.json()).vulnerabilities?.[0]?.cve);
+  return text ? { ok: true, status: res.status, text } : { ok: false, status: res.status, text: "", error: "no such CVE in the NVD API" };
+}
+
 export async function fetchText(url: string, timeoutMs = 25000): Promise<Fetched> {
   try {
+    const cve = NVD_PAGE.exec(url)?.[1];
+    if (cve) return await fetchNvd(cve, timeoutMs);
     const res = await fetch(url, {
       headers: { "user-agent": UA, accept: "text/html,application/xhtml+xml,application/xml,text/plain,*/*" },
       redirect: "follow",
