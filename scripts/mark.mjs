@@ -6,9 +6,10 @@
 // sideways, like beds offset along a fault.
 //
 // Not part of the build. To redraw:
-//   npm i --no-save opentype.js @fontsource/source-serif-4@5
+//   npm i --no-save opentype.js@2.0.0 @fontsource/source-serif-4@5
 //   node scripts/mark.mjs
-// Version 5, because 6 no longer ships the .woff file read below.
+// These versions redraw the current files exactly: opentype.js 2.0.2 kerns the
+// wordmark differently, and version 6 of the font has no .woff file to read.
 
 import opentype from "opentype.js";
 import { readFileSync, writeFileSync } from "node:fs";
