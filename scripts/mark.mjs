@@ -6,8 +6,9 @@
 // sideways, like beds offset along a fault.
 //
 // Not part of the build. To redraw:
-//   npm i --no-save opentype.js @fontsource/source-serif-4
+//   npm i --no-save opentype.js @fontsource/source-serif-4@5
 //   node scripts/mark.mjs
+// Version 5, because 6 no longer ships the .woff file read below.
 
 import opentype from "opentype.js";
 import { readFileSync, writeFileSync } from "node:fs";
