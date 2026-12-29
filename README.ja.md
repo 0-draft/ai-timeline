@@ -1,18 +1,10 @@
 # AI timeline
 
-AI のプロダクト、その使われ方、セキュリティ上の出来事、そしてエージェントの認証・認可がどう変わってきたかを、日付付きで記録するリポジトリ。どの項目にも出典と、出典から写した引用が付いている。毎週、新しい項目が足される。
+AI のプロダクト、その使われ方、セキュリティ上の出来事、エージェントの認証・認可の動きを日付付きで記録する年表。どの項目にも出典と、出典から写した引用が付いている。項目は毎週増える。
 
 **サイト: <https://0-draft.github.io/ai-timeline/ja/>** ([English](https://0-draft.github.io/ai-timeline/))。README: [English](README.md)
 
-## サイトで見られるもの
-
-- **年表**: すべての項目を四半期とトラックごとに並べたもの。新しいものが上で、その四半期に起きたことが多いほど縦に長くなる。項目を押すと要約と引用が出る。
-- **MCP クライアント対応表**: どの AI クライアントが、リモート MCP サーバー、OAuth、DCR、CIMD などにいつから対応したか。日付のスライダーを動かすと、対応が広がっていく様子が見える。
-- **数字**: 公表された数字の推移（ChatGPT の週間ユーザー数、開発者調査の結果、MCP SDK のダウンロード数など）。各点から元のページに飛べる。
-- **週ごと**: その週に記録したものを 1 ページにまとめたもの。
-- **項目のページ**: 項目ごとに 1 ページ。要約、背景と意味、引用と出典の種類、関連する項目、同じころほかのトラックで起きたことが載る。
-- **トピック**: 3 件以上の項目に付いているタグごとのページ。トラックをまたいで項目が並び、四半期ごとの件数も出る。
-- **フィードとデータ**: 言語ごとの Atom フィード（`/feed.xml`、`/ja/feed.xml`）と、全項目の `/data/events.json`、`/data/events.csv`。
+サイトには、[リモート MCP サーバー、OAuth、DCR、CIMD に対応している AI クライアントの表](https://0-draft.github.io/ai-timeline/ja/matrix/)、[公表された数字のページ](https://0-draft.github.io/ai-timeline/ja/numbers/)、週ごとのページもある。全項目は [JSON](https://0-draft.github.io/ai-timeline/data/events.json)、[CSV](https://0-draft.github.io/ai-timeline/data/events.csv)、[Atom フィード](https://0-draft.github.io/ai-timeline/ja/feed.xml)で取れる。
 
 ## トラック
 
@@ -23,21 +15,11 @@ AI のプロダクト、その使われ方、セキュリティ上の出来事�
 | usage      | 公開された調査と利用レポート                                               |
 | security   | AI 製品とエージェントまわりのインシデント、CVE、研究、対策                 |
 
-## 更新の流れ
+## 項目の確認
 
-```text
-月曜     collect.ts      data/sources.yaml のフィードから候補を集める
-         Claude          候補をイベント、対応表のセル、数値の点に仕分ける
-         apply.ts        引用がページにないものを捨てる
-                         -> draft のプルリクエスト。PR checks と Claude のレビューが走る
-                         -> 人が出典を読んでマージ
-日曜     verify.ts       すべての引用を確認し直す。消えていたら issue を立てる
-push     deploy-pages    サイトをビルドして GitHub Pages に出す
-```
+毎週の項目は、`data/sources.yaml` のフィードをもとに Claude が下書きする。引用が出典のページにない項目はスクリプトが捨て、残りは人が出典を読んでからマージする。すべての引用を毎週日曜に確認し直す。
 
-npm のパッケージと固定した actions は Dependabot が更新する。毎週・四半期ごとに人がやることは [docs/upkeep.md](docs/upkeep.md) にまとめてある（英語）。
-
-週次のジョブには `CLAUDE_CODE_OAUTH_TOKEN` シークレット（`claude setup-token` で作る）と、リポジトリ設定の "Allow GitHub Actions to create and approve pull requests" が必要。
+ワークフロー、必要なシークレット、毎週・四半期ごとに人がやることは [docs/upkeep.md](docs/upkeep.md)（英語）にある。
 
 ## ローカルで動かす
 
@@ -49,42 +31,9 @@ npm run preview           # dist/ を /ai-timeline/ で配信
 node scripts/verify.ts    # すべての出典を取りにいって引用を確認
 ```
 
-## 項目を足す
+## 追加と訂正
 
-`data/events/<track>.yaml` の末尾に追記する。
-
-```yaml
-- date: 2025-06-18
-  track: agent-auth
-  kind: spec
-  subject: mcp-spec
-  title_en: MCP spec 2025-06-18 makes MCP servers OAuth resource servers
-  title_ja: MCP 仕様 2025-06-18 で MCP サーバーが OAuth のリソースサーバーになる
-  summary_en: One or two sentences on what changed.
-  summary_ja: 同じ内容を日本語で。
-  source: https://modelcontextprotocol.io/specification/2025-06-18/changelog
-  evidence: "5 to 20 words copied exactly from the source page"
-  tags: [oauth, rfc9728]
-  context_en: Optional. Why it mattered or how it connects, in at most two sentences.
-  context_ja: 任意。同じ内容を日本語で。
-```
-
-`context_en`/`context_ja` に書けるのは、出典のページか `data/` のほかの項目で確かめられることだけ。以前から何が変わったか、後の項目に記録された続き、重みを説明する出典の細部。予想は書かない。
-
-トラックごとに使える `kind` は `npm run validate` が教えてくれる。プルリクエストでは、追加した引用に対して `verify.ts --diff` が走る。
-
-## 構成
-
-```text
-data/events/       トラックごとに 1 つの YAML
-data/series.yaml   /numbers/ の数値系列
-data/matrix.yaml   /matrix/ のクライアント対応表
-data/notes.yaml    年表の欄外の注記（四半期ごとに最大 1 つ）
-data/sources.yaml  週次の収集で読むフィード
-scripts/           validate、verify、collect、週次の下書き処理
-scripts/mark.mjs   ワードマークとファビコンを Source Serif 4 から描き直す（ビルドには含まない）
-src/               Astro のサイト
-```
+項目の足し方は [docs/entries.md](docs/entries.md)（英語）にある。日付、引用、要約の誤りは、出典を添えて [issue](https://github.com/0-draft/ai-timeline/issues) で知らせてほしい。
 
 ## ライセンス
 

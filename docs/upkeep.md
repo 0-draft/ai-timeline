@@ -13,6 +13,8 @@ What runs by itself, and what a person (or Claude Code in this repo) has to do.
 | Sunday 04:40    | `verify-quotes.yml`  | Re-checks every quote; opens or updates the "Quotes no longer on their pages" issue            |
 | Push to main    | `deploy-pages.yml`   | Builds and deploys the site; also weekly so the current quarter moves on                       |
 
+The weekly job needs a `CLAUDE_CODE_OAUTH_TOKEN` secret (`claude setup-token`) and "Allow GitHub Actions to create and approve pull requests" turned on in the repository settings.
+
 ## Each week
 
 1. Open the "Entries for YYYY-Www" PR. Read the Claude review comments first.
