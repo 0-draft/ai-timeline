@@ -17,10 +17,10 @@ Lint only the Markdown files you changed: `npx --yes markdownlint-cli2 --config 
 
 ## Rules
 
-- **Every entry is evidenced.** A new event, series point or matrix cell needs a primary source URL and a 5 to 20 word phrase copied from that page, and must pass `verify.ts`. If the page refuses scripts (403, PDF), check the phrase in a browser or with `pdftotext` and say so in the PR.
-- **One event per happening.** If something belongs to two tracks, file it once, in the track it matters most to. Duplicates make a band look thicker than it was.
-- **Vendor claims are attributed.** "Meta calls it the first frontier-level open model", not "the first frontier-level open model".
-- **English and Japanese stay in step.** `title_en`/`title_ja` and `summary_en`/`summary_ja` carry the same facts. The same goes for `README.md` and `README.ja.md`, and for notes in `data/notes.yaml`.
-- **Notes are checkable.** A margin note in `data/notes.yaml` may only say what the entries in its quarter show.
-- **Model-drafted PRs are reviewed, not trusted.** The weekly entries PR opens as a draft; open each source before merging.
-- **A push to `main` deploys Pages.** Push only after the build passes.
+- A new event, series point or matrix cell needs a primary source URL and a 5 to 20 word phrase copied from that page, and must pass `verify.ts`. If the page refuses scripts (403, PDF), check the phrase in a browser or with `pdftotext` and say so in the PR.
+- File each event once. If it belongs to two tracks, use the track it matters most to. Duplicates make a band look thicker than it was.
+- Attribute vendor claims: "Meta calls it the first frontier-level open model", not "the first frontier-level open model".
+- `title_en`/`title_ja` and `summary_en`/`summary_ja` carry the same facts. The same goes for `README.md` and `README.ja.md`, and for notes in `data/notes.yaml`.
+- A margin note in `data/notes.yaml` may only say what the entries in its quarter show.
+- The weekly entries PR is drafted by a model and opens as a draft. Open each source before merging.
+- A push to `main` deploys Pages. Push only after the build passes.
