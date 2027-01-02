@@ -439,7 +439,10 @@ function loadAgents(p: Problems, today: string): Strata["agents"] {
 
 function loadRankings(p: Problems, events: StrataEvent[], agents: Agent[]): YearRanking[] {
   const path = join(DATA, "rankings.yaml");
-  if (!existsSync(path)) return [];
+  if (!existsSync(path)) {
+    p.add("rankings.yaml", "missing; the front page and /rankings/ need at least one year");
+    return [];
+  }
   const byId = new Map(events.map((e) => [e.id, e]));
   const agentIds = new Set(agents.map((a) => a.id));
   const logos = new Set(readdirSync(join(ROOT, "src/assets/logos")).map((f) => f.replace(/\.\w+$/, "")));
@@ -470,6 +473,7 @@ function loadRankings(p: Problems, events: StrataEvent[], agents: Agent[]): Year
     });
     return { year: y?.year, title: { en: y?.title_en, ja: y?.title_ja }, ranks };
   });
+  if (!out.length) p.add("rankings.yaml", "needs at least one year");
   return out.sort((a, b) => b.year - a.year);
 }
 
