@@ -33,6 +33,8 @@ export interface Evaluation {
   evidence: string;
   note?: { en: string; ja: string };
   results: Record<string, number>;
+  /** Agents whose value was read by eye off a chart. */
+  approx: string[];
 }
 
 export interface Rank {

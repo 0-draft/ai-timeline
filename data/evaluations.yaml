@@ -12,6 +12,8 @@
 #   results:    every agent the page rates and this file lists. General chatbots and plain
 #               editors are left out.
 #   note:       where the numbers are when the page text does not carry them.
+#   approx:     true, or the agents whose value was read by eye off a chart. The page
+#               rounds these and marks them with ~.
 agents:
   copilot: { name: "GitHub Copilot", group: coding, logo: github-copilot, agent: github-copilot }
   claude-code: { name: "Claude Code", group: coding, logo: claude-code, agent: claude }
@@ -179,6 +181,7 @@ evaluations:
     evidence: "ChatGPT and GitHub Copilot dominate the AI tooling race"
     note_en: "Read off the chart, which shows bars without numbers."
     note_ja: "数字のない棒グラフから読み取った値。"
+    approx: true
     results: { copilot: 145, jetbrains-ai: 12, tabnine: 7, cursor: 6, windsurf: 6, cody: 5, qodo: 5, amazon-q: 3, continue: 2, gitlab-duo: 2 }
   - id: so-2025-agents
     year: 2025
@@ -243,6 +246,7 @@ evaluations:
     evidence: "GitHub Copilot (still) wildly popular"
     note_en: "Answers closed in May 2025, as Claude Code was released. Read off the chart, which shows bars without numbers."
     note_ja: "回答の締め切りは Claude Code が公開された 2025 年 5 月。数字のない棒グラフから読み取った値。"
+    approx: true
     results: { copilot: 1410, cursor: 655, windsurf: 77, zed: 77, claude-code: 65, warp: 45, jetbrains-ai: 41, amazon-q: 30, aider: 29, cline: 27, v0: 23, tabnine: 16, augment: 13, coderabbit: 13, bolt: 8, lovable: 8, devin: 8, junie: 7, replit: 7 }
   - id: state-of-ai-2025-used
     year: 2025
@@ -302,6 +306,7 @@ evaluations:
     evidence: "Claude Code is already the most-used tool, overtaking both GitHub Copilot and Cursor"
     note_en: "Read off the chart, which shows bars without numbers."
     note_ja: "数字のない棒グラフから読み取った値。"
+    approx: true
     results: { claude-code: 572, copilot: 420, cursor: 321, codex: 186, gemini-cli: 107, opencode: 92, antigravity: 83, junie: 55, zed: 55, windsurf: 41, amp: 19, augment: 13, factory: 9 }
   - id: pragmatic-2026-loved
     year: 2026
@@ -315,7 +320,8 @@ evaluations:
     evidence: "Claude Code is the most loved tool at 46%, far ahead of Cursor on 19% and GitHub Copilot at 9%"
     note_en: "Below the first three, read off the chart, which shows bars without numbers."
     note_ja: "4 位以下は、数字のない棒グラフから読み取った値。"
-    results: { claude-code: 46, cursor: 19, copilot: 9.4, codex: 8.1, opencode: 6.7, antigravity: 2.5, junie: 1.5, windsurf: 1.5, augment: 1.2 }
+    approx: [codex, opencode, antigravity, junie, windsurf, augment]
+    results: { claude-code: 46, cursor: 19, copilot: 9, codex: 8.1, opencode: 6.7, antigravity: 2.5, junie: 1.5, windsurf: 1.5, augment: 1.2 }
   - id: state-of-ai-2026-used
     year: 2026
     kind: used
@@ -384,6 +390,6 @@ evaluations:
     unit: "%"
     source: "https://www.tbench.ai/"
     evidence: "Resolution rate of Terminal-Bench 4.1 tasks"
-    note_en: "Best model and setting of each agent, read from the page's data on January 2, 2027."
-    note_ja: "エージェントごとに一番良いモデルと設定の点。2027 年 1 月 2 日にページのデータから読み取った。"
+    note_en: "Best model and setting of each agent, read from the page's data on January 2, 2027. Terminal-Bench lists only runs its own team made (github.com/harbor-framework/terminal-bench/issues/1507)."
+    note_ja: "エージェントごとに一番良いモデルと設定の点。2027 年 1 月 2 日にページのデータから読み取った。載るのは運営チームが自分で走らせた結果だけ (github.com/harbor-framework/terminal-bench/issues/1507)。"
     results: { copilot: 71.21, claude-code: 70.3, codex: 68.18, antigravity: 64.55, muse-code: 47.27, grok-build: 38.79 }

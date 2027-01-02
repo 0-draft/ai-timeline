@@ -462,6 +462,8 @@ function loadEvaluations(p: Problems, today: string, agents: Agent[]): Pick<Stra
       if (typeof v !== "number" || v < 0 || (e.unit === "%" && v > 100)) p.add(at, `bad value for ${k}: ${v}`);
       used.add(k);
     }
+    const approx: string[] = e?.approx === true ? Object.keys(results) : (e?.approx ?? []);
+    for (const k of approx) if (!(k in results)) p.add(at, `approx names ${k}, which has no result`);
     return {
       id: e?.id,
       year: e?.year,
@@ -474,6 +476,7 @@ function loadEvaluations(p: Problems, today: string, agents: Agent[]): Pick<Stra
       evidence: e?.evidence,
       note: str(e?.note_en) ? { en: e.note_en, ja: e.note_ja } : undefined,
       results,
+      approx,
     };
   });
   for (const k of keys) if (!used.has(k)) p.add(`evaluations.yaml agents.${k}`, "no evaluation rates it");
