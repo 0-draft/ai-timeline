@@ -106,7 +106,7 @@ evaluations:
     respondents: 410
     unit: "%"
     source: "https://arxiv.org/html/2303.17125v2"
-    evidence: "GitHub Copilot 306 30.5% 46% 30% TabNine 118 20% 27% 66%"
+    evidence: "(306), with 46% of its users reporting using the tool frequently"
     results: { copilot: 46, tabnine: 27, amazon-q: 24 }
   - id: humaneval-2023
     year: 2023
