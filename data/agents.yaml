@@ -99,14 +99,16 @@ agents:
     for: [personal, developer, team]
     job_en: Ask, research and hand over tasks; Codex writes and reviews code on the same plan
     job_ja: 質問、調べもの、作業の代行。同じプランの Codex でコードも書ける
+    note_en: Free to Plus and Business are the US dollar prices on OpenAI's Codex pricing page; Codex comes with the ChatGPT plans.
+    note_ja: Free〜Plus と Business は OpenAI の Codex 料金ページにある米ドル価格。Codex は ChatGPT のプランに含まれる。
     source: https://developers.openai.com/codex/pricing
     plans:
       - { name: Free, price: 0, evidence: "Explore Codex capabilities on quick coding tasks. $0/month" }
       - { name: Go, price: 8, evidence: "Use Codex for lightweight coding tasks. $8/" }
       - { name: Plus, price: 20, evidence: "Power a few focused coding sessions each week. $20/month" }
-      - { name: Pro, price: 100, evidence: "Plans at $100, $200, or $500 USD per month" }
-      - { name: Pro 200, price: 200, evidence: "Plans at $100, $200, or $500 USD per month" }
-      - { name: Pro 500, price: 500, evidence: "Plans at $100, $200, or $500 USD per month" }
+      - { name: Pro 100, price: 100, source: "https://help.openai.com/en/articles/9793128-what-is-chatgpt-pro", evidence: "Pro 100 $100 Lowest of the three tiers" }
+      - { name: Pro 200, price: 200, source: "https://help.openai.com/en/articles/9793128-what-is-chatgpt-pro", evidence: "Pro 200 $200 More than Pro 100" }
+      - { name: Pro 500, price: 500, source: "https://help.openai.com/en/articles/9793128-what-is-chatgpt-pro", evidence: "Pro 500 $500 Highest of the three tiers" }
       - { name: Business, price: 25, per: seat, evidence: "$25 per user per month when billed monthly" }
   - id: claude
     name: Claude
@@ -148,8 +150,8 @@ agents:
     for: [personal, developer, team]
     job_en: Chat plus Grok Build, a coding editor and agent
     job_ja: チャットと、コーディング用のエディタ兼エージェント Grok Build
-    note_en: Cursor is now Grok Build.
-    note_ja: Cursor は Grok Build に改名した。
+    note_en: xAI says Cursor is now Grok Build.
+    note_ja: xAI によると、Cursor は Grok Build になった。
     note_source: https://x.ai/build
     note_evidence: Cursor is now Grok Build. Read more
     source: https://cursor.com/pricing

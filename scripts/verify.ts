@@ -18,7 +18,7 @@ interface Quote {
   where: string;
   source: string;
   evidence: string;
-  /** The page needs a browser, so a missing phrase says nothing here. */
+  /** The page needs a browser, so a phrase missing from the fetched text says nothing. */
   browser?: boolean;
 }
 
@@ -61,7 +61,7 @@ if (ref) {
   quotes = quotes.filter((q) => !old.has(`${q.source}\n${q.evidence}`));
 }
 
-const urls = [...new Set(quotes.filter((q) => !q.browser).map((q) => q.source))];
+const urls = [...new Set(quotes.map((q) => q.source))];
 console.log(`checking ${quotes.length} quote(s) on ${urls.length} page(s)`);
 const pages = new Map(
   await pool(urls, 6, async (u) => [u, await fetchText(u)] as const),
@@ -70,16 +70,14 @@ const pages = new Map(
 const missing: Quote[] = [];
 const unreachable: (Quote & { why: string })[] = [];
 for (const q of quotes) {
-  if (q.browser) {
-    unreachable.push({ ...q, why: "needs a browser" });
-    continue;
-  }
   const page = pages.get(q.source)!;
   if (!page.ok) {
     unreachable.push({ ...q, why: page.error ?? `HTTP ${page.status}` });
     continue;
   }
-  if (!normalise(page.text).includes(phrase(q.evidence))) missing.push(q);
+  if (normalise(page.text).includes(phrase(q.evidence))) continue;
+  if (q.browser) unreachable.push({ ...q, why: "needs a browser" });
+  else missing.push(q);
 }
 
 const lines: string[] = [];
