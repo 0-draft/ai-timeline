@@ -135,6 +135,19 @@
     - developers
     - survey
     - trust
+- date: 2024-08-22
+  track: usage
+  kind: milestone
+  subject: cursor-customers
+  title_en: "Cursor says it has over 40,000 customers"
+  title_ja: "Cursor の顧客が 4 万を超える"
+  summary_en: "Announcing its Series A, Cursor says it has grown to over 40,000 customers, including startups, research labs and enterprises."
+  summary_ja: "シリーズ A の発表で、スタートアップ、研究所、大企業を含む顧客が 4 万を超えたと述べた。"
+  source: https://cursor.com/blog/series-a
+  evidence: "We've grown to over 40,000 customers"
+  tags:
+    - cursor
+    - developers
 - date: 2024-08-29
   track: usage
   kind: milestone
@@ -337,6 +350,19 @@
     - meta
     - meta-ai
     - mau
+- date: 2025-06-06
+  track: usage
+  kind: milestone
+  subject: cursor-revenue
+  title_en: "Cursor passes $500M in ARR"
+  title_ja: "Cursor の ARR が 5 億ドルを超える"
+  summary_en: "Raising $900 million at a $9.9 billion valuation, Cursor says it has over $500 million in ARR and is used by over half of the Fortune 500."
+  summary_ja: "評価額 99 億ドルで 9 億ドルを調達し、ARR は 5 億ドル超、Fortune 500 の半数以上が利用していると述べた。"
+  source: https://cursor.com/blog/series-c
+  evidence: "Cursor has grown to over $500 million in ARR and is used by over half of the Fortune 500"
+  tags:
+    - cursor
+    - revenue
 - date: 2025-06-15
   track: usage
   kind: report
@@ -605,6 +631,32 @@
     - chatbots
     - chatgpt
     - survey
+- date: 2025-12-17
+  track: usage
+  kind: milestone
+  subject: manus-revenue
+  title_en: "Manus passes $100M in ARR eight months after launch"
+  title_ja: "Manus の ARR が公開 8 か月で 1 億ドルを超える"
+  summary_en: "Manus also reports a total revenue run rate above $125M and over 80 million virtual computers created since launch."
+  summary_ja: "全体の売上は年換算で 1.25 億ドル超、公開以来作った仮想コンピュータは 8,000 万台超と報告した。"
+  source: https://manus.im/blog/manus-100m-arr
+  evidence: "Manus has crossed $100M in ARR, eight months after launch."
+  tags:
+    - manus
+    - revenue
+- date: 2025-12-18
+  track: usage
+  kind: milestone
+  subject: lovable-projects
+  title_en: "Lovable says over 100,000 projects are started on it every day"
+  title_ja: "Lovable で毎日 10 万件超のプロジェクトが作られる"
+  summary_en: "Raising $330 million at a $6.6 billion valuation, Lovable reports more than 25 million projects created in its first year."
+  summary_ja: "評価額 66 億ドルで 3.3 億ドルを調達し、最初の 1 年で 2,500 万件超のプロジェクトが作られたと述べた。"
+  source: https://lovable.dev/blog/series-b
+  evidence: "100,000+ new projects built on Lovable every day"
+  tags:
+    - lovable
+    - app-builder
 - date: 2026-01-15
   track: usage
   kind: report
@@ -655,6 +707,21 @@
     - openai
     - chatgpt
     - wau
+- date: 2026-03-03
+  track: usage
+  kind: report
+  subject: pragmatic-engineer-ai-tooling-2026
+  title_en: "Pragmatic Engineer survey 2026: Claude Code is the most used and most loved tool"
+  title_ja: "Pragmatic Engineer 2026 年調査: 最も使われ、最も好かれるのは Claude Code"
+  summary_en: "Over 900 of the newsletter's readers answered. 46% name Claude Code as the tool they love most, ahead of Cursor (19%) and GitHub Copilot (9%)."
+  summary_ja: "ニュースレター読者 900 人超が回答。最も好きなツールは Claude Code が 46% で、Cursor 19%、GitHub Copilot 9% を上回った。"
+  source: https://newsletter.pragmaticengineer.com/p/ai-tooling-2026
+  evidence: "Claude Code is the most loved tool at 46%, far ahead of Cursor on 19% and GitHub Copilot at 9%."
+  tags:
+    - developers
+    - survey
+    - claude-code
+    - cursor
 - date: 2026-03-09
   track: usage
   kind: report
@@ -808,6 +875,19 @@
     - openai
     - chatgpt
     - wau
+- date: 2026-08-12
+  track: usage
+  kind: milestone
+  subject: lovable-projects
+  title_en: "Lovable passes 60 million projects"
+  title_ja: "Lovable で作られたプロジェクトが 6,000 万件を超える"
+  summary_en: "Raising $400 million at a $13.3 billion valuation, Lovable says apps built on it get over 900 million visits a month."
+  summary_ja: "評価額 133 億ドルで 4 億ドルを調達し、Lovable で作ったアプリへの訪問は月 9 億回超と述べた。"
+  source: https://lovable.dev/blog/series-c
+  evidence: "people have created more than 60 million projects, and Lovable-built apps see over 900 million visits every month"
+  tags:
+    - lovable
+    - app-builder
 - date: 2026-08-31
   track: usage
   kind: milestone
@@ -824,6 +904,19 @@
     - openai
     - chatgpt
     - monetization
+- date: 2026-09-25
+  track: usage
+  kind: milestone
+  subject: cognition-revenue
+  title_en: "Cognition, maker of Devin, crosses $1B in run-rate revenue"
+  title_ja: "Devin の Cognition、年換算売上が 10 億ドルを超える"
+  summary_en: "Less than two years after Devin became generally available, Cognition names GE Aerospace, Rivian, Rohlik and Exa among the teams using it."
+  summary_ja: "Devin の一般提供から 2 年足らず。利用企業として GE Aerospace、Rivian、Rohlik、Exa などを挙げた。"
+  source: https://cognition.com/blog/1b-run-rate
+  evidence: "Today, Cognition crossed $1B in annualized revenue run rate."
+  tags:
+    - devin
+    - revenue
 - date: 2026-10-06
   track: usage
   kind: report
