@@ -39,7 +39,7 @@ const SIZES: Size[] = [
 ];
 const maps = SIZES.map((size) => ({ size, ...layout(nodes, ties, size) }));
 const pct = (v: number, of: number) => `${Math.round((v / of) * 1e4) / 100}%`;
-const pages = (r: Relation) => [...r.also, r].map(({ source, evidence }) => ({ source, evidence, host: new URL(source).hostname.replace(/^www\./, "") }));
+const pages = (r: Relation) => [...r.also, r].filter((q, i, all) => all.findIndex((o) => o.source === q.source) === i).map(({ source, evidence }) => ({ source, evidence, host: new URL(source).hostname.replace(/^www\./, "") }));
 const groups = RELATION_KINDS.map((kind) => ({ kind, list: relations.filter((r) => r.kind === kind) }));
 const plain = ties.filter((x) => !x.relation);
 const together = (from: string, to: string) =>
