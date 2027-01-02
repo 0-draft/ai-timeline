@@ -160,6 +160,8 @@ export interface Relation {
   text: { en: string; ja: string };
   source: string;
   evidence: string;
+  /** More pages, when one does not carry the whole sentence. */
+  also: { source: string; evidence: string }[];
 }
 
 /** An agent outside lists name that has no row, and why. */
@@ -506,6 +508,7 @@ function loadRelations(p: Problems, agents: Agent[]): Strata["map"] {
     if (!RELATION_KINDS.includes(r?.kind)) p.add(at, `bad kind ${r?.kind}`);
     for (const k of ["en", "ja", "evidence"]) if (!str(r?.[k])) p.add(at, `missing ${k}`);
     if (!url(r?.source)) p.add(at, "bad source");
+    for (const m of r?.also ?? []) if (!url(m?.source) || !str(m?.evidence)) p.add(at, "also needs a source and evidence");
     if (r?.from === r?.to) p.add(at, "ties a thing to itself");
     for (const key of [r?.from, r?.to]) {
       const row = rows.get(key);
@@ -516,7 +519,7 @@ function loadRelations(p: Problems, agents: Agent[]): Strata["map"] {
     const pair = [r?.from, r?.to].sort().join(" ");
     if (seen.has(pair)) p.add(at, "these two already have a relation");
     seen.add(pair);
-    return { kind: r?.kind, from: r?.from, to: r?.to, ended: r?.ended === true, text: { en: r?.en, ja: r?.ja }, source: r?.source, evidence: r?.evidence };
+    return { kind: r?.kind, from: r?.from, to: r?.to, ended: r?.ended === true, text: { en: r?.en, ja: r?.ja }, source: r?.source, evidence: r?.evidence, also: r?.also ?? [] };
   });
   for (const key of nodes.keys()) if (!used.has(key)) p.add(`relations.yaml nodes.${key}`, "no relation names it");
   return { nodes: [...nodes.values()], relations };

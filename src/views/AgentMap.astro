@@ -39,7 +39,7 @@ const SIZES: Size[] = [
 ];
 const maps = SIZES.map((size) => ({ size, ...layout(nodes, ties, size) }));
 const pct = (v: number, of: number) => `${Math.round((v / of) * 1e4) / 100}%`;
-const host = (r: Relation) => new URL(r.source).hostname.replace(/^www\./, "");
+const pages = (r: Relation) => [...r.also, r].map(({ source, evidence }) => ({ source, evidence, host: new URL(source).hostname.replace(/^www\./, "") }));
 const groups = RELATION_KINDS.map((kind) => ({ kind, list: relations.filter((r) => r.kind === kind) }));
 const plain = ties.filter((x) => !x.relation);
 const together = (from: string, to: string) =>
@@ -115,7 +115,7 @@ const together = (from: string, to: string) =>
             <ul>
               {relations.filter((r) => r.from === n.key || r.to === n.key).map((r) => (
                 <li>
-                  {r.text[lang]} <a class="src" href={r.source} title={`“${r.evidence}”`}>{host(r)}</a>
+                  {r.text[lang]}{pages(r).map((q) => <> <a class="src" href={q.source} title={`“${q.evidence}”`}>{q.host}</a></>)}
                 </li>
               ))}
               {plain.filter((x) => x.from === n.key || x.to === n.key).map((x) => <li>{together(x.from, x.to)}</li>)}
@@ -141,7 +141,7 @@ const together = (from: string, to: string) =>
                 <img src={logoOf.get(nodeOf.get(r.to)!.logo)} alt="" width="28" height="28" loading="lazy" />
               </span>
               <span>
-                {r.text[lang]} <a class="src" href={r.source} title={`“${r.evidence}”`}>{host(r)}</a>
+                {r.text[lang]}{pages(r).map((q) => <> <a class="src" href={q.source} title={`“${q.evidence}”`}>{q.host}</a></>)}
               </span>
             </li>
           ))}
