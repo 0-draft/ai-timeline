@@ -1,6 +1,6 @@
 ---
 import { strata, USES, AUDIENCES, COUNTRIES, type Agent, type Plan } from "../lib/data.ts";
-import { UI, USE_LABEL, AUDIENCE_LABEL, COUNTRY_LABEL, fmtDate, type Lang } from "../lib/i18n.ts";
+import { UI, href, USE_LABEL, AUDIENCE_LABEL, COUNTRY_LABEL, fmtDate, type Lang } from "../lib/i18n.ts";
 
 interface Props {
   lang: Lang;
@@ -51,7 +51,9 @@ const countBy = (f: (a: Agent) => boolean) => agents.filter(f).length;
 
 <section class="wrap intro">
   <h1>{t.nav.agents}</h1>
-  <p class="lead">{t.agentsLead}</p>
+  <p class="lead">
+    {t.agentsLead}{ja ? "" : " "}<a href={href(lang, "agents/map/")}>{ja ? "買収やコードのつながりは相関図へ" : "See who bought whom and whose code runs where on the map"}</a>{ja ? "。" : "."}
+  </p>
 </section>
 
 <section class="wrap">

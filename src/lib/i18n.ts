@@ -119,7 +119,7 @@ export const UI = {
   en: {
     siteName: "AI timeline",
     tagline: "AI products, how people use them, and how agents sign in and get permission, recorded week by week since 2022.",
-    nav: { column: "Timeline", agents: "AI agents", rankings: "Rankings", matrix: "MCP client support", numbers: "Numbers", weeks: "Weekly", topics: "Topics", about: "Method" },
+    nav: { column: "Timeline", agents: "AI agents", agentMap: "How AI agents are tied together", rankings: "Rankings", matrix: "MCP client support", numbers: "Numbers", weeks: "Weekly", topics: "Topics", about: "Method" },
     otherLang: "日本語",
     newestTop: "Newest at the top. A quarter gets taller when more happened in it.",
     filter: "Show",
@@ -133,6 +133,7 @@ export const UI = {
     matrixLead:
       "Which AI clients can talk to MCP servers, and how they sign in to them. Drag the date to watch support spread. A question mark means no source was found, not that the feature is missing.",
     rankingsLead: "Coding agents of each year, placed by outside evaluations: developer surveys and public benchmarks. No place is set by hand, and every figure links to its source.",
+    agentMapLead: "Who bought whom, whose code runs in what, and where the people went. Every tie links to the page that states it.",
     agentsLead:
       "What each agent is for, who makes it, where the maker is based, and what it costs a month. Every price links to the page it was read from.",
     cellsFilled: "Supported features across all clients",
@@ -158,7 +159,7 @@ export const UI = {
   ja: {
     siteName: "AI timeline",
     tagline: "AI のプロダクト、使われ方、そしてエージェントの認証と認可。2022 年からの変化を週ごとに記録しています。",
-    nav: { column: "年表", agents: "AI エージェント", rankings: "ランキング", matrix: "MCP クライアント対応表", numbers: "数字", weeks: "週ごと", topics: "トピック", about: "方法" },
+    nav: { column: "年表", agents: "AI エージェント", agentMap: "AI エージェントの相関図", rankings: "ランキング", matrix: "MCP クライアント対応表", numbers: "数字", weeks: "週ごと", topics: "トピック", about: "方法" },
     otherLang: "English",
     newestTop: "新しいものが上。その四半期に起きたことが多いほど縦に長くなります。",
     filter: "表示",
@@ -172,6 +173,7 @@ export const UI = {
     matrixLead:
       "どの AI クライアントが MCP サーバーにつながり、どうやってサインインするか。日付を動かすと対応が広がっていく様子が見えます。「?」は出典が見つかっていないという意味で、未対応とは限りません。",
     rankingsLead: "開発者への調査と公開ベンチマークだけで決めた、年ごとのコーディングエージェントの順位。手で決めた順位はなく、どの数字にも出典を付けました。",
+    agentMapLead: "どこがどこを買い、どのコードが何に引き継がれ、作った人がどこへ移ったか。どの関係にも、そう書いてあるページを付けました。",
     agentsLead: "どのエージェントが何に向いていて、どの国の誰が作り、月いくらかかるか。価格はすべて、読み取った元のページにリンクしています。",
     cellsFilled: "全クライアントで対応済みの機能の数",
     numbersLead: "発表元が公表した数字そのままです。各点から元のページに飛べます。",

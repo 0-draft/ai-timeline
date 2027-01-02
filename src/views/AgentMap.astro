@@ -1,0 +1,449 @@
+---
+import { RELATION_KINDS, strata, type Relation, type RelationKind } from "../lib/data.ts";
+import { LIFT, layout, line, linesOf, tiesOf, type Size } from "../lib/map.ts";
+import { UI, href, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ja = lang === "ja";
+const t = UI[lang];
+const { map, agents } = strata();
+const { nodes, relations } = map;
+
+const files = import.meta.glob<string>("../assets/logos/*", { eager: true, query: "?url", import: "default" });
+const logoOf = new Map(Object.entries(files).map(([path, src]) => [path.split("/").pop()!.replace(/\.\w+$/, ""), src]));
+const nodeOf = new Map(nodes.map((n) => [n.key, n]));
+const rowName = new Map(agents.agents.map((a) => [a.id, a.name]));
+
+const KIND: Record<RelationKind, { name: string; arrow: string }> = ja
+  ? {
+      bought: { name: "買収・合流", arrow: "矢印の先が、買われた側か加わった側" },
+      code: { name: "コードや技術を引き継いだ", arrow: "矢印の先が、それを元に作られた側" },
+      inside: { name: "別の製品の中で動く", arrow: "矢印の先が、動かす場所になる製品" },
+      people: { name: "人が移った・会社が分かれた", arrow: "矢印の先が、移った先か分かれた会社" },
+    }
+  : {
+      bought: { name: "Bought or joined", arrow: "points to the one that was bought or is joining" },
+      code: { name: "Built on its code or technology", arrow: "points to what was built from it" },
+      inside: { name: "Runs inside another product", arrow: "points to the product it runs in" },
+      people: { name: "People moved or the company split", arrow: "points to where they went" },
+    };
+
+const ties = tiesOf(nodes, relations);
+const SIZES: Size[] = [
+  { id: "wide", width: 1240, cell: [110, 88], letter: 8, tie: 105, main: [800, 620], small: [380, 300], pair: 165, air: 20 },
+  { id: "middle", width: 700, cell: [108, 88], letter: 8, tie: 100, main: [700, 760], small: [330, 300], pair: 112, air: 12 },
+  { id: "narrow", width: 358, cell: [87, 88], letter: 7, tie: 92, main: [358, 1000], small: [358, 260], pair: 90, air: 2 },
+];
+const maps = SIZES.map((size) => ({ size, ...layout(nodes, ties, size) }));
+const pct = (v: number, of: number) => `${Math.round((v / of) * 1e4) / 100}%`;
+const host = (r: Relation) => new URL(r.source).hostname.replace(/^www\./, "");
+const groups = RELATION_KINDS.map((kind) => ({ kind, list: relations.filter((r) => r.kind === kind) }));
+const plain = ties.filter((x) => !x.relation);
+const together = (from: string, to: string) =>
+  ja ? `${nodeOf.get(to)!.name} は ${nodeOf.get(from)!.name} と同じ契約で使える。` : `${nodeOf.get(to)!.name} comes on the same plan as ${nodeOf.get(from)!.name}.`;
+---
+
+<section class="wrap intro">
+  <h1>{t.nav.agentMap}</h1>
+  <p class="lead">
+    {t.agentMapLead}{ja ? "" : " "}<a href={href(lang, "agents/")}>{ja ? "用途と価格の一覧はこちら" : "See uses and prices in the list"}</a>{ja ? "。" : "."}
+  </p>
+</section>
+
+<section class="wrap" aria-label={t.nav.agentMap}>
+  <ul class="legend">
+    {
+      RELATION_KINDS.map((k) => (
+        <li data-kind={k}>
+          <svg viewBox="0 0 48 12" width="48" height="12" aria-hidden="true">
+            <path class="tie" d="M1 6H38" />
+            <path class="head" d="M38 1.5L47 6L38 10.5Z" />
+          </svg>
+          <span><b>{KIND[k].name}</b><br />{KIND[k].arrow}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="map" id="map">
+    {
+      maps.map(({ size, at, height }) => (
+        <div class:list={["plot", size.id]} style={`--w:${size.width};--h:${height}`}>
+          <svg viewBox={`0 0 ${size.width} ${height}`} aria-hidden="true">
+            <defs>
+              {RELATION_KINDS.map((k) => (
+                <marker id={`${size.id}-${k}`} data-kind={k} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+                  <path class="head" d="M0 0L10 5L0 10Z" />
+                </marker>
+              ))}
+            </defs>
+            {ties.map((x) => (
+              <path
+                class:list={["tie", { ended: x.relation?.ended, plain: !x.relation }]}
+                data-kind={x.relation?.kind}
+                data-from={x.from}
+                data-to={x.to}
+                d={line(at.get(x.from)!, at.get(x.to)!, [nodeOf.get(x.from)!.name, nodeOf.get(x.to)!.name], size.letter)}
+                marker-end={x.relation && `url(#${size.id}-${x.relation.kind})`}
+              />
+            ))}
+          </svg>
+          {nodes.map((n) => {
+            const p = at.get(n.key)!;
+            return (
+              <button type="button" data-key={n.key} aria-pressed="false" style={`left:${pct(p.x, size.width)};top:${pct(p.y - LIFT, height)}`}>
+                <img src={logoOf.get(n.logo)} alt="" width="40" height="40" />
+                <span>{linesOf(n.name).map((l, i) => <>{i > 0 && <br />}{l}</>)}</span>
+              </button>
+            );
+          })}
+        </div>
+      ))
+    }
+    <div class="strip" id="strip" aria-live="polite">
+      <p class="hint">{ja ? "ロゴを選ぶと、つながりの説明と出典が出ます。" : "Pick a logo to read what ties it to the others."}</p>
+      {
+        nodes.map((n) => (
+          <div data-about={n.key} hidden>
+            <p class="who">
+              <b>{n.name}</b>
+              {n.agent && <a href={`${href(lang, "agents/")}#${n.agent}`}>{ja ? `一覧の ${rowName.get(n.agent)}` : `${rowName.get(n.agent)} in the list`}</a>}
+            </p>
+            <ul>
+              {relations.filter((r) => r.from === n.key || r.to === n.key).map((r) => (
+                <li>
+                  {r.text[lang]} <a class="src" href={r.source} title={`“${r.evidence}”`}>{host(r)}</a>
+                </li>
+              ))}
+              {plain.filter((x) => x.from === n.key || x.to === n.key).map((x) => <li>{together(x.from, x.to)}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="wrap all">
+  <h2>{ja ? "つながりの一覧" : "Every tie in words"}</h2>
+  {
+    groups.map(({ kind, list }) => (
+      <div class="group">
+        <h3>{KIND[kind].name}</h3>
+        <ul>
+          {list.map((r) => (
+            <li>
+              <span class="pair">
+                <img src={logoOf.get(nodeOf.get(r.from)!.logo)} alt="" width="28" height="28" loading="lazy" />
+                <img src={logoOf.get(nodeOf.get(r.to)!.logo)} alt="" width="28" height="28" loading="lazy" />
+              </span>
+              <span>
+                {r.text[lang]} <a class="src" href={r.source} title={`“${r.evidence}”`}>{host(r)}</a>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+  <div class="prose notes">
+    <p>
+      {ja
+        ? "載せているのは、当事者のページで確かめられた関係だけです。「連携できる」だけの関係は、ほぼ全部がつながってしまうので省きました。矢印のない細い線は、同じ契約で使える製品です。薄い線は、解消された関係です。"
+        : "Only ties stated by someone involved are here. Plain integrations are left out, because nearly everything works with everything. A thin line with no arrow joins products on one plan. A faint line is a tie that was undone."}
+    </p>
+    <p>
+      {ja ? "抜けている関係があれば " : "Know a tie we missed? "}
+      <a href="https://github.com/0-draft/ai-timeline/issues">{ja ? "GitHub の Issue" : "Open an issue on GitHub"}</a>
+      {ja ? " へ。全部の関係は " : ". All ties are in "}
+      <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/data/relations.json`}>JSON</a>
+      {ja ? " にあります。ロゴは各社の商標です。" : ". Logos are trademarks of their owners."}
+    </p>
+  </div>
+</section>
+
+<script>
+  // Point at a logo to see only its ties; pick it to keep them and read them below.
+  const map = document.getElementById("map");
+  const strip = document.getElementById("strip");
+  if (map && strip) {
+    const buttons = Array.from(map.querySelectorAll<HTMLButtonElement>("button[data-key]"));
+    const ties = Array.from(map.querySelectorAll<SVGPathElement>("path[data-from]"));
+    let picked: string | undefined;
+
+    const show = (key = picked) => {
+      const near = new Set(key ? [key] : []);
+      for (const p of ties) {
+        const on = key !== undefined && (p.dataset.from === key || p.dataset.to === key);
+        p.classList.toggle("on", on);
+        if (on) near.add(p.dataset.from!).add(p.dataset.to!);
+      }
+      map.classList.toggle("following", key !== undefined);
+      for (const b of buttons) b.classList.toggle("on", near.has(b.dataset.key!));
+    };
+    const pick = (key?: string) => {
+      picked = key;
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.key === key));
+      for (const d of strip.querySelectorAll<HTMLElement>("[data-about]")) d.hidden = d.dataset.about !== key;
+      strip.querySelector<HTMLElement>(".hint")!.hidden = key !== undefined;
+      show();
+    };
+    const keyOf = (e: Event) => (e.target as Element).closest<HTMLElement>("button[data-key]")?.dataset.key;
+
+    map.addEventListener("pointerover", (e) => {
+      if (e.pointerType === "mouse") show(keyOf(e));
+    });
+    map.addEventListener("pointerleave", () => show());
+    map.addEventListener("click", (e) => {
+      if ((e.target as Element).closest("#strip")) return;
+      const key = keyOf(e);
+      pick(key === picked ? undefined : key);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") pick();
+    });
+  }
+</script>
+
+<style>
+  .intro {
+    padding-block: clamp(2rem, 5vw, 3rem) 1.5rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  /* Colour and dash both tell the kind, so neither is needed alone. */
+  [data-kind="bought"] {
+    --k: var(--ink);
+  }
+  [data-kind="code"] {
+    --k: var(--auth);
+    --dash: 9 4;
+  }
+  [data-kind="inside"] {
+    --k: var(--usage);
+    --dash: 2 4;
+  }
+  [data-kind="people"] {
+    --k: var(--security);
+    --dash: 12 4 2 4;
+  }
+
+  .tie {
+    fill: none;
+    stroke: var(--k, var(--ink-soft));
+    stroke-width: 2.25;
+    stroke-dasharray: var(--dash, none);
+  }
+
+  .tie.plain {
+    stroke-width: 1;
+  }
+
+  .tie.ended {
+    opacity: 0.35;
+  }
+
+  .head {
+    fill: var(--k);
+  }
+
+  .legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0.75rem 2rem;
+  }
+
+  .legend li {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .legend svg {
+    margin-top: 0.35rem;
+  }
+
+  .plot {
+    display: none;
+    position: relative;
+    width: 100%;
+    max-width: calc(var(--w) * 1px);
+    aspect-ratio: var(--w) / var(--h);
+    margin: 1rem auto 0;
+  }
+
+  .narrow {
+    display: block;
+  }
+
+  @media (min-width: 47rem) {
+    .narrow {
+      display: none;
+    }
+    .middle {
+      display: block;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .middle {
+      display: none;
+    }
+    .wide {
+      display: block;
+    }
+  }
+
+  .plot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  button {
+    position: absolute;
+    /* The middle of the logo, whatever the length of the name: padding and half the picture. */
+    translate: -50% -24px;
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 1.1;
+    cursor: pointer;
+  }
+
+  .plot button span {
+    padding-inline: 0.2rem;
+    background: var(--paper);
+    white-space: nowrap;
+  }
+
+  .narrow button span {
+    font-size: 0.875rem;
+  }
+
+  button:hover span,
+  button[aria-pressed="true"] span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  button[aria-pressed="true"] span {
+    font-weight: 800;
+  }
+
+  button,
+  .tie {
+    transition: opacity 0.15s;
+  }
+
+  .following button:not(.on) {
+    opacity: 0.25;
+  }
+
+  .following .tie:not(.on) {
+    opacity: 0.08;
+  }
+
+  .strip {
+    position: sticky;
+    bottom: 0;
+    background: var(--paper);
+    border-top: 2px solid var(--ink);
+    padding-block: 0.75rem;
+    max-height: 45vh;
+    overflow-y: auto;
+  }
+
+  .strip ul {
+    margin: 0.25rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+  }
+
+  .who b {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .src {
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .all {
+    margin-top: clamp(3rem, 7vw, 5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  .group {
+    margin-top: 2rem;
+  }
+
+  .group ul {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    columns: 30rem 2;
+    column-gap: 3rem;
+  }
+
+  .group li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+    padding-block: 0.45rem;
+    break-inside: avoid;
+    line-height: 1.5;
+  }
+
+  .pair {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .notes {
+    margin-top: 2.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button,
+    .tie {
+      transition: none;
+    }
+  }
+</style>

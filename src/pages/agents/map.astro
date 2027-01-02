@@ -1,0 +1,10 @@
+---
+import Base from "../../layouts/Base.astro";
+import View from "../../views/AgentMap.astro";
+import { UI } from "../../lib/i18n.ts";
+const lang = "en";
+---
+
+<Base lang={lang} path="agents/map/" current="agents" title={UI[lang].nav.agentMap} description={UI[lang].agentMapLead}>
+  <View lang={lang} />
+</Base>
