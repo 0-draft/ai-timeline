@@ -1,0 +1,54 @@
+name: Agent coverage
+
+# Once a week, compare the agents table with outside lists and look for product pages
+# that announce a closing or a merger. What is found goes into one open issue.
+
+on:
+  schedule:
+    - cron: "20 5 * * 0"  # Sunday 05:20 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          cache: "npm"
+      - run: npm ci
+      - id: run
+        run: |
+          set +e
+          node scripts/coverage.ts --report report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          STATUS: ${{ steps.run.outputs.status }}
+        run: |
+          title="Agents to add or update"
+          n=$(gh issue list -R "$REPO" --state open --search "\"$title\" in:title" --json number -q '.[0].number')
+          if [ "$STATUS" = 0 ]; then
+            if [ -n "$n" ]; then gh issue close "$n" -R "$REPO" --comment "Nothing left to add."; fi
+            exit 0
+          fi
+          # A crash writes no report; say so instead of failing quietly.
+          [ -s report.md ] || echo "scripts/coverage.ts stopped before writing its report. See the workflow run." > report.md
+          if [ -n "$n" ]; then
+            gh issue edit "$n" -R "$REPO" --body-file report.md
+          else
+            gh issue create -R "$REPO" --title "$title" --body-file report.md
+          fi
+      - if: steps.run.outputs.status != '0'
+        run: exit 1
