@@ -126,7 +126,7 @@ export interface Agent {
   for: Audience[];
   openSource: boolean;
   job: { en: string; ja: string };
-  note?: { en: string; ja: string };
+  note?: { en: string; ja: string; source?: string; evidence?: string };
   source: string;
   currency: Currency;
   /** Why there are no plans: the price page needs a login, or blocks scripts. */
@@ -374,6 +374,8 @@ function loadAgents(p: Problems, today: string): Strata["agents"] {
       else for (const v of a[k]) if (!(allowed as readonly string[]).includes(v)) p.add(at, `unknown ${k} value ${v}`);
     }
     if ((a?.note_en === undefined) !== (a?.note_ja === undefined)) p.add(at, "note_en and note_ja go together");
+    if ((a?.note_source === undefined) !== (a?.note_evidence === undefined)) p.add(at, "note_source and note_evidence go together");
+    if (a?.note_source !== undefined && (!url(a.note_source) || !str(a.note_evidence) || !str(a?.note_en))) p.add(at, "bad note_source or note_evidence, or no note");
     if (a?.currency !== undefined && !CURRENCIES.includes(a.currency)) p.add(at, `unknown currency ${a.currency}`);
     if (a?.unread !== undefined && !["login", "bot"].includes(a.unread)) p.add(at, `bad unread ${a.unread}`);
     if (!a?.plans?.length && !a?.unread) p.add(at, "no plans; say why with unread");
@@ -405,7 +407,7 @@ function loadAgents(p: Problems, today: string): Strata["agents"] {
       for: a?.for ?? [],
       openSource: a?.open_source === true,
       job: { en: a?.job_en, ja: a?.job_ja },
-      note: str(a?.note_en) ? { en: a.note_en, ja: a.note_ja } : undefined,
+      note: str(a?.note_en) ? { en: a.note_en, ja: a.note_ja, source: a.note_source, evidence: a.note_evidence } : undefined,
       source: a?.source,
       currency: a?.currency ?? "USD",
       unread: a?.unread,

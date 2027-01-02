@@ -194,7 +194,11 @@ const countBy = (f: (a: Agent) => boolean) => agents.filter(f).length;
                   </a>
                 </p>
               )}
-              {a.note && <p class="note">{a.note[lang]}</p>}
+              {a.note && (
+                <p class="note">
+                  {a.note.source ? <a href={a.note.source} target="_blank" rel="noopener" title={`“${a.note.evidence}”`}>{a.note[lang]}</a> : a.note[lang]}
+                </p>
+              )}
             </td>
           </tr>
         ))

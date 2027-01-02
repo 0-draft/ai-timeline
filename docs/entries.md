@@ -26,7 +26,7 @@ Append to `data/events/<track>.yaml`:
 
 Add the product to `agents` in `data/agents.yaml`, its maker to `makers` if it is new, and a logo named after the product's `id` to `src/assets/logos/` (SVG, or PNG 96 px wide). The comment at the top of the file explains the fields. Each price and each country needs a source and a phrase copied from it. Products sold on one subscription share a row.
 
-If a page shows prices only to a browser, quote what the browser shows and set `browser: true`. If it needs a login or blocks scripts, use `unread` and leave `plans` empty.
+If a page shows prices only to a browser, or changes its text between requests, quote what the browser shows and set `browser: true`. If it needs a login or blocks scripts, use `unread` and leave `plans` empty.
 
 ## Layout
 

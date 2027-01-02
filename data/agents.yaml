@@ -10,7 +10,10 @@
 #          shows the monthly price of a yearly contract. per: seat is per user.
 #          usage_en/usage_ja replace price when there is no monthly fee.
 #          Enterprise plans with no published price are left out.
-# browser: true marks a page that scripts cannot read; its quote was checked in a browser.
+# note:    note_source and note_evidence are for a note that states a fact the
+#          plans do not show.
+# browser: true marks a page that scripts cannot read, or that does not give every
+#          request the same text. Its quote was read in a browser on the `checked` date.
 checked: 2027-01-02
 
 makers:
@@ -143,8 +146,12 @@ agents:
     maker: xai
     uses: [general, coding]
     for: [personal, developer, team]
-    job_en: Chat plus Grok Build, the coding editor and agent that used to be Cursor
-    job_ja: チャットと、旧 Cursor の Grok Build (コーディング用のエディタとエージェント)
+    job_en: Chat plus Grok Build, a coding editor and agent
+    job_ja: チャットと、コーディング用のエディタ兼エージェント Grok Build
+    note_en: Cursor is now Grok Build.
+    note_ja: Cursor は Grok Build に改名した。
+    note_source: https://x.ai/build
+    note_evidence: Cursor is now Grok Build. Read more
     source: https://cursor.com/pricing
     plans:
       - { name: Free, price: 0, evidence: "Free $ 0/month Get started Limited AI usage" }
@@ -507,10 +514,10 @@ agents:
     job_ja: 企画から公開までを進めるエディタ兼エージェント
     source: https://www.trae.ai/pricing
     plans:
-      - { name: Free, price: 0, evidence: "Free $0 Start for free Auto mode only" }
-      - { name: Pro, price: 20, evidence: "Pro Recommended $20 per month, auto-renews" }
-      - { name: Pro+, price: 60, evidence: "Pro+ $60 per month, auto-renews" }
-      - { name: Ultra, price: 200, evidence: "Ultra $200 per month, auto-renews" }
+      - { name: Free, price: 0, evidence: "Free $0 Start for free Auto mode only", browser: true }
+      - { name: Pro, price: 20, evidence: "Pro Recommended $20 per month, auto-renews", browser: true }
+      - { name: Pro+, price: 60, evidence: "Pro+ $60 per month, auto-renews", browser: true }
+      - { name: Ultra, price: 200, evidence: "Ultra $200 per month, auto-renews", browser: true }
   - id: qoder
     name: Qoder
     maker: qoder
@@ -623,9 +630,9 @@ agents:
     job_ja: ブラウザの中でサイトやアプリを作って公開する
     source: https://bolt.new/pricing
     plans:
-      - { name: Free, price: 0, evidence: "Free $0/ month Build for free with usage and hosting limits" }
-      - { name: Pro, price: 25, evidence: "Pro $25/ month Get more building and hosting capacity" }
-      - { name: Teams, price: 30, per: seat, evidence: "Teams $30/ month / paid seat" }
+      - { name: Free, price: 0, evidence: "Free $0 /month Free forever, no card required", browser: true }
+      - { name: Pro, price: 25, evidence: "Pro $25 /month Billed monthly Everything in Free", browser: true }
+      - { name: Teams, price: 30, per: seat, evidence: "$30 /month Per paid seat, billed monthly", browser: true }
   - id: v0
     name: v0
     maker: vercel
