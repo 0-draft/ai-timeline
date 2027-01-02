@@ -36,6 +36,18 @@ Add the product to `agents` in `data/agents.yaml`, its maker to `makers` if it i
 
 If a page shows prices only to a browser, or changes its text between requests, quote what the browser shows and set `browser: true`. If it needs a login or blocks scripts, use `unread` and leave `plans` empty.
 
+## Adding a relation
+
+`/agents/map/` is drawn from `data/relations.yaml`. The comment at the top of the file explains the four kinds and which way each arrow points.
+
+- A relation needs a page that states it, best from one of the two sides, and a phrase copied from it. Say what the page says: "agreed to buy" is not "bought".
+- `from` and `to` are ids from `data/agents.yaml`. Anything without a row there, such as a parent company or a closed product, goes under `nodes` with a name and a logo.
+- Two things get one relation at most. Pick the kind that matters more and put the rest in the sentence.
+- When a deal is undone, set `ended: true` and say when. Do not delete it.
+- Leave out plain integrations.
+
+The positions are worked out at build time by `src/lib/map.ts`. Nothing is placed by hand.
+
 ## Ranking a year
 
 Nobody sets a place by hand. `src/lib/ranking.ts` works the places out from `data/evaluations.yaml`, so ranking a year means adding that year's evaluations.
@@ -55,6 +67,7 @@ data/series.yaml   numeric series for /numbers/
 data/matrix.yaml   client support table for /matrix/
 data/agents.yaml   AI agents, makers and prices for /agents/
 data/agents-skipped.yaml agents left out of /agents/, with the reason
+data/relations.yaml who bought, built on, runs inside or left for whom, for /agents/map/
 data/evaluations.yaml surveys and benchmarks /rankings/ is computed from
 data/notes.yaml    margin notes on the timeline, one per quarter at most
 data/sources.yaml  feeds the weekly collector reads

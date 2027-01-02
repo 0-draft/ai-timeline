@@ -6,7 +6,7 @@ AI のプロダクト、その使われ方、セキュリティ上の出来事�
 
 **サイト: <https://0-draft.github.io/ai-timeline/ja/>** ([English](https://0-draft.github.io/ai-timeline/))。README: [English](README.md)
 
-サイトには、[AI エージェントの用途、開発元、国、価格の一覧](https://0-draft.github.io/ai-timeline/ja/agents/)（[JSON](https://0-draft.github.io/ai-timeline/data/agents.json)）、[外部の調査とベンチマークで決めた年別のコーディングエージェントのランキング](https://0-draft.github.io/ai-timeline/ja/rankings/)（[JSON](https://0-draft.github.io/ai-timeline/data/rankings.json)）、[リモート MCP サーバー、OAuth、DCR、CIMD に対応している AI クライアントの表](https://0-draft.github.io/ai-timeline/ja/matrix/)、[公表された数字のページ](https://0-draft.github.io/ai-timeline/ja/numbers/)、週ごとのページもある。全項目は [JSON](https://0-draft.github.io/ai-timeline/data/events.json)、[CSV](https://0-draft.github.io/ai-timeline/data/events.csv)、[Atom フィード](https://0-draft.github.io/ai-timeline/ja/feed.xml)で取れる。
+サイトには、[AI エージェントの用途、開発元、国、価格の一覧](https://0-draft.github.io/ai-timeline/ja/agents/)（[JSON](https://0-draft.github.io/ai-timeline/data/agents.json)）、[買収、フォーク、組み込みの関係を示す相関図](https://0-draft.github.io/ai-timeline/ja/agents/map/)（[JSON](https://0-draft.github.io/ai-timeline/data/relations.json)）、[外部の調査とベンチマークで決めた年別のコーディングエージェントのランキング](https://0-draft.github.io/ai-timeline/ja/rankings/)（[JSON](https://0-draft.github.io/ai-timeline/data/rankings.json)）、[リモート MCP サーバー、OAuth、DCR、CIMD に対応している AI クライアントの表](https://0-draft.github.io/ai-timeline/ja/matrix/)、[公表された数字のページ](https://0-draft.github.io/ai-timeline/ja/numbers/)、週ごとのページもある。全項目は [JSON](https://0-draft.github.io/ai-timeline/data/events.json)、[CSV](https://0-draft.github.io/ai-timeline/data/events.csv)、[Atom フィード](https://0-draft.github.io/ai-timeline/ja/feed.xml)で取れる。
 
 ## トラック
 
