@@ -6,7 +6,7 @@ A dated record of AI products, how people use them, their security incidents, an
 
 **Site: <https://0-draft.github.io/ai-timeline/>** ([日本語](https://0-draft.github.io/ai-timeline/ja/)). README: [日本語](README.ja.md)
 
-The site also has a [list of AI agents with their use, maker, country and price](https://0-draft.github.io/ai-timeline/agents/) ([JSON](https://0-draft.github.io/ai-timeline/data/agents.json)), a [table of which AI clients support remote MCP servers, OAuth, DCR and CIMD](https://0-draft.github.io/ai-timeline/matrix/), a [page of published figures](https://0-draft.github.io/ai-timeline/numbers/), and one page per week. All entries are available as [JSON](https://0-draft.github.io/ai-timeline/data/events.json), [CSV](https://0-draft.github.io/ai-timeline/data/events.csv) and an [Atom feed](https://0-draft.github.io/ai-timeline/feed.xml).
+The site also has a [list of AI agents with their use, maker, country and price](https://0-draft.github.io/ai-timeline/agents/) ([JSON](https://0-draft.github.io/ai-timeline/data/agents.json)), [a yearly ranking of coding agents by outside surveys and benchmarks](https://0-draft.github.io/ai-timeline/rankings/) ([JSON](https://0-draft.github.io/ai-timeline/data/rankings.json)), a [table of which AI clients support remote MCP servers, OAuth, DCR and CIMD](https://0-draft.github.io/ai-timeline/matrix/), a [page of published figures](https://0-draft.github.io/ai-timeline/numbers/), and one page per week. All entries are available as [JSON](https://0-draft.github.io/ai-timeline/data/events.json), [CSV](https://0-draft.github.io/ai-timeline/data/events.csv) and an [Atom feed](https://0-draft.github.io/ai-timeline/feed.xml).
 
 ## Tracks
 

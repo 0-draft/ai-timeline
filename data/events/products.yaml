@@ -174,6 +174,19 @@
     - plugins
     - tools
     - ecosystem
+- date: 2023-04-12
+  track: products
+  kind: agent
+  subject: autogpt
+  title_en: "AutoGPT publishes its first release, v0.1.0"
+  title_ja: "AutoGPT が最初のリリース v0.1.0 を公開"
+  summary_en: "The open source program, then named Auto-GPT, chains GPT-4 calls to work toward a goal the user sets, with web search, memory and file storage."
+  summary_ja: "当時の名前は Auto-GPT。GPT-4 を繰り返し呼び、Web 検索、記憶、ファイル保存を使って、利用者が決めた目標に向けて動くオープンソースのプログラム。"
+  source: https://github.com/Significant-Gravitas/AutoGPT/tree/v0.1.0
+  evidence: "to autonomously achieve whatever goal you set. As one of the first examples of GPT-4 running fully autonomously"
+  tags:
+    - autogpt
+    - open-source
 - date: 2023-05-11
   track: products
   kind: model
@@ -205,6 +218,19 @@
     - function-calling
     - tools
     - api
+- date: 2023-07-06
+  track: products
+  kind: platform
+  subject: openai
+  title_en: "ChatGPT code interpreter starts rolling out to Plus users"
+  title_ja: "ChatGPT の code interpreter が Plus 利用者に提供開始"
+  summary_en: "In beta on the web, ChatGPT can run code and work on uploaded files: analyze data, make charts, edit files and do math."
+  summary_ja: "Web 版のベータ機能として、ChatGPT がコードを実行し、アップロードしたファイルを扱えるように。データ分析、グラフ作成、ファイル編集、計算ができる。"
+  source: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+  evidence: "It lets ChatGPT run code, optionally with access to files you've uploaded."
+  tags:
+    - chatgpt
+    - code-interpreter
 - date: 2023-07-11
   track: products
   kind: model
@@ -330,6 +356,19 @@
     - aws
     - cloud
     - ga
+- date: 2023-10-11
+  track: products
+  kind: agent
+  subject: vercel
+  title_en: "Vercel opens v0 to more users in beta with paid plans"
+  title_ja: "Vercel が v0 をベータに移行し、有料プランを開始"
+  summary_en: "v0 turns a written description into a website interface. Vercel says 100,000 people joined the waitlist in three weeks, and lets in 5,000 more."
+  summary_ja: "v0 は文章での説明から Web サイトの画面を作る。Vercel によると 3 週間で 10 万人が順番待ちに登録し、新たに 5,000 人に開放した。"
+  source: https://vercel.com/blog/announcing-v0-generative-ui
+  evidence: "rolling out access to 5,000 additional users, and introducing subscription plans"
+  tags:
+    - v0
+    - app-builder
 - date: 2023-11-06
   track: products
   kind: platform
@@ -723,6 +762,20 @@
     - api
     - function-calling
     - openai
+- date: 2024-09-01
+  date_precision: month
+  track: products
+  kind: agent
+  subject: replit
+  title_en: "Replit introduces Replit Agent, which builds and deploys apps"
+  title_ja: "Replit がアプリを作って公開まで行う Replit Agent を発表"
+  summary_en: "From a few sentences, the agent sets up the development environment, installs dependencies, runs code and deploys the application."
+  summary_ja: "数行の文章から、開発環境の準備、依存関係のインストール、コードの実行、アプリの公開までを行う。"
+  source: https://replit.com/blog/introducing-replit-agent
+  evidence: "Last week, we launched Replit Agent, our AI system that can create and deploy applications"
+  tags:
+    - replit
+    - app-builder
 - date: 2024-09-12
   track: products
   kind: model
@@ -860,6 +913,19 @@
   tags:
     - deepseek
     - reasoning
+- date: 2024-11-24
+  track: products
+  kind: agent
+  subject: cursor
+  title_en: "Cursor 0.43 adds an early agent to Composer"
+  title_ja: "Cursor 0.43、Composer に初期版のエージェントを追加"
+  summary_en: "The agent picks its own context and can use the terminal. Composer also moves into the sidebar with inline diffs."
+  summary_ja: "エージェントは必要なコンテキストを自分で選び、ターミナルも使える。Composer はサイドバーに移り、差分をその場で表示する。"
+  source: https://cursor.com/changelog/0-43-x
+  evidence: "Early version of an agent in composer that can pick its own context and use the terminal"
+  tags:
+    - cursor
+    - coding-agent
 - date: 2024-12-05
   track: products
   kind: pricing
@@ -891,6 +957,21 @@
     - openai
     - multimodal
     - launch
+- date: 2024-12-10
+  track: products
+  kind: agent
+  subject: cognition
+  title_en: "Devin becomes generally available from $500 a month"
+  title_ja: "Devin が月 500 ドルからの一般提供を開始"
+  summary_en: "Engineering teams can sign up for Devin with no seat limits, a Slack integration, an IDE extension and an API."
+  summary_ja: "開発チームなら誰でも契約できるようになった。人数制限はなく、Slack 連携、IDE 拡張、API が付く。"
+  context_en: "Devin was announced in March 2024 behind a waitlist. Cognition suggests starting it on small frontend bugs, first-draft pull requests and targeted refactors."
+  context_ja: "Devin は 2024 年 3 月にウェイトリスト制で発表されていた。Cognition は、小さなフロントエンドのバグ、PR の下書き、範囲を絞ったリファクタリングから始めるよう勧めている。"
+  source: https://cognition.com/blog/devin-generally-available
+  evidence: "making Devin generally available starting at $500 a month for engineering teams"
+  tags:
+    - devin
+    - coding-agent
 - date: 2024-12-11
   track: products
   kind: model
@@ -1317,6 +1398,19 @@
     - browser-agent
     - chrome
     - computer-use
+- date: 2025-09-10
+  track: products
+  kind: agent
+  subject: replit
+  title_en: "Replit releases Agent 3, which tests the apps it builds"
+  title_ja: "Replit が、作ったアプリを自分でテストする Agent 3 を公開"
+  summary_en: "Agent 3 opens the app in a browser, finds problems and fixes them, and can generate other agents and automations. Replit calls it 10x more autonomous than Agent V2."
+  summary_ja: "アプリをブラウザで開いて問題を見つけて直し、別のエージェントや自動化も作れる。Replit は Agent V2 より 10 倍自律的だと述べる。"
+  source: https://replit.com/blog/introducing-agent-3-our-most-autonomous-agent-yet
+  evidence: "Agent 3 can now generate other agents and automations to streamline your workflows"
+  tags:
+    - replit
+    - app-builder
 - date: 2025-09-29
   track: products
   kind: platform
@@ -1536,6 +1630,21 @@
     - cowork
     - desktop-agent
     - knowledge-work
+- date: 2026-01-29
+  track: products
+  kind: agent
+  subject: openclaw
+  title_en: "OpenClaw takes its current name after passing 100,000 GitHub stars"
+  title_ja: "OpenClaw が現在の名前に。GitHub スターは 10 万超"
+  summary_en: "Peter Steinberger's open source agent, earlier called Clawd and Moltbot, runs on the user's own machine and works from chat apps such as WhatsApp and Slack."
+  summary_ja: "Peter Steinberger のオープンソースのエージェント。旧名は Clawd、Moltbot。利用者自身のマシンで動き、WhatsApp や Slack などのチャットから使う。"
+  context_en: "It began as a weekend project two months earlier."
+  context_ja: "2 か月前に週末の開発として始まった。"
+  source: https://openclaw.ai/blog/introducing-openclaw
+  evidence: "now has over 100,000 GitHub stars and drew 2 million visitors in a single week"
+  tags:
+    - openclaw
+    - open-source
 - date: 2026-02-02
   track: products
   kind: agent
@@ -1805,6 +1914,19 @@
   tags:
     - claude
     - opus
+- date: 2026-09-28
+  track: products
+  kind: agent
+  subject: manus
+  title_en: "Manus 2.0 adds event-triggered automations and a desktop studio"
+  title_ja: "Manus 2.0、イベントで動く自動化とデスクトップの Studio を追加"
+  summary_en: "Work can start when something happens in a connected service, such as a new email. A paid Cloud Computer stays on for long-running projects, and the desktop app becomes Manus Studio, a workspace people share with the agent."
+  summary_ja: "新着メールなど、連携先での出来事をきっかけに作業を始められる。有料の Cloud Computer は、長く動かすプロジェクトのために起動したままにできる。デスクトップアプリは、人とエージェントが一緒に使う作業場 Manus Studio になった。"
+  source: https://manus.im/blog/introducing-manus-2-0
+  evidence: "work can also begin when something happens in a connected service"
+  tags:
+    - manus
+    - automation
 - date: 2026-09-29
   track: products
   kind: agent

@@ -13,7 +13,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = UI[lang];
-const { events, notes, matrix, series, agents } = strata();
+const { events, notes, matrix, series, agents, rankings } = strata();
 
 const today = new Date().toISOString().slice(0, 10);
 const first = events.length ? quarterOf(events[0].date) : quarterOf(today);
@@ -39,6 +39,14 @@ const ways = [
     text: {
       en: `${agents.agents.length} products with their use, maker, country and monthly price.`,
       ja: `${agents.agents.length} 製品の用途、開発元、国、月額を一覧に。`,
+    },
+  },
+  {
+    href: "rankings/",
+    title: { en: "Which agents were the best of each year?", ja: "その年いちばんのエージェントはどれか" },
+    text: {
+      en: `Coding agents placed by surveys and benchmarks, ${rankings.at(-1)!.year} to ${rankings[0].year}. ${rankings[0].year}'s first place: ${rankings[0].ranks[0].name}.`,
+      ja: `${rankings.at(-1)!.year} 年から ${rankings[0].year} 年まで、調査とベンチマークで決めた順位。${rankings[0].year} 年の 1 位は ${rankings[0].ranks[0].name}。`,
     },
   },
   {
@@ -288,6 +296,13 @@ const payload = Object.fromEntries(
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: 1rem 2rem;
+  }
+
+  /* All five in one row where they fit. */
+  @media (min-width: 72rem) {
+    .ways ul {
+      grid-template-columns: repeat(5, 1fr);
+    }
   }
 
   .ways a {

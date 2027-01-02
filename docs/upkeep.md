@@ -35,6 +35,11 @@ For each quote listed, open the page. If the wording moved, copy the new phrase.
 - Re-read the prices in `data/agents.yaml` and set `checked` to the day you did. `verify.ts` catches a changed price only where its quote changed; open the entries with `browser: true` or `unread` by hand. Add products people have started using, and drop ones that closed or merged.
 - Look at `data/sources.yaml`: a feed that returned nothing for three months may have moved; a place that supplied two one-off entries deserves a feed.
 
+## Each January
+
+- Look for evaluations of the year that just ended and add the missing ones to `data/evaluations.yaml`: Stack Overflow, JetBrains, The Pragmatic Engineer, State of AI, Artificial Analysis, Terminal-Bench. See [entries.md](entries.md#ranking-a-year).
+- Benchmark pages change all year. Take the last figures of the year in the first days of January, and write the date in the note.
+
 ## Checks before pushing
 
 ```bash

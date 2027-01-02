@@ -1,0 +1,397 @@
+# Outside evaluations of AI agents, and the agents they rate. /rankings/ is computed from
+# this file (src/lib/ranking.ts); nobody sets a place by hand.
+#
+# agents:       group: coding | builder (tools that build an app from a prompt) are ranked apart.
+#               names: what the product was called that year, when it had another name.
+#               agent: its row in data/agents.yaml. logo: a file in src/assets/logos/.
+# evaluations:  one question of one survey, or one benchmark. Rules for adding one are in
+#               docs/entries.md#ranking-a-year.
+#   kind:       used (share or number of people using it) | liked (satisfaction, admiration)
+#               | tested (benchmark score). Higher must always be better.
+#   evidence:   a phrase on the page that shows its leaders or what it measures.
+#   results:    every agent the page rates and this file lists. General chatbots and plain
+#               editors are left out.
+#   note:       where the numbers are when the page text does not carry them.
+#   approx:     true, or the agents whose value was read by eye off a chart. The page
+#               rounds these and marks them with ~.
+agents:
+  copilot: { name: "GitHub Copilot", group: coding, logo: github-copilot, agent: github-copilot }
+  claude-code: { name: "Claude Code", group: coding, logo: claude-code, agent: claude }
+  cursor: { name: "Cursor", group: coding, logo: cursor, agent: grok }
+  codex: { name: "Codex", group: coding, logo: codex, agent: chatgpt }
+  opencode: { name: "OpenCode", group: coding, logo: opencode, agent: opencode }
+  antigravity: { name: "Google Antigravity", group: coding, logo: antigravity, agent: gemini }
+  jetbrains-ai: { name: "JetBrains AI Assistant", group: coding, logo: jetbrains-ai, agent: junie }
+  junie: { name: "JetBrains Junie", group: coding, logo: junie, agent: junie }
+  windsurf: { name: "Windsurf", group: coding, logo: windsurf, agent: devin, names: { 2023: "Codeium", 2024: "Codeium" } }
+  devin: { name: "Devin", group: coding, logo: devin, agent: devin }
+  tabnine: { name: "Tabnine", group: coding, logo: tabnine }
+  amazon-q: { name: "Amazon Q Developer", group: coding, logo: amazon-q, agent: amazon-q, names: { 2023: "Amazon CodeWhisperer" } }
+  cody: { name: "Sourcegraph Cody", group: coding, logo: cody }
+  cline: { name: "Cline", group: coding, logo: cline }
+  trae: { name: "TRAE", group: coding, logo: trae, agent: trae, names: { 2024: "MarsCode" } }
+  aider: { name: "Aider", group: coding, logo: aider, agent: aider }
+  qodo: { name: "Qodo", group: coding, logo: qodo, agent: qodo, names: { 2024: "CodiumAI" } }
+  augment: { name: "Augment Code", group: coding, logo: augment, agent: augment }
+  zed: { name: "Zed", group: coding, logo: zed, agent: zed }
+  warp: { name: "Warp", group: coding, logo: warp, agent: warp }
+  openhands: { name: "OpenHands", group: coding, logo: openhands, agent: openhands, names: { 2024: "OpenDevin / OpenHands" } }
+  kilo: { name: "Kilo Code", group: coding, logo: kilo, agent: kilo }
+  pi: { name: "Pi", group: coding, logo: pi, agent: pi }
+  amp: { name: "Amp", group: coding, logo: amp, agent: amp }
+  factory: { name: "Factory", group: coding, logo: factory, agent: factory }
+  mistral-vibe: { name: "Mistral Vibe", group: coding, logo: mistral-vibe, agent: mistral-vibe }
+  coderabbit: { name: "CodeRabbit", group: coding, logo: coderabbit, agent: coderabbit }
+  kimi: { name: "Kimi Code CLI", group: coding, logo: kimi, agent: kimi }
+  grok-build: { name: "Grok Build", group: coding, logo: grok, agent: grok }
+  gemini-cli: { name: "Gemini CLI", group: coding, logo: gemini-cli, agent: gemini }
+  gemini-code-assist: { name: "Gemini Code Assist", group: coding }
+  jules: { name: "Google Jules", group: coding }
+  muse-code: { name: "Muse Code", group: coding }
+  deepseek-harness: { name: "DeepSeek Harness", group: coding }
+  qwen-code: { name: "Qwen Code", group: coding }
+  zcode: { name: "ZCode", group: coding }
+  supermaven: { name: "Supermaven", group: coding }
+  blackbox: { name: "Blackbox AI", group: coding }
+  roo-code: { name: "Roo Code", group: coding }
+  continue: { name: "Continue", group: coding }
+  lingma: { name: "Tongyi Lingma", group: coding }
+  gitlab-duo: { name: "GitLab Duo", group: coding }
+  lovable: { name: "Lovable", group: builder, logo: lovable, agent: lovable }
+  v0: { name: "v0", group: builder, logo: v0, agent: v0 }
+  bolt: { name: "Bolt", group: builder, logo: bolt, agent: bolt }
+  replit: { name: "Replit", group: builder, logo: replit, agent: replit, names: { 2023: "Replit Ghostwriter" } }
+  base44: { name: "Base44", group: builder, logo: base44, agent: base44 }
+
+evaluations:
+  - id: so-2023-used
+    year: 2023
+    kind: used
+    publisher: "Stack Overflow"
+    title_en: "Developer Survey 2023: used in the past year"
+    title_ja: "Developer Survey 2023: この 1 年に使った"
+    respondents: 40307
+    unit: "%"
+    source: "https://survey.stackoverflow.co/2023/"
+    evidence: "GitHub Copilot is the overall pick for most used AI developer tool with 55% of respondents"
+    results: { copilot: 54.77, tabnine: 12.88, amazon-q: 5.14, windsurf: 1.25, replit: 0.83 }
+  - id: so-2023-admired
+    year: 2023
+    kind: liked
+    publisher: "Stack Overflow"
+    title_en: "Developer Survey 2023: want to keep using"
+    title_ja: "Developer Survey 2023: 使い続けたい"
+    respondents: 39615
+    unit: "%"
+    source: "https://survey.stackoverflow.co/2023/"
+    evidence: "70%+ of GitHub Copilot users want to use it again next year"
+    note_en: "The figures are in the page's chart, not its text."
+    note_ja: "数字はページ内のグラフにある。"
+    results: { copilot: 72.32, windsurf: 65.08, amazon-q: 52.68, replit: 43.28, tabnine: 36.53 }
+  - id: cmu-2023-used
+    year: 2023
+    kind: used
+    publisher: "Liang, Yang and Myers"
+    title_en: "Usability survey of AI programming assistants: tried it"
+    title_ja: "AI プログラミング支援の使いやすさ調査: 使ったことがある"
+    respondents: 410
+    unit: "people"
+    source: "https://arxiv.org/html/2303.17125v2"
+    evidence: "GitHub Copilot 306 30.5%"
+    results: { copilot: 306, tabnine: 118, amazon-q: 50 }
+  - id: cmu-2023-often
+    year: 2023
+    kind: used
+    publisher: "Liang, Yang and Myers"
+    title_en: "Usability survey of AI programming assistants: uses it daily, of those who tried it"
+    title_ja: "AI プログラミング支援の使いやすさ調査: 試した人のうち毎日使う人"
+    respondents: 410
+    unit: "%"
+    source: "https://arxiv.org/html/2303.17125v2"
+    evidence: "(306), with 46% of its users reporting using the tool frequently"
+    note_en: "Frequently is once a day or more in the paper."
+    note_ja: "論文では 1 日 1 回以上を「頻繁」としている。"
+    results: { copilot: 46, tabnine: 27, amazon-q: 24 }
+  - id: humaneval-2023
+    year: 2023
+    kind: tested
+    publisher: "Yetiştiren et al."
+    title_en: "HumanEval: problems solved correctly"
+    title_ja: "HumanEval: 正しく解けた問題"
+    unit: "%"
+    source: "https://arxiv.org/abs/2304.10778"
+    evidence: "generate correct code 65.2%, 46.3%, and 31.1% of the time"
+    results: { copilot: 46.3, amazon-q: 31.1 }
+  - id: so-2024-used
+    year: 2024
+    kind: used
+    publisher: "Stack Overflow"
+    title_en: "Developer Survey 2024: used in the past year"
+    title_ja: "Developer Survey 2024: この 1 年に使った"
+    respondents: 46208
+    unit: "%"
+    source: "https://survey.stackoverflow.co/2024/technology"
+    evidence: "ChatGPT is used by twice as many developers as its next closest alternative, GitHub Copilot"
+    note_en: "The figures are in the page's chart, not its text."
+    note_ja: "数字はページ内のグラフにある。"
+    results: { copilot: 41.2, windsurf: 6.1, tabnine: 5, amazon-q: 2.6, cody: 1.3, replit: 0.4 }
+  - id: so-2024-admired
+    year: 2024
+    kind: liked
+    publisher: "Stack Overflow"
+    title_en: "Developer Survey 2024: want to keep using"
+    title_ja: "Developer Survey 2024: 使い続けたい"
+    respondents: 45809
+    unit: "%"
+    source: "https://survey.stackoverflow.co/2024/technology"
+    evidence: "Tabnine are least likely to keep using it (36% Admired)"
+    note_en: "The figures are in the page's chart, not its text."
+    note_ja: "数字はページ内のグラフにある。"
+    results: { copilot: 72.1, windsurf: 67.3, cody: 49.7, amazon-q: 46.3, tabnine: 36.1, replit: 36.1 }
+  - id: so-2024-pulse
+    year: 2024
+    kind: liked
+    publisher: "Stack Overflow"
+    title_en: "Code assistant pulse survey: satisfied"
+    title_ja: "コード支援ツールの小規模調査: 満足している"
+    unit: "%"
+    source: "https://stackoverflow.blog/2024/05/29/developers-get-by-with-a-little-help-from-ai-stack-overflow-knows-code-assistant-pulse-survey-results/"
+    evidence: "ranked for top-box satisfaction scores (86%, 72%, 65% respectively)"
+    results: { windsurf: 86, copilot: 72 }
+  - id: jetbrains-2024-tried
+    year: 2024
+    kind: used
+    publisher: "JetBrains"
+    title_en: "Developer Ecosystem 2024: tried it for coding"
+    title_ja: "Developer Ecosystem 2024: 開発で試した"
+    respondents: 18633
+    unit: "%"
+    source: "https://www.jetbrains.com/lp/devecosystem-2024/"
+    evidence: "GitHub Copilot, has been tried by 40%"
+    note_en: "Counted by this site from the raw answers JetBrains shares on the page, with its weights. The page itself gives 40% for Copilot."
+    note_ja: "JetBrains がページで公開している回答データを、付属の重みを使ってこのサイトで集計した。ページ本文の Copilot は 40%。"
+    results: { copilot: 41.87, jetbrains-ai: 14.61, tabnine: 6.62, windsurf: 5.9, amazon-q: 4.2, blackbox: 3.65, gemini-code-assist: 2.98, cursor: 2.61, lingma: 2.5, zed: 1.46, replit: 0.95, qodo: 0.72, cody: 0.7, devin: 0.51, gitlab-duo: 0.44, coderabbit: 0.33, openhands: 0.22 }
+  - id: pragmatic-2024-used
+    year: 2024
+    kind: used
+    publisher: "The Pragmatic Engineer"
+    title_en: "AI tooling survey 2024: tried or used"
+    title_ja: "AI ツール調査 2024: 試した、または使っている"
+    respondents: 216
+    unit: "people"
+    source: "https://newsletter.pragmaticengineer.com/p/ai-tooling-2024"
+    evidence: "ChatGPT and GitHub Copilot dominate the AI tooling race"
+    note_en: "Read off the chart, which shows bars without numbers."
+    note_ja: "数字のない棒グラフから読み取った値。"
+    approx: true
+    results: { copilot: 145, jetbrains-ai: 12, tabnine: 7, cursor: 6, windsurf: 6, cody: 5, qodo: 5, amazon-q: 3, continue: 2, gitlab-duo: 2 }
+  - id: so-2025-agents
+    year: 2025
+    kind: used
+    publisher: "Stack Overflow"
+    title_en: "Developer Survey 2025: agents and assistants used"
+    title_ja: "Developer Survey 2025: 使ったエージェントと支援ツール"
+    respondents: 8323
+    unit: "%"
+    source: "https://survey.stackoverflow.co/2025/ai"
+    evidence: "ChatGPT (82%) and GitHub Copilot (68%) are the clear market leaders"
+    note_en: "Asked of people who use or build agents. The figures are in the page's chart, not its text."
+    note_ja: "エージェントを使う人、作る人だけへの質問。数字はページ内のグラフにある。"
+    results: { copilot: 67.9, claude-code: 40.77, v0: 9.07, bolt: 6.5, lovable: 5.71, tabnine: 5, replit: 4.99, amazon-q: 3.86, blackbox: 3.45, roo-code: 3.38, cody: 3.05, devin: 2.73, openhands: 1.02 }
+  - id: so-2025-editors
+    year: 2025
+    kind: used
+    publisher: "Stack Overflow"
+    title_en: "Developer Survey 2025: AI editors used"
+    title_ja: "Developer Survey 2025: 使った AI エディタ"
+    respondents: 26143
+    unit: "%"
+    source: "https://survey.stackoverflow.co/2025/technology"
+    evidence: "AI-enabled editors like Claude Code and Cursor are attracting interest"
+    note_en: "The Cline figure covers Cline and Roo Code. The figures are in the page's chart, not its text."
+    note_ja: "Cline は Roo Code との合算。数字はページ内のグラフにある。"
+    results: { cursor: 17.86, claude-code: 9.69, windsurf: 4.87, lovable: 2.38, bolt: 2.29, cline: 2.2, aider: 1.93, trae: 0.84 }
+  - id: so-2025-admired
+    year: 2025
+    kind: liked
+    publisher: "Stack Overflow"
+    title_en: "Developer Survey 2025: want to keep using"
+    title_ja: "Developer Survey 2025: 使い続けたい"
+    unit: "%"
+    source: "https://survey.stackoverflow.co/2025/technology"
+    evidence: "the proportion of users that have used the same technology in the past year and want to continue using it"
+    note_en: "The Cline figure covers Cline and Roo Code. The figures are in the page's chart, not its text."
+    note_ja: "Cline は Roo Code との合算。数字はページ内のグラフにある。"
+    results: { claude-code: 52.55, cursor: 46.7, cline: 44.77, aider: 43.85, windsurf: 41.76, trae: 41.55, lovable: 36.6, bolt: 36.39 }
+  - id: jetbrains-2025-used
+    year: 2025
+    kind: used
+    publisher: "JetBrains"
+    title_en: "Developer Ecosystem 2025: regularly used for coding"
+    title_ja: "Developer Ecosystem 2025: 開発で日ごろ使う"
+    respondents: 22156
+    unit: "%"
+    source: "https://devecosystem-2025.jetbrains.com/2025/artificial-intelligence"
+    evidence: "The tool landscape shows developers are experimenting with different types of AI tools"
+    note_en: "Counted by this site from the raw answers JetBrains shares for the survey, with its weights."
+    note_ja: "JetBrains が公開している回答データを、付属の重みを使ってこのサイトで集計した。"
+    results: { copilot: 32.26, cursor: 14.22, jetbrains-ai: 13.55, junie: 4.82, claude-code: 4.61, lingma: 4.22, windsurf: 2.61, trae: 2.48, gemini-code-assist: 2.06, v0: 1.63, amazon-q: 1.6, cline: 1.57, zed: 1.08, bolt: 0.92, continue: 0.66, lovable: 0.6, aider: 0.53, tabnine: 0.52, devin: 0.43, codex: 0.4, replit: 0.34, jules: 0.27, cody: 0.26, qodo: 0.18, gitlab-duo: 0.11 }
+  - id: pragmatic-2025-used
+    year: 2025
+    kind: used
+    publisher: "The Pragmatic Engineer"
+    title_en: "Reader survey 2025: AI tools used"
+    title_ja: "読者調査 2025: 使っている AI ツール"
+    respondents: 2997
+    unit: "people"
+    source: "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-2025-survey"
+    evidence: "GitHub Copilot (still) wildly popular"
+    note_en: "Answers closed in May 2025, as Claude Code was released. Read off the chart, which shows bars without numbers."
+    note_ja: "回答の締め切りは Claude Code が公開された 2025 年 5 月。数字のない棒グラフから読み取った値。"
+    approx: true
+    results: { copilot: 1410, cursor: 655, windsurf: 77, zed: 77, claude-code: 65, warp: 45, jetbrains-ai: 41, amazon-q: 30, aider: 29, cline: 27, v0: 23, tabnine: 16, augment: 13, coderabbit: 13, bolt: 8, lovable: 8, devin: 8, junie: 7, replit: 7 }
+  - id: state-of-ai-2025-used
+    year: 2025
+    kind: used
+    publisher: "Devographics"
+    title_en: "State of AI 2025: used it"
+    title_ja: "State of AI 2025: 使ったことがある"
+    respondents: 4018
+    unit: "%"
+    source: "https://2025.stateofai.dev/en-US/coding-assistants/"
+    evidence: "GitHub Copilot top the usage and positive sentiment rankings"
+    note_en: "Cursor and Windsurf come from the survey's page on editors, and the app builders from its page on code generation."
+    note_ja: "Cursor と Windsurf は同じ調査のエディタのページ、アプリ生成ツールはコード生成のページの数字。"
+    results: { copilot: 71.1, cursor: 33.1, v0: 26.5, tabnine: 17.1, bolt: 13.3, jetbrains-ai: 12.7, supermaven: 9.9, qodo: 7.6, windsurf: 7.5, amazon-q: 7.1, replit: 4.4, aider: 3.1, lovable: 3.1 }
+  - id: so-2026-used
+    year: 2026
+    kind: used
+    publisher: "Stack Overflow"
+    title_en: "Developer Survey 2026: coding agents used"
+    title_ja: "Developer Survey 2026: 使ったコーディングエージェント"
+    respondents: 12255
+    unit: "%"
+    source: "https://survey.stackoverflow.co/2026/ai/data"
+    evidence: "Claude Code (66%) and GitHub Copilot (59%) are the clear leaders"
+    results: { claude-code: 65.5, copilot: 58.7, codex: 29.5, cursor: 25.5, antigravity: 16, gemini-code-assist: 14.6, opencode: 13.6, jetbrains-ai: 12.8, windsurf: 6.5, warp: 5.2, cline: 4.5, pi: 4.4, amazon-q: 3.9, continue: 3.8, mistral-vibe: 3.2, kilo: 3.2, devin: 2.9, jules: 2.5, tabnine: 2.1, aider: 2.1, qodo: 1.7, blackbox: 1.6, supermaven: 1.3, trae: 1.3, augment: 1.2, cody: 0.9 }
+  - id: so-2026-builders
+    year: 2026
+    kind: used
+    publisher: "Stack Overflow"
+    title_en: "Developer Survey 2026: no-code agent builders used"
+    title_ja: "Developer Survey 2026: 使ったノーコードのツール"
+    respondents: 2219
+    unit: "%"
+    source: "https://survey.stackoverflow.co/2026/ai/data"
+    evidence: "Lovable leads at 38%, with Replit and v0 near 28%"
+    results: { lovable: 38.3, replit: 28.3, v0: 27.5, bolt: 17.2, base44: 11.3 }
+  - id: jetbrains-2026-used
+    year: 2026
+    kind: used
+    publisher: "JetBrains"
+    title_en: "AI Pulse, January 2026: used at work"
+    title_ja: "AI Pulse 2026 年 1 月: 仕事で使っている"
+    respondents: 10000
+    unit: "%"
+    source: "https://blog.jetbrains.com/research/2026/04/which-ai-coding-tools-do-developers-actually-use-at-work/"
+    evidence: "GitHub Copilot is still the most widely known and adopted AI coding tool"
+    results: { copilot: 29, cursor: 18, claude-code: 18, jetbrains-ai: 9, antigravity: 6, junie: 5, codex: 3 }
+  - id: pragmatic-2026-used
+    year: 2026
+    kind: used
+    publisher: "The Pragmatic Engineer"
+    title_en: "AI tooling survey 2026: used for coding"
+    title_ja: "AI ツール調査 2026: 開発で使っている"
+    respondents: 906
+    unit: "people"
+    source: "https://newsletter.pragmaticengineer.com/p/ai-tooling-2026"
+    evidence: "Claude Code is already the most-used tool, overtaking both GitHub Copilot and Cursor"
+    note_en: "Read off the chart, which shows bars without numbers."
+    note_ja: "数字のない棒グラフから読み取った値。"
+    approx: true
+    results: { claude-code: 572, copilot: 420, cursor: 321, codex: 186, gemini-cli: 107, opencode: 92, antigravity: 83, junie: 55, zed: 55, windsurf: 41, amp: 19, augment: 13, factory: 9 }
+  - id: pragmatic-2026-loved
+    year: 2026
+    kind: liked
+    publisher: "The Pragmatic Engineer"
+    title_en: "AI tooling survey 2026: loves using it most"
+    title_ja: "AI ツール調査 2026: 一番好きで使っている"
+    respondents: 906
+    unit: "%"
+    source: "https://newsletter.pragmaticengineer.com/p/ai-tooling-2026"
+    evidence: "Claude Code is the most loved tool at 46%, far ahead of Cursor on 19% and GitHub Copilot at 9%"
+    note_en: "Below the first three, read off the chart, which shows bars without numbers."
+    note_ja: "4 位以下は、数字のない棒グラフから読み取った値。"
+    approx: [codex, opencode, antigravity, junie, windsurf, augment]
+    results: { claude-code: 46, cursor: 19, copilot: 9, codex: 8.1, opencode: 6.7, antigravity: 2.5, junie: 1.5, windsurf: 1.5, augment: 1.2 }
+  - id: state-of-ai-2026-used
+    year: 2026
+    kind: used
+    publisher: "Devographics"
+    title_en: "State of AI 2026: used it"
+    title_ja: "State of AI 2026: 使ったことがある"
+    respondents: 6972
+    unit: "%"
+    source: "https://2026.stateofai.dev/en-US/coding-agents-assistants/"
+    evidence: "Claude Code topping the rankings even if GitHub Copilot technically has a larger user base"
+    note_en: "Devin's share is what is left after those who had only heard of it, or had not."
+    note_ja: "Devin は、聞いたことがあるだけの人と知らない人を引いた残り。"
+    results: { copilot: 67.9, claude-code: 62.9, codex: 34.5, jetbrains-ai: 13.5, tabnine: 8.1, supermaven: 6.3, devin: 2.9 }
+  - id: state-of-ai-2026-sentiment
+    year: 2026
+    kind: liked
+    publisher: "Devographics"
+    title_en: "State of AI 2026: positive opinion"
+    title_ja: "State of AI 2026: 良い印象を持っている"
+    respondents: 6972
+    unit: "%"
+    source: "https://2026.stateofai.dev/en-US/"
+    evidence: "Claude Code taking the lead when looking at positive respondent sentiment"
+    note_en: "The page names the top three only."
+    note_ja: "ページに出ているのは上位 3 つだけ。"
+    results: { claude-code: 42.3, codex: 26.3, copilot: 22.6 }
+  - id: state-of-ai-2026-apps
+    year: 2026
+    kind: used
+    publisher: "Devographics"
+    title_en: "State of AI 2026: used to generate apps"
+    title_ja: "State of AI 2026: アプリ生成に使っている"
+    respondents: 6063
+    unit: "people"
+    source: "https://2026.stateofai.dev/en-US/other-tools/"
+    evidence: "There's no shortage of tools promising to generate an entire app based on a single prompt"
+    results: { v0: 730, lovable: 567, bolt: 277 }
+  - id: black-duck-2026-used
+    year: 2026
+    kind: used
+    publisher: "Black Duck"
+    title_en: "State of AI-Powered Software Development: in active use"
+    title_ja: "State of AI-Powered Software Development: 現場で使っている"
+    unit: "%"
+    source: "https://www.blackduck.com/resources/analyst-reports/state-of-ai-powered-software-development.html"
+    evidence: "GitHub Copilot (83%) and Claude Code (63%) are, by far, the most popular"
+    results: { copilot: 83, claude-code: 63, amazon-q: 49, cursor: 28, windsurf: 24, antigravity: 20, tabnine: 16 }
+  - id: aa-2026
+    year: 2026
+    kind: tested
+    publisher: "Artificial Analysis"
+    title_en: "Coding Agent Index v2.1"
+    title_ja: "Coding Agent Index v2.1"
+    unit: "points"
+    source: "https://artificialanalysis.ai/agents/coding-agents"
+    evidence: "Artificial Analysis Coding Agent Index v2.1 incorporates 3 benchmarks"
+    note_en: "Best model and setting of each agent, read from the page's data on January 2, 2027."
+    note_ja: "エージェントごとに一番良いモデルと設定の点。2027 年 1 月 2 日にページのデータから読み取った。"
+    results: { copilot: 60.1, claude-code: 59.8, antigravity: 58.8, devin: 58.4, codex: 55.3, muse-code: 54.5, deepseek-harness: 49, kimi: 48.6, mistral-vibe: 47.5, grok-build: 41.6, opencode: 40.1, zcode: 36.8, qwen-code: 34.7, pi: 29.8 }
+  - id: terminal-bench-2026
+    year: 2026
+    kind: tested
+    publisher: "Terminal-Bench"
+    title_en: "Terminal-Bench 4.1: tasks solved"
+    title_ja: "Terminal-Bench 4.1: 解けた課題"
+    unit: "%"
+    source: "https://www.tbench.ai/"
+    evidence: "Resolution rate of Terminal-Bench 4.1 tasks"
+    note_en: "Best model and setting of each agent, read from the page's data on January 2, 2027. Terminal-Bench lists only runs its own team made (github.com/harbor-framework/terminal-bench/issues/1507)."
+    note_ja: "エージェントごとに一番良いモデルと設定の点。2027 年 1 月 2 日にページのデータから読み取った。載るのは運営チームが自分で走らせた結果だけ (github.com/harbor-framework/terminal-bench/issues/1507)。"
+    results: { copilot: 71.21, claude-code: 70.3, codex: 68.18, antigravity: 64.55, muse-code: 47.27, grok-build: 38.79 }
