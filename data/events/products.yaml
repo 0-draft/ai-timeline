@@ -775,6 +775,20 @@
     - api
     - function-calling
     - openai
+- date: 2024-09-01
+  date_precision: month
+  track: products
+  kind: agent
+  subject: replit
+  title_en: "Replit introduces Replit Agent, which builds and deploys apps"
+  title_ja: "Replit がアプリを作って公開まで行う Replit Agent を発表"
+  summary_en: "From a few sentences, the agent sets up the development environment, installs dependencies, runs code and deploys the application."
+  summary_ja: "数行の文章から、開発環境の準備、依存関係のインストール、コードの実行、アプリの公開までを行う。"
+  source: https://replit.com/blog/introducing-replit-agent
+  evidence: "Last week, we launched Replit Agent, our AI system that can create and deploy applications"
+  tags:
+    - replit
+    - app-builder
 - date: 2024-09-12
   track: products
   kind: model
@@ -790,19 +804,6 @@
   tags:
     - o1
     - reasoning
-- date: 2024-09-16
-  track: products
-  kind: agent
-  subject: replit
-  title_en: "Replit introduces Replit Agent, which builds and deploys apps"
-  title_ja: "Replit がアプリを作って公開まで行う Replit Agent を発表"
-  summary_en: "From a few sentences, the agent sets up the development environment, installs dependencies, runs code and deploys the application."
-  summary_ja: "数行の文章から、開発環境の準備、依存関係のインストール、コードの実行、アプリの公開までを行う。"
-  source: https://replit.com/blog/introducing-replit-agent
-  evidence: "we launched Replit Agent, our AI system that can create and deploy applications"
-  tags:
-    - replit
-    - app-builder
 - date: 2024-09-19
   track: products
   kind: model
