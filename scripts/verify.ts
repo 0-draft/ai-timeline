@@ -18,6 +18,8 @@ interface Quote {
   where: string;
   source: string;
   evidence: string;
+  /** The page needs a browser, so a missing phrase says nothing here. */
+  browser?: boolean;
 }
 
 const args = process.argv.slice(2);
@@ -36,25 +38,29 @@ let quotes: Quote[] = [
   ...data.events.filter((e) => e.evidence).map((e) => ({ where: `event ${e.id}`, source: e.source, evidence: e.evidence! })),
   ...data.series.flatMap((s) => s.points.map((p) => ({ where: `series ${s.id} ${p.date}`, source: p.source, evidence: p.evidence }))),
   ...data.matrix.cells.map((c) => ({ where: `matrix ${c.client}/${c.capability}`, source: c.source, evidence: c.evidence })),
+  ...data.agents.makers.filter((m) => m.country).map((m) => ({ where: `maker ${m.id}`, source: m.source!, evidence: m.evidence!, browser: m.browser })),
+  ...data.agents.agents.flatMap((a) => a.plans.map((pl) => ({ where: `agent ${a.id}/${pl.name}`, source: pl.source, evidence: pl.evidence, browser: pl.browser }))),
 ];
 
 const ref = flag("--diff");
 if (ref) {
   const old = new Set<string>();
   const files = execFileSync("git", ["ls-tree", "-r", "--name-only", ref, "data/"], { encoding: "utf8" }).split("\n").filter((f) => f.endsWith(".yaml"));
-  const walk = (v: unknown): void => {
-    if (Array.isArray(v)) v.forEach(walk);
+  // A plan in agents.yaml without its own source uses its agent's.
+  const walk = (v: unknown, outer?: string): void => {
+    if (Array.isArray(v)) v.forEach((x) => walk(x, outer));
     else if (v && typeof v === "object") {
       const o = v as Record<string, unknown>;
-      if (typeof o.source === "string" && typeof o.evidence === "string") old.add(`${o.source}\n${o.evidence}`);
-      Object.values(o).forEach(walk);
+      const source = typeof o.source === "string" ? o.source : outer;
+      if (source && typeof o.evidence === "string") old.add(`${source}\n${o.evidence}`);
+      Object.values(o).forEach((x) => walk(x, source));
     }
   };
   for (const f of files) walk(parse(execFileSync("git", ["show", `${ref}:${f}`], { encoding: "utf8" })));
   quotes = quotes.filter((q) => !old.has(`${q.source}\n${q.evidence}`));
 }
 
-const urls = [...new Set(quotes.map((q) => q.source))];
+const urls = [...new Set(quotes.filter((q) => !q.browser).map((q) => q.source))];
 console.log(`checking ${quotes.length} quote(s) on ${urls.length} page(s)`);
 const pages = new Map(
   await pool(urls, 6, async (u) => [u, await fetchText(u)] as const),
@@ -63,6 +69,10 @@ const pages = new Map(
 const missing: Quote[] = [];
 const unreachable: (Quote & { why: string })[] = [];
 for (const q of quotes) {
+  if (q.browser) {
+    unreachable.push({ ...q, why: "needs a browser" });
+    continue;
+  }
   const page = pages.get(q.source)!;
   if (!page.ok) {
     unreachable.push({ ...q, why: page.error ?? `HTTP ${page.status}` });

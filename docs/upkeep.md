@@ -32,6 +32,7 @@ For each quote listed, open the page. If the wording moved, copy the new phrase.
 - Add a note for the quarter that just ended in `data/notes.yaml`, in English and Japanese. It may only say what the entries in that band show.
 - Look at blank cells in `data/matrix.yaml` (the support table). Client release notes are the source; a cell with only a current docs page gets `date_precision: observed`.
 - Check whether a new client or capability belongs in the table, and whether a series has a new annual value (Stack Overflow survey in summer, Pew, McKinsey/AI Index in spring).
+- Re-read the prices in `data/agents.yaml` and set `checked` to the day you did. `verify.ts` catches a changed price only where its quote changed; open the entries with `browser: true` or `unread` by hand. Add products people have started using, and drop ones that closed or merged.
 - Look at `data/sources.yaml`: a feed that returned nothing for three months may have moved; a place that supplied two one-off entries deserves a feed.
 
 ## Checks before pushing

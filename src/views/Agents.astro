@@ -1,0 +1,674 @@
+---
+import { strata, USES, AUDIENCES, COUNTRIES, type Agent, type Plan } from "../lib/data.ts";
+import { UI, USE_LABEL, AUDIENCE_LABEL, COUNTRY_LABEL, fmtDate, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ja = lang === "ja";
+const t = UI[lang];
+const { checked, agents } = strata().agents;
+
+const files = import.meta.glob<string>("../assets/logos/*", { eager: true, query: "?url", import: "default" });
+const logoOf = new Map(Object.entries(files).map(([path, src]) => [path.split("/").pop()!.replace(/\.\w+$/, ""), src]));
+
+const SIGN = { USD: "$", EUR: "€", CNY: "CN¥", JPY: "¥" } as const;
+const money = (a: Agent, v: number) => `${SIGN[a.currency]}${v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+
+// Price scale: free has its own stop on the left, then a log scale from $5 to $1,000.
+const LO = 5;
+const HI = 1000;
+const FREE = 3;
+const x = (v: number) => (v === 0 ? FREE : 12 + (Math.log(v / LO) / Math.log(HI / LO)) * 86);
+const TICKS = [0, 10, 20, 50, 100, 200, 500, 1000];
+
+const label = (a: Agent, p: Plan) => {
+  if (p.usage) return p.usage[lang];
+  if (p.price === null) return ja ? "要問い合わせ" : "On request";
+  if (p.price === 0) return ja ? "無料" : "Free";
+  return money(a, p.price);
+};
+const unit = (p: Plan) => {
+  if (!p.price) return "";
+  const per = p.per === "seat" ? (ja ? "/人" : "/user") : p.per === "team" ? (ja ? "/チーム" : "/team") : "";
+  return per + (p.annual ? (ja ? " 年払い" : " yearly") : "");
+};
+const freeName = (p: Plan) => p.price === 0 && /^free$/i.test(p.name);
+
+const rows = agents.map((a) => {
+  const paid = a.plans.filter((p) => p.price).map((p) => p.price!);
+  const free = a.plans.some((p) => p.price === 0);
+  const usd = a.currency === "USD";
+  const low = usd && paid.length ? Math.min(...paid) : null;
+  // One dot per price; the same price for one person and for a team stays one dot.
+  const dots = usd ? a.plans.filter((p) => p.price !== null && p.price <= HI).filter((p, i, all) => all.findIndex((q) => q.price === p.price) === i) : [];
+  return { a, free, low, dots };
+});
+const countries = COUNTRIES.filter((c) => agents.some((a) => a.maker.country === c));
+const countBy = (f: (a: Agent) => boolean) => agents.filter(f).length;
+---
+
+<section class="wrap intro">
+  <h1>{t.nav.agents}</h1>
+  <p class="lead">{t.agentsLead}</p>
+</section>
+
+<section class="wrap">
+  <form class="controls" id="controls" aria-label={ja ? "絞り込み" : "Filters"}>
+    <fieldset class="uses">
+      <legend>{ja ? "用途" : "Use"}</legend>
+      <label><input type="radio" name="use" value="" checked /><span>{ja ? "すべて" : "All"}</span></label>
+      {
+        USES.map((u) => (
+          <label>
+            <input type="radio" name="use" value={u} />
+            <span>{USE_LABEL[u][lang]}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <div class="selects">
+      <label>
+        {ja ? "誰向け" : "For"}
+        <select name="for">
+          <option value="">{ja ? "すべて" : "Anyone"}</option>
+          {AUDIENCES.map((v) => <option value={v}>{AUDIENCE_LABEL[v][lang]}</option>)}
+        </select>
+      </label>
+      <label>
+        {ja ? "開発元の国" : "Made in"}
+        <select name="country">
+          <option value="">{ja ? "すべて" : "Any country"}</option>
+          {countries.map((c) => <option value={c}>{`${COUNTRY_LABEL[c][lang]} (${countBy((a) => a.maker.country === c)})`}</option>)}
+        </select>
+      </label>
+      <label>
+        {ja ? "月額の予算" : "Monthly budget"}
+        <select name="budget">
+          <option value="">{ja ? "指定なし" : "Any"}</option>
+          <option value="0">{ja ? "無料で使える" : "Free to start"}</option>
+          {[10, 20, 50, 100].map((v) => <option value={v}>{ja ? `$${v} 以下の有料プラン` : `Paid plan up to $${v}`}</option>)}
+        </select>
+      </label>
+      <label>
+        {ja ? "並び順" : "Order"}
+        <select name="sort">
+          <option value="kind">{ja ? "種類ごと" : "By kind"}</option>
+          <option value="price">{ja ? "有料プランが安い順" : "Cheapest paid plan"}</option>
+          <option value="name">{ja ? "名前順" : "Name"}</option>
+        </select>
+      </label>
+      <label class="search">
+        {ja ? "名前で探す" : "Find by name"}
+        <input type="search" name="q" autocomplete="off" />
+      </label>
+    </div>
+  </form>
+
+  <div class="status">
+    <p aria-live="polite">
+      <output id="shown" class="num">{agents.length}</output>{ja ? ` / ${agents.length} 製品` : ` of ${agents.length} products`}
+    </p>
+    <p class="key">
+      <span><i class="dot"></i>{ja ? "個人またはチーム定額" : "Per account or flat for a team"}</span>
+      <span><i class="dot seat"></i>{ja ? "1 人あたり" : "Per user"}</span>
+    </p>
+  </div>
+
+  <table class="agents">
+    <thead>
+      <tr>
+        <th scope="col">{ja ? "製品と開発元" : "Product and maker"}</th>
+        <th scope="col">{ja ? "何に使うか、誰向けか" : "What it is for, and for whom"}</th>
+        <th scope="col">
+          <span class="colname">{ja ? "月額 (米ドル)" : "Price a month (US$)"}</span>
+          <span class="scale" aria-hidden="true">
+            {TICKS.map((v) => <span style={`left:${x(v)}%`}>{v === 0 ? (ja ? "無料" : "Free") : v === 1000 ? "$1k" : `$${v}`}</span>)}
+          </span>
+        </th>
+      </tr>
+    </thead>
+    <tbody id="rows">
+      {
+        rows.map(({ a, free, low, dots }, i) => (
+          <tr
+            id={a.id}
+            data-i={i}
+            data-name={a.name.toLowerCase()}
+            data-find={[a.name, ...a.includes, a.maker.name, a.job[lang]].join(" ").toLowerCase()}
+            data-uses={a.uses.join(" ")}
+            data-for={a.for.join(" ")}
+            data-country={a.maker.country ?? ""}
+            data-free={free ? "1" : ""}
+            data-low={low ?? ""}
+          >
+            <th scope="row"><div class="product">
+              <img src={logoOf.get(a.id)} alt="" width="32" height="32" loading={i > 12 ? "lazy" : undefined} />
+              <span class="who">
+                <span class="name">{a.name}</span>
+                {a.includes.length > 0 && <span class="with">{ja ? `${a.includes.join("、")} を含む` : `Includes ${a.includes.join(", ")}`}</span>}
+                <span class="maker">
+                  {a.maker.name}
+                  {", "}
+                  {a.maker.country ? (
+                    <a href={a.maker.source} target="_blank" rel="noopener" title={`“${a.maker.evidence}”`}>{COUNTRY_LABEL[a.maker.country][lang]}</a>
+                  ) : (
+                    <span>{ja ? "国の記載なし" : "country not stated"}</span>
+                  )}
+                </span>
+              </span>
+            </div></th>
+            <td class="what">
+              <p>{a.job[lang]}</p>
+              <p class="tags">
+                {a.uses.map((u) => USE_LABEL[u][lang]).join(ja ? "、" : ", ")}
+                <span>{ja ? `${a.for.map((v) => AUDIENCE_LABEL[v][lang]).join("、")}向け` : `For ${a.for.map((v) => AUDIENCE_LABEL[v][lang].toLowerCase()).join(", ")}`}</span>
+                {a.openSource && <span>{ja ? "オープンソース" : "Open source"}</span>}
+              </p>
+            </td>
+            <td class="cost">
+              {dots.length > 0 && (
+                <div class="track" aria-hidden="true">
+                  {dots.length > 1 && <i class="span" style={`left:${x(Math.min(...dots.map((p) => p.price!)))}%;right:${100 - x(Math.max(...dots.map((p) => p.price!)))}%`} />}
+                  {dots.map((p) => <i class:list={["dot", { seat: p.per === "seat" }]} style={`left:${x(p.price!)}%`} title={`${p.name}: ${label(a, p)}${unit(p)}`} />)}
+                </div>
+              )}
+              {a.plans.length > 0 ? (
+                <ul class="plans">
+                  {a.plans.map((p) => (
+                    <li>
+                      <a href={p.source} target="_blank" rel="noopener" title={`“${p.evidence}”`}>
+                        {!freeName(p) && <span class="plan">{p.name}</span>} <span class="amount">{label(a, p)}</span>
+                        {unit(p) && <span class="unit">{unit(p)}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="unread">
+                  <a href={a.source} target="_blank" rel="noopener">
+                    {a.unread === "login"
+                      ? ja ? "価格はログイン後に表示" : "Prices shown after sign-in"
+                      : ja ? "価格ページを読み取れず、未確認" : "Price page could not be read"}
+                  </a>
+                </p>
+              )}
+              {a.note && <p class="note">{a.note[lang]}</p>}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p id="none" class="none" hidden>{ja ? "当てはまる製品がありません。条件を減らしてください。" : "No product matches. Remove a filter."}</p>
+
+  <div class="caveats prose">
+    <p>
+      {ja
+        ? `価格は ${fmtDate(checked, lang)}に確認した税抜の通常価格で、月払いの額です。「年払い」は、年契約の月あたりの額しか載っていないもの。米ドル以外の価格は換算せず、目盛りにも載せていません。`
+        : `List prices before tax, read on ${fmtDate(checked, lang)}, for monthly billing. "Yearly" means the page only gives the monthly price of a yearly contract. Prices in other currencies are not converted or placed on the scale.`}
+    </p>
+    <p>
+      {ja
+        ? "国は、開発元の規約や会社ページにある所在地、設立地、準拠法から取りました。用途と対象は、製品ページをもとにこのサイトで分類したものです。価格が非公開の法人プランは省いています。"
+        : "Countries come from the address, place of incorporation or governing law on the maker's own pages. Uses and audiences are this site's sorting, based on the product pages. Enterprise plans without a published price are left out."}
+    </p>
+    <p>{ja ? "ロゴは各社の商標です。" : "Logos are trademarks of their owners."}</p>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("controls") as HTMLFormElement | null;
+  const body = document.getElementById("rows");
+  if (form && body) {
+    const rows = Array.from(body.querySelectorAll<HTMLTableRowElement>("tr"));
+    const shown = document.getElementById("shown")!;
+    const none = document.getElementById("none")!;
+    const keys = ["use", "for", "country", "budget", "sort", "q"];
+    const low = (r: HTMLElement) => (r.dataset.low ? Number(r.dataset.low) : Infinity);
+
+    const apply = () => {
+      const f = new FormData(form);
+      const v = Object.fromEntries(keys.map((k) => [k, String(f.get(k) ?? "").trim()]));
+      let n = 0;
+      for (const r of rows) {
+        const d = r.dataset;
+        const ok =
+          (!v.use || d.uses!.split(" ").includes(v.use)) &&
+          (!v.for || d.for!.split(" ").includes(v.for)) &&
+          (!v.country || d.country === v.country) &&
+          (!v.budget || (v.budget === "0" ? d.free === "1" : low(r) <= Number(v.budget))) &&
+          (!v.q || d.find!.includes(v.q.toLowerCase()));
+        r.hidden = !ok;
+        if (ok) n++;
+      }
+      const order = [...rows].sort((a, b) => {
+        if (v.sort === "name") return a.dataset.name!.localeCompare(b.dataset.name!);
+        if (v.sort === "price" && low(a) !== low(b)) return low(a) < low(b) ? -1 : 1;
+        return Number(a.dataset.i) - Number(b.dataset.i);
+      });
+      body.append(...order);
+      shown.textContent = String(n);
+      none.hidden = n > 0;
+      // Keep the choice in the address, so a filtered list can be shared.
+      const q = new URLSearchParams(keys.filter((k) => v[k] && !(k === "sort" && v[k] === "kind")).map((k) => [k, v[k]]));
+      history.replaceState(null, "", `${location.pathname}${q.size ? `?${q}` : ""}${location.hash}`);
+    };
+
+    for (const [k, val] of new URLSearchParams(location.search)) {
+      const el = form.elements.namedItem(k);
+      if (el instanceof RadioNodeList || el instanceof HTMLSelectElement || el instanceof HTMLInputElement) el.value = val;
+    }
+    form.addEventListener("input", apply);
+    form.addEventListener("submit", (e) => e.preventDefault());
+    apply();
+  }
+</script>
+
+<style>
+  .intro {
+    padding-block: clamp(2rem, 5vw, 3rem) 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-stretch: 100%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .controls {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .uses {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .uses legend {
+    padding: 0;
+    margin-bottom: 0.3rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .uses label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .uses input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .uses span {
+    display: block;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--rule);
+    background: var(--card);
+    line-height: 1.5;
+  }
+
+  .uses input:hover + span {
+    border-color: var(--ink);
+  }
+
+  .uses input:checked + span {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .uses input:focus-visible + span {
+    outline: 3px solid var(--auth);
+    outline-offset: 2px;
+  }
+
+  .selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .selects label {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  select,
+  input[type="search"] {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    padding: 0.35rem 0.5rem;
+    height: 2.5rem;
+    min-width: 0;
+  }
+
+  .status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    margin-block: 1.5rem 0.25rem;
+  }
+
+  #shown {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--products);
+  }
+
+  .dot.seat {
+    background: var(--paper);
+  }
+
+  .agents {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .agents th,
+  .agents td {
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+    padding: 0.9rem 1.5rem 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .agents td:last-child,
+  .agents th:last-child {
+    padding-right: 0;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--paper);
+    border-bottom: 0 !important;
+    box-shadow: inset 0 -2px var(--ink);
+    padding-block: 0.6rem 0.5rem !important;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  thead th:nth-child(1) {
+    width: 27%;
+  }
+
+  thead th:nth-child(2) {
+    width: 29%;
+  }
+
+  .colname {
+    display: block;
+  }
+
+  .scale {
+    position: relative;
+    display: block;
+    height: 1.25rem;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .scale span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .scale span:first-child {
+    transform: translateX(-30%);
+  }
+
+  .scale span:last-child {
+    transform: translateX(-80%);
+  }
+
+  .product {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  tbody tr {
+    scroll-margin-top: 4.5rem;
+  }
+
+  tbody tr[hidden] {
+    display: none;
+  }
+
+  tbody tr:target {
+    background: var(--card);
+  }
+
+  th img {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+    margin-top: 0.1rem;
+  }
+
+  .who {
+    min-width: 0;
+    display: grid;
+    gap: 0.1rem;
+    line-height: 1.4;
+  }
+
+  .name {
+    font-size: 1.1875rem;
+    font-weight: 760;
+    line-height: 1.25;
+  }
+
+  .with,
+  .maker {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .what {
+    line-height: 1.5;
+  }
+
+  .tags {
+    margin-top: 0.3rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .tags span {
+    display: block;
+  }
+
+  .track {
+    position: relative;
+    height: 1.25rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .track::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: 1px solid var(--rule);
+  }
+
+  .track .span {
+    position: absolute;
+    top: calc(50% - 1px);
+    height: 3px;
+    background: var(--ink);
+  }
+
+  .track .dot {
+    position: absolute;
+    top: 50%;
+    width: 1rem;
+    height: 1rem;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px var(--paper);
+  }
+
+  .plans {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.1rem;
+    line-height: 1.6;
+  }
+
+  .plans li {
+    white-space: nowrap;
+  }
+
+  .plans a {
+    text-decoration: none;
+  }
+
+  .plans a:hover {
+    text-decoration: underline;
+  }
+
+  .plan,
+  .unit {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .amount {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .none {
+    padding-block: 2rem;
+  }
+
+  .caveats {
+    margin-top: 2rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 52rem) {
+    .agents,
+    .agents tbody {
+      display: block;
+    }
+
+    .agents thead {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: block;
+    }
+
+    thead tr {
+      display: block;
+    }
+
+    thead th:nth-child(-n + 2) {
+      display: none;
+    }
+
+    thead th:last-child {
+      display: block;
+      position: static;
+      width: auto;
+    }
+
+    tbody tr {
+      display: grid;
+      gap: 0.5rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .agents tbody th,
+    .agents tbody td {
+      border: 0;
+      padding: 0;
+    }
+
+    /* One line that scrolls sideways, so the list starts on the first screen. */
+    .uses {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      min-width: 0;
+    }
+
+    .uses label {
+      flex: none;
+    }
+
+    .controls {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .selects label {
+      flex: 1 1 9rem;
+    }
+
+    .plans li {
+      white-space: normal;
+    }
+  }
+</style>

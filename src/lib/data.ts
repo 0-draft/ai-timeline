@@ -84,6 +84,56 @@ export interface Cell {
   evidence: string;
 }
 
+export const USES = ["general", "coding", "review", "apps", "research", "secretary", "automation", "support", "voice", "browser", "platform"] as const;
+export type Use = (typeof USES)[number];
+export const AUDIENCES = ["personal", "developer", "team", "enterprise"] as const;
+export type Audience = (typeof AUDIENCES)[number];
+export const COUNTRIES = ["US", "CN", "FR", "DE", "NL", "SE", "IL", "AU", "JP", "SG"] as const;
+export type Country = (typeof COUNTRIES)[number];
+export const CURRENCIES = ["USD", "EUR", "CNY", "JPY"] as const;
+export type Currency = (typeof CURRENCIES)[number];
+
+export interface Maker {
+  id: string;
+  name: string;
+  /** null: no page by the maker says where it is, or no company is behind the project. */
+  country: Country | null;
+  source?: string;
+  evidence?: string;
+  browser: boolean;
+}
+
+export interface Plan {
+  name: string;
+  /** Per month. null when the plan is charged by use or quoted on request. */
+  price: number | null;
+  per: "account" | "seat" | "team";
+  /** The page only shows the monthly price of a yearly contract. */
+  annual: boolean;
+  usage?: { en: string; ja: string };
+  source: string;
+  evidence: string;
+  /** Scripts cannot read the page; the quote was checked in a browser. */
+  browser: boolean;
+}
+
+export interface Agent {
+  id: string;
+  name: string;
+  includes: string[];
+  maker: Maker;
+  uses: Use[];
+  for: Audience[];
+  openSource: boolean;
+  job: { en: string; ja: string };
+  note?: { en: string; ja: string };
+  source: string;
+  currency: Currency;
+  /** Why there are no plans: the price page needs a login, or blocks scripts. */
+  unread?: "login" | "bot";
+  plans: Plan[];
+}
+
 export interface Note {
   quarter: string; // 2025-Q2
   en: string;
@@ -95,6 +145,7 @@ export interface Strata {
   series: Series[];
   matrix: { capabilities: Capability[]; clients: Client[]; cells: Cell[] };
   notes: Note[];
+  agents: { checked: string; makers: Maker[]; agents: Agent[] };
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -288,6 +339,85 @@ function loadMatrix(p: Problems, today: string): Strata["matrix"] {
   return { capabilities, clients, cells };
 }
 
+function loadAgents(p: Problems, today: string): Strata["agents"] {
+  const path = join(DATA, "agents.yaml");
+  if (!existsSync(path)) return { checked: today, makers: [], agents: [] };
+  const raw = read(path) as any;
+  if (!realDate(raw?.checked)) p.add("agents.yaml", `bad checked ${raw?.checked}`);
+  else if (raw.checked > today) p.add("agents.yaml", "checked is in the future");
+
+  const makers = new Map<string, Maker>();
+  for (const [id, m] of Object.entries<any>(raw?.makers ?? {})) {
+    const at = `agents.yaml makers.${id}`;
+    if (!str(m?.name)) p.add(at, "missing name");
+    if (m?.country === undefined) p.add(at, "missing country (null if no page says)");
+    if (m?.country) {
+      if (!COUNTRIES.includes(m.country)) p.add(at, `unknown country ${m.country}`);
+      if (!url(m.source)) p.add(at, "bad source");
+      if (!str(m.evidence)) p.add(at, "missing evidence");
+    }
+    makers.set(id, { id, name: m?.name, country: m?.country ?? null, source: m?.source, evidence: m?.evidence, browser: m?.browser === true });
+  }
+
+  const seen = new Set<string>();
+  const used = new Set<string>();
+  const agents: Agent[] = (raw?.agents ?? []).map((a: any, i: number) => {
+    const at = `agents.yaml ${a?.id ?? `agents[${i}]`}`;
+    for (const k of ["id", "name", "job_en", "job_ja"]) if (!str(a?.[k])) p.add(at, `missing ${k}`);
+    if (seen.has(a?.id)) p.add(at, "duplicate id");
+    seen.add(a?.id);
+    used.add(a?.maker);
+    if (!makers.has(a?.maker)) p.add(at, `unknown maker ${a?.maker}`);
+    if (!url(a?.source)) p.add(at, "bad source");
+    for (const [k, allowed] of [["uses", USES], ["for", AUDIENCES]] as const) {
+      if (!Array.isArray(a?.[k]) || !a[k].length) p.add(at, `${k} must be a non-empty list`);
+      else for (const v of a[k]) if (!(allowed as readonly string[]).includes(v)) p.add(at, `unknown ${k} value ${v}`);
+    }
+    if ((a?.note_en === undefined) !== (a?.note_ja === undefined)) p.add(at, "note_en and note_ja go together");
+    if (a?.currency !== undefined && !CURRENCIES.includes(a.currency)) p.add(at, `unknown currency ${a.currency}`);
+    if (a?.unread !== undefined && !["login", "bot"].includes(a.unread)) p.add(at, `bad unread ${a.unread}`);
+    if (!a?.plans?.length && !a?.unread) p.add(at, "no plans; say why with unread");
+    const plans: Plan[] = (a?.plans ?? []).map((pl: any, j: number) => {
+      const pat = `${at} plans[${j}] ${pl?.name}`;
+      if (!str(pl?.name)) p.add(pat, "missing name");
+      const kinds = [typeof pl?.price === "number" && pl.price >= 0, str(pl?.usage_en) && str(pl?.usage_ja), pl?.custom === true];
+      if (kinds.filter(Boolean).length !== 1) p.add(pat, "needs exactly one of price, usage_en + usage_ja, custom: true");
+      if (pl?.per !== undefined && !["seat", "team"].includes(pl.per)) p.add(pat, `bad per ${pl.per}`);
+      if (pl?.source !== undefined && !url(pl.source)) p.add(pat, "bad source");
+      if (!str(pl?.evidence)) p.add(pat, "missing evidence");
+      return {
+        name: pl?.name,
+        price: pl?.price ?? null,
+        per: pl?.per ?? "account",
+        annual: pl?.annual === true,
+        usage: str(pl?.usage_en) ? { en: pl.usage_en, ja: pl.usage_ja } : undefined,
+        source: pl?.source ?? a?.source,
+        evidence: pl?.evidence,
+        browser: pl?.browser === true,
+      };
+    });
+    return {
+      id: a?.id,
+      name: a?.name,
+      includes: a?.includes ?? [],
+      maker: makers.get(a?.maker)!,
+      uses: a?.uses ?? [],
+      for: a?.for ?? [],
+      openSource: a?.open_source === true,
+      job: { en: a?.job_en, ja: a?.job_ja },
+      note: str(a?.note_en) ? { en: a.note_en, ja: a.note_ja } : undefined,
+      source: a?.source,
+      currency: a?.currency ?? "USD",
+      unread: a?.unread,
+      plans,
+    };
+  });
+  for (const id of makers.keys()) if (!used.has(id)) p.add(`agents.yaml makers.${id}`, "no agent uses this maker");
+  const logos = new Set(readdirSync(join(ROOT, "src/assets/logos")).map((f) => f.replace(/\.\w+$/, "")));
+  for (const a of agents) if (!logos.has(a.id)) p.add(`agents.yaml ${a.id}`, "no logo in src/assets/logos/");
+  return { checked: raw?.checked, makers: [...makers.values()], agents };
+}
+
 function loadNotes(p: Problems): Note[] {
   const path = join(DATA, "notes.yaml");
   if (!existsSync(path)) return [];
@@ -307,6 +437,7 @@ export function load(today = new Date().toISOString().slice(0, 10)): { data: Str
     series: loadSeries(p, today),
     matrix: loadMatrix(p, today),
     notes: loadNotes(p),
+    agents: loadAgents(p, today),
   };
   return { data, problems: p.list };
 }
