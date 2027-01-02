@@ -110,7 +110,9 @@ await pool(agents, 8, async (a) => {
   const page = await fetchText(a.source);
   if (!page.ok) {
     const line = `- ${a.name}: <${a.source}> (${page.status ? `HTTP ${page.status}` : "no answer"})`;
-    (page.status === 404 || page.status === 410 ? gone : unread).push(line);
+    // A site known to refuse scripts may answer them with a 404 for a page that is there.
+    const missing = (page.status === 404 || page.status === 410) && !a.unread;
+    (missing ? gone : unread).push(line);
     return;
   }
   const text = page.text.replace(/\s+/g, " ");
