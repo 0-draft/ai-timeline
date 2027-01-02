@@ -635,8 +635,8 @@
   track: usage
   kind: milestone
   subject: manus-revenue
-  title_en: "Manus passes $100M in ARR eight months after launch"
-  title_ja: "Manus の ARR が公開 8 か月で 1 億ドルを超える"
+  title_en: "Manus says it passed $100M in ARR eight months after launch"
+  title_ja: "Manus「公開 8 か月で ARR 1 億ドルを突破」"
   summary_en: "Manus also reports a total revenue run rate above $125M and over 80 million virtual computers created since launch."
   summary_ja: "全体の売上は年換算で 1.25 億ドル超、公開以来作った仮想コンピュータは 8,000 万台超と報告した。"
   source: https://manus.im/blog/manus-100m-arr
@@ -908,8 +908,8 @@
   track: usage
   kind: milestone
   subject: cognition-revenue
-  title_en: "Cognition, maker of Devin, crosses $1B in run-rate revenue"
-  title_ja: "Devin の Cognition、年換算売上が 10 億ドルを超える"
+  title_en: "Cognition, maker of Devin, says it crossed $1B in run-rate revenue"
+  title_ja: "Devin の Cognition「年換算売上が 10 億ドルを突破」"
   summary_en: "Cognition says it reached $1 billion in annualized revenue less than two years after Devin became generally available."
   summary_ja: "Cognition によると、Devin の一般提供から 2 年足らずで年換算売上が 10 億ドルに達した。"
   source: https://cognition.com/blog/1b-run-rate
