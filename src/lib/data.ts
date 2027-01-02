@@ -560,6 +560,7 @@ function loadEvaluations(p: Problems, today: string, agents: Agent[], skipped: S
     const results = e?.results ?? {};
     if (Object.keys(results).length < 2) p.add(at, "needs at least two results");
     for (const [k, v] of Object.entries(results)) {
+      // Places come from shares of a sum, which needs figures from zero up, more being better.
       if (!keys.has(k)) p.add(at, `unknown agent ${k}`);
       if (typeof v !== "number" || v < 0 || (e.unit === "%" && v > 100)) p.add(at, `bad value for ${k}: ${v}`);
       used.add(k);

@@ -59,10 +59,7 @@ const show = (e: Evaluation, key: string) => {
   if (e.approx.includes(key)) return e.unit === "%" ? `~${Math.round(v)}%` : `~${Math.max(10, Math.round(v / 10) * 10).toLocaleString("en")}`;
   return e.unit === "%" ? `${v >= 10 ? Math.round(v) : v.toFixed(1)}%` : v.toLocaleString("en");
 };
-const beat = (r: Rank) => {
-  const draws = r.drawn ? (ja ? ` ${r.drawn} 分` : `, drew ${r.drawn}`) : "";
-  return ja ? `${r.rivals} 戦 ${r.beaten} 勝${draws}` : `Beat ${r.beaten} of ${r.rivals}${draws}`;
-};
+const share = (r: Rank) => (ja ? `平均の取り分 ${(r.share * 100).toFixed(1)}%` : `Average share ${(r.share * 100).toFixed(1)}%`);
 const byYear = coding.map((c) => ({ year: c.year, parts: rankings.filter((r) => r.year === c.year) }));
 ---
 
@@ -130,7 +127,7 @@ const byYear = coding.map((c) => ({ year: c.year, parts: rankings.filter((r) => 
                         <img src={logoOf.get(r.logo)} alt="" width="36" height="36" loading="lazy" />
                         <span>
                           {r.agent ? <a href={`${href(lang, "agents/")}#${r.agent}`}>{r.name}</a> : r.name}
-                          <small>{[beat(r), change(y, r), soldAs(r)].filter(Boolean).join(ja ? "。" : ". ")}</small>
+                          <small>{[share(r), change(y, r), soldAs(r)].filter(Boolean).join(ja ? "。" : ". ")}</small>
                         </span>
                       </div>
                     </th>
@@ -167,8 +164,13 @@ const byYear = coding.map((c) => ({ year: c.year, parts: rankings.filter((r) => 
   <h2>{ja ? "順位の決め方" : "How places are decided"}</h2>
   <p>
     {ja
-      ? "2 つのエージェントを、両方を扱った評価だけで比べます。上だった評価が多い方の勝ち、同数なら引き分けです。勝った相手の割合が高い順に並べ、引き分けは半分と数えます。割合、人数、テストの点を無理に同じ物差しへ直さずに済みます。"
-      : "Every two agents are compared on the evaluations that rated both. The one ahead in more of them wins, and equal counts are a draw. Places follow the share of rivals beaten, with a draw as half. Percentages, head counts and test scores never have to be forced onto one scale."}
+      ? "2 つのエージェントを、両方を扱った評価だけで比べます。それぞれの評価で、2 つの数字を足した合計のうち何割を取ったかを見ます。60 対 40 なら 60%、同点なら 50% です。それを評価ごと、次に相手ごとに平均した「平均の取り分」が高い順に並べます。大差の勝ちは、僅差の勝ちより重くなります。"
+      : "Every two agents are compared on the evaluations that rated both. In each one an agent takes its part of the two figures added up: 60 against 40 is 60%, a tie is 50%. That is averaged over the evaluations, then over all rivals, and places follow this average share. A wide lead counts for more than a narrow one."}
+  </p>
+  <p>
+    {ja
+      ? "2027 年 1 月 3 日までは差の大きさを見ず、上だった評価の数だけで決めていました。その日の時点で、2026 年の 1 位は GitHub Copilot、2 位は Claude Code でした。今の数え方に変えて、この 2 つが入れ替わりました。"
+      : "Until January 3, 2027, the size of a lead was ignored and only the number of evaluations won counted. On that day it put GitHub Copilot first in 2026 and Claude Code second. The change swapped the two."}
   </p>
   <p>
     {ja

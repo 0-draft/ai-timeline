@@ -50,10 +50,11 @@ The positions are worked out at build time by `src/lib/map.ts`. Nothing is place
 
 ## Ranking a year
 
-Nobody sets a place by hand. `src/lib/ranking.ts` works the places out from `data/evaluations.yaml`, so ranking a year means adding that year's evaluations.
+Nobody sets a place by hand. `src/lib/ranking.ts` works the places out from `data/evaluations.yaml`, so ranking a year means adding that year's evaluations. Places follow the average share an agent takes against each rival, so the size of a lead counts. If the method changes, say on the page what changed, when, and which first places it moved.
 
 - Use a survey or benchmark run by someone other than the makers of the agents it compares, or one where the maker is only one of many rated. It must rate at least two agents on the same question. Boards that makers fill with their own runs, such as SWE-bench, do not count.
 - Copy every figure for an agent listed under `agents`, good or bad. Skip write-in answers: nobody else had the option.
+- More has to be better. Leave out measures where a lower figure wins, such as cost or time.
 - One question is one evaluation. A survey that asks what people use and what they like gives two.
 - Put it under the year its answers or results are from. If the figures are not in the page text, say where they are in `note_en`/`note_ja`. When the publisher shares the raw answers but prints only some of the shares, count them all from the raw answers in one way and say so; do not mix the two.
 - Add an evaluation because it meets these rules, never for what it does to the order. Check the year's other known surveys before you stop.
