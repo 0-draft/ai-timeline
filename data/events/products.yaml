@@ -1933,8 +1933,8 @@
   subject: manus
   title_en: "Manus 2.0 adds event-triggered automations and a desktop studio"
   title_ja: "Manus 2.0、イベントで動く自動化とデスクトップの Studio を追加"
-  summary_en: "Work can start when something happens in a connected service, such as a new email. A paid Cloud Computer stays on for long-running projects."
-  summary_ja: "新着メールなど、連携先での出来事をきっかけに作業を始められる。有料の Cloud Computer は、長く動かすプロジェクトのために起動したままにできる。"
+  summary_en: "Work can start when something happens in a connected service, such as a new email. A paid Cloud Computer stays on for long-running projects, and the desktop app becomes Manus Studio, a workspace people share with the agent."
+  summary_ja: "新着メールなど、連携先での出来事をきっかけに作業を始められる。有料の Cloud Computer は、長く動かすプロジェクトのために起動したままにできる。デスクトップアプリは、人とエージェントが一緒に使う作業場 Manus Studio になった。"
   source: https://manus.im/blog/introducing-manus-2-0
   evidence: "work can also begin when something happens in a connected service"
   tags:
