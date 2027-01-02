@@ -115,7 +115,7 @@ export const UI = {
   en: {
     siteName: "AI timeline",
     tagline: "AI products, how people use them, and how agents sign in and get permission, recorded week by week since 2022.",
-    nav: { column: "Timeline", agents: "AI agents", matrix: "MCP client support", numbers: "Numbers", weeks: "Weekly", topics: "Topics", about: "Method" },
+    nav: { column: "Timeline", agents: "AI agents", rankings: "Rankings", matrix: "MCP client support", numbers: "Numbers", weeks: "Weekly", topics: "Topics", about: "Method" },
     otherLang: "日本語",
     newestTop: "Newest at the top. A quarter gets taller when more happened in it.",
     filter: "Show",
@@ -128,6 +128,7 @@ export const UI = {
     asOf: "As of",
     matrixLead:
       "Which AI clients can talk to MCP servers, and how they sign in to them. Drag the date to watch support spread. A question mark means no source was found, not that the feature is missing.",
+    rankingsLead: "The best AI agents of each year, in this site's own opinion. No votes and no benchmark score, but every pick links to what happened that year.",
     agentsLead:
       "What each agent is for, who makes it, where the maker is based, and what it costs a month. Every price links to the page it was read from.",
     cellsFilled: "Supported features across all clients",
@@ -153,7 +154,7 @@ export const UI = {
   ja: {
     siteName: "AI timeline",
     tagline: "AI のプロダクト、使われ方、そしてエージェントの認証と認可。2022 年からの変化を週ごとに記録しています。",
-    nav: { column: "年表", agents: "AI エージェント", matrix: "MCP クライアント対応表", numbers: "数字", weeks: "週ごと", topics: "トピック", about: "方法" },
+    nav: { column: "年表", agents: "AI エージェント", rankings: "ランキング", matrix: "MCP クライアント対応表", numbers: "数字", weeks: "週ごと", topics: "トピック", about: "方法" },
     otherLang: "English",
     newestTop: "新しいものが上。その四半期に起きたことが多いほど縦に長くなります。",
     filter: "表示",
@@ -166,6 +167,7 @@ export const UI = {
     asOf: "時点",
     matrixLead:
       "どの AI クライアントが MCP サーバーにつながり、どうやってサインインするか。日付を動かすと対応が広がっていく様子が見えます。「?」は出典が見つかっていないという意味で、未対応とは限りません。",
+    rankingsLead: "このサイトが独断で決めた、年ごとの AI エージェントの順位。投票もベンチマークの点数もなし。ただし、選んだ理由にはその年の記録を付けています。",
     agentsLead: "どのエージェントが何に向いていて、どの国の誰が作り、月いくらかかるか。価格はすべて、読み取った元のページにリンクしています。",
     cellsFilled: "全クライアントで対応済みの機能の数",
     numbersLead: "発表元が公表した数字そのままです。各点から元のページに飛べます。",

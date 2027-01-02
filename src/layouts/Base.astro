@@ -10,7 +10,7 @@ interface Props {
   description?: string;
   /** Path of this page without the language prefix, e.g. "matrix/". */
   path: string;
-  current?: "column" | "agents" | "matrix" | "numbers" | "weeks" | "topics" | "about";
+  current?: "column" | "agents" | "rankings" | "matrix" | "numbers" | "weeks" | "topics" | "about";
 }
 
 const { lang, title, description, path, current } = Astro.props;
@@ -20,6 +20,7 @@ const fullTitle = title ? `${title} | ${t.siteName}` : t.siteName;
 const nav = [
   ["column", ""],
   ["agents", "agents/"],
+  ["rankings", "rankings/"],
   ["matrix", "matrix/"],
   ["numbers", "numbers/"],
   ["weeks", "weeks/"],

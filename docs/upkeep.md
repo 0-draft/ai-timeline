@@ -35,6 +35,10 @@ For each quote listed, open the page. If the wording moved, copy the new phrase.
 - Re-read the prices in `data/agents.yaml` and set `checked` to the day you did. `verify.ts` catches a changed price only where its quote changed; open the entries with `browser: true` or `unread` by hand. Add products people have started using, and drop ones that closed or merged.
 - Look at `data/sources.yaml`: a feed that returned nothing for three months may have moved; a place that supplied two one-off entries deserves a feed.
 
+## Each January
+
+- Rank the year that just ended in `data/rankings.yaml`. See [entries.md](entries.md#ranking-a-year).
+
 ## Checks before pushing
 
 ```bash

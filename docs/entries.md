@@ -28,6 +28,10 @@ Add the product to `agents` in `data/agents.yaml`, its maker to `makers` if it i
 
 If a page shows prices only to a browser, or changes its text between requests, quote what the browser shows and set `browser: true`. If it needs a login or blocks scripts, use `unread` and leave `plans` empty.
 
+## Ranking a year
+
+`data/rankings.yaml` is opinion, and the page says so. The facts in each reason are not: they must come from the entries listed under it, dated that year. If the entry is missing, add it first. Use the same `key` for the same agent in every year, so the chart can join its places.
+
 ## Layout
 
 ```text
@@ -35,6 +39,7 @@ data/events/       one YAML file per track
 data/series.yaml   numeric series for /numbers/
 data/matrix.yaml   client support table for /matrix/
 data/agents.yaml   AI agents, makers and prices for /agents/
+data/rankings.yaml this site's yearly ranking of agents for /rankings/
 data/notes.yaml    margin notes on the timeline, one per quarter at most
 data/sources.yaml  feeds the weekly collector reads
 scripts/           validate, verify, collect, and the weekly draft step

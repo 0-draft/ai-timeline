@@ -140,7 +140,24 @@ export interface Note {
   ja: string;
 }
 
+export interface Rank {
+  /** The same key in two years is the same agent. */
+  key: string;
+  name: string;
+  logo: string;
+  agent?: string;
+  why: { en: string; ja: string };
+  entries: StrataEvent[];
+}
+
+export interface YearRanking {
+  year: number;
+  title: { en: string; ja: string };
+  ranks: Rank[];
+}
+
 export interface Strata {
+  rankings: YearRanking[];
   events: StrataEvent[];
   series: Series[];
   matrix: { capabilities: Capability[]; clients: Client[]; cells: Cell[] };
@@ -420,6 +437,42 @@ function loadAgents(p: Problems, today: string): Strata["agents"] {
   return { checked: raw?.checked, makers: [...makers.values()], agents };
 }
 
+function loadRankings(p: Problems, events: StrataEvent[], agents: Agent[]): YearRanking[] {
+  const path = join(DATA, "rankings.yaml");
+  if (!existsSync(path)) return [];
+  const byId = new Map(events.map((e) => [e.id, e]));
+  const agentIds = new Set(agents.map((a) => a.id));
+  const logos = new Set(readdirSync(join(ROOT, "src/assets/logos")).map((f) => f.replace(/\.\w+$/, "")));
+  const years = new Set<number>();
+  const out: YearRanking[] = ((read(path) as any) ?? []).map((y: any, i: number) => {
+    const at = `rankings.yaml ${y?.year ?? `#${i + 1}`}`;
+    if (!Number.isInteger(y?.year)) p.add(at, "bad year");
+    if (years.has(y?.year)) p.add(at, "duplicate year");
+    years.add(y?.year);
+    if (!str(y?.title_en) || !str(y?.title_ja)) p.add(at, "needs title_en and title_ja");
+    if (!Array.isArray(y?.ranks) || !y.ranks.length || y.ranks.length > 10) p.add(at, "needs 1 to 10 ranks");
+    const keys = new Set<string>();
+    const ranks: Rank[] = (y?.ranks ?? []).map((r: any) => {
+      const rat = `${at} ${r?.key}`;
+      for (const k of ["key", "name", "logo", "why_en", "why_ja"]) if (!str(r?.[k])) p.add(rat, `missing ${k}`);
+      if (keys.has(r?.key)) p.add(rat, "ranked twice");
+      keys.add(r?.key);
+      if (!logos.has(r?.logo)) p.add(rat, `no logo ${r?.logo} in src/assets/logos/`);
+      if (r?.agent !== undefined && !agentIds.has(r.agent)) p.add(rat, `unknown agent ${r.agent}`);
+      if (!r?.entries?.length) p.add(rat, "needs at least one entry");
+      const entries = (r?.entries ?? []).flatMap((id: string) => {
+        const e = byId.get(id);
+        if (!e) p.add(rat, `no entry ${id}`);
+        else if (!e.date.startsWith(`${y.year}-`)) p.add(rat, `entry ${id} is not from ${y.year}`);
+        return e ? [e] : [];
+      });
+      return { key: r?.key, name: r?.name, logo: r?.logo, agent: r?.agent, why: { en: r?.why_en, ja: r?.why_ja }, entries };
+    });
+    return { year: y?.year, title: { en: y?.title_en, ja: y?.title_ja }, ranks };
+  });
+  return out.sort((a, b) => b.year - a.year);
+}
+
 function loadNotes(p: Problems): Note[] {
   const path = join(DATA, "notes.yaml");
   if (!existsSync(path)) return [];
@@ -434,12 +487,15 @@ function loadNotes(p: Problems): Note[] {
 
 export function load(today = new Date().toISOString().slice(0, 10)): { data: Strata; problems: string[] } {
   const p = new Problems();
+  const events = loadEvents(p, today);
+  const agents = loadAgents(p, today);
   const data: Strata = {
-    events: loadEvents(p, today),
+    events,
     series: loadSeries(p, today),
     matrix: loadMatrix(p, today),
     notes: loadNotes(p),
-    agents: loadAgents(p, today),
+    agents,
+    rankings: loadRankings(p, events, agents.agents),
   };
   return { data, problems: p.list };
 }

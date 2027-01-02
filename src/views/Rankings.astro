@@ -1,0 +1,393 @@
+---
+import { strata, type Rank } from "../lib/data.ts";
+import { UI, href, type Lang } from "../lib/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ja = lang === "ja";
+const t = UI[lang];
+const { rankings } = strata();
+
+const files = import.meta.glob<string>("../assets/logos/*", { eager: true, query: "?url", import: "default" });
+const logoOf = new Map(Object.entries(files).map(([path, src]) => [path.split("/").pop()!.replace(/\.\w+$/, ""), src]));
+
+// Chart: years left to right, first place on top. Lines join an agent's places in consecutive years.
+const years = [...rankings].reverse();
+const ROWS = Math.max(...years.map((y) => y.ranks.length));
+const COL = 100 / years.length;
+const placeIn = (year: number, key: string) => (rankings.find((y) => y.year === year)?.ranks.findIndex((r) => r.key === key) ?? -1) + 1;
+const lines = years.flatMap((y, c) =>
+  y.ranks.flatMap((r, i) => {
+    const next = placeIn(y.year + 1, r.key);
+    if (!next) return [];
+    const [x0, x1, y0, y1] = [c * COL + 1, (c + 1) * COL + 1, i + 0.5, next - 0.5];
+    const turn = x0 + COL * 0.62;
+    const mid = (turn + x1) / 2;
+    return [{ key: r.key, d: `M ${x0} ${y0} H ${turn} C ${mid} ${y0} ${mid} ${y1} ${x1} ${y1}` }];
+  }),
+);
+
+function change(year: number, r: Rank, place: number): string {
+  if (year === years[0].year) return "";
+  const before = placeIn(year - 1, r.key);
+  if (!before) {
+    const seen = years.some((y) => y.year < year && y.ranks.some((x) => x.key === r.key));
+    return seen ? (ja ? "返り咲き" : "Back in") : ja ? "初登場" : "New";
+  }
+  if (before === place) return ja ? "前年と同じ" : "Same as last year";
+  const n = Math.abs(before - place);
+  return before > place ? (ja ? `前年から ${n} つ上` : `Up ${n}`) : ja ? `前年から ${n} つ下` : `Down ${n}`;
+}
+---
+
+<section class="wrap intro">
+  <h1>{t.nav.rankings}</h1>
+  <p class="lead">{t.rankingsLead}</p>
+</section>
+
+<section class="wrap" aria-label={ja ? "順位の移り変わり" : "How the places changed"}>
+  <div class="chart" id="chart" style={`--rows:${ROWS};--cols:${years.length}`}>
+    <div class="heads">{years.map((y) => <a href={`#y${y.year}`}>{y.year}</a>)}</div>
+    <div class="plot">
+      <svg viewBox={`0 0 100 ${ROWS}`} preserveAspectRatio="none" aria-hidden="true">
+        {lines.map((l) => <path d={l.d} data-key={l.key} vector-effect="non-scaling-stroke" />)}
+      </svg>
+      {
+        years.map((y, c) => (
+          <ol aria-label={String(y.year)} style={`left:${c * COL}%`}>
+            {y.ranks.map((r, i) => (
+              <li class:list={{ first: i === 0 }}>
+                <a href={`#${y.year}-${r.key}`} data-key={r.key}>
+                  <span class="n num" aria-hidden="true">{i + 1}</span>
+                  <img src={logoOf.get(r.logo)} alt="" width="32" height="32" />
+                  <span class="name">{r.name}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{
+  rankings.map((y) => (
+    <section class="wrap year" id={`y${y.year}`}>
+      <header>
+        <h2>{y.year}</h2>
+        <p>{y.title[lang]}</p>
+      </header>
+      <ol>
+        {y.ranks.map((r, i) => (
+          <li id={`${y.year}-${r.key}`} class:list={{ first: i === 0 }}>
+            <span class="place num" aria-hidden="true">{i + 1}</span>
+            <img src={logoOf.get(r.logo)} alt="" width="40" height="40" loading="lazy" />
+            <div class="body">
+              <h3>
+                {r.agent ? <a href={`${href(lang, "agents/")}#${r.agent}`}>{r.name}</a> : r.name}
+                <span class="change">{change(y.year, r, i + 1)}</span>
+              </h3>
+              <p class="why">{r.why[lang]}</p>
+              <ul>
+                {r.entries.map((e) => (
+                  <li><a href={href(lang, `entries/${e.id}/`)}>{e.title[lang]}</a></li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))
+}
+
+<section class="wrap rules prose">
+  <h2>{ja ? "決め方" : "How places are decided"}</h2>
+  <p>
+    {ja
+      ? "見るのは 3 つ。実際に使われたか、自分で仕事を終わらせたか、ほかが後を追ったか。点数は付けず、最後は好みで決めています。数は年ごとに違い、載せたいものだけを載せています。"
+      : "Three things count: whether people used it, whether it finished work on its own, and whether others followed it. There is no score, and taste settles the rest. Each year has as many places as it earned."}
+  </p>
+  <p>
+    {ja ? "異論は " : "Disagree? "}
+    <a href="https://github.com/0-draft/ai-timeline/issues">{ja ? "GitHub の Issue" : "Open an issue on GitHub"}</a>
+    {ja ? " へどうぞ。ロゴは各社の商標です。" : ". Logos are trademarks of their owners."}
+  </p>
+</section>
+
+<script>
+  // Point at an agent to follow it through the years.
+  const chart = document.getElementById("chart");
+  if (chart) {
+    const marks = Array.from(chart.querySelectorAll<HTMLElement | SVGElement>("[data-key]"));
+    const follow = (key?: string) => {
+      chart.classList.toggle("following", Boolean(key));
+      for (const m of marks) m.classList.toggle("on", m.dataset.key === key);
+    };
+    const keyOf = (e: Event) => (e.target as Element).closest<HTMLElement>("a[data-key]")?.dataset.key;
+    chart.addEventListener("pointerover", (e) => follow(keyOf(e)));
+    chart.addEventListener("pointerleave", () => follow());
+    chart.addEventListener("focusin", (e) => follow(keyOf(e)));
+    chart.addEventListener("focusout", () => follow());
+  }
+</script>
+
+<style>
+  .intro {
+    padding-block: clamp(2rem, 5vw, 3rem) 1.5rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .heads {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .heads a {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    padding-block: 0.25rem;
+  }
+
+  .heads a:hover {
+    text-decoration: underline;
+  }
+
+  .plot {
+    --row: 3.25rem;
+    position: relative;
+    height: calc(var(--rows) * var(--row));
+    margin-top: 0.5rem;
+  }
+
+  .plot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .plot path {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 3;
+  }
+
+  .plot path.on {
+    stroke: var(--ink);
+    stroke-width: 4;
+  }
+
+  .plot ol {
+    position: absolute;
+    top: 0;
+    width: calc(100% / var(--cols));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plot li {
+    height: var(--row);
+    display: flex;
+    align-items: center;
+  }
+
+  .plot li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-right: 0.6rem;
+    background: var(--paper);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  .plot li a > * {
+    transition: opacity 0.15s;
+  }
+
+  .plot .n {
+    width: 1.4rem;
+    font-weight: 700;
+  }
+
+  .plot .first .name {
+    font-weight: 800;
+    font-size: 1.125rem;
+  }
+
+  /* Fade what is inside: the link keeps its background, which hides the line. */
+  .following li a:not(.on) > * {
+    opacity: 0.35;
+  }
+
+  .plot a.on .name {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .year {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    display: grid;
+    gap: 1.5rem 3rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .year header {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .year h2 {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .year header p {
+    font-size: 1.125rem;
+    max-width: 18rem;
+  }
+
+  .year > ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .year > ol > li {
+    display: grid;
+    grid-template-columns: 2.25rem 2.5rem minmax(0, 1fr);
+    gap: 0 1rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 1rem;
+  }
+
+  .year > ol > li:target {
+    background: var(--paper-deep);
+    box-shadow: -0.75rem 0 0 var(--paper-deep), 0.75rem 0 0 var(--paper-deep);
+  }
+
+  .place {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 2.5rem;
+  }
+
+  .body {
+    display: grid;
+    gap: 0.35rem;
+    max-width: var(--measure);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  h3 a {
+    text-decoration-color: var(--rule);
+  }
+
+  .change {
+    margin-left: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .body ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .year > ol > .first {
+    grid-template-columns: 2.25rem 4.5rem minmax(0, 1fr);
+    border-top: 3px solid var(--ink);
+    padding-block: 1.25rem 1.5rem;
+  }
+
+  .first > img {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .first h3 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .first .why {
+    font-size: 1.125rem;
+  }
+
+  .rules {
+    margin-top: 4rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .rules p + p {
+    margin: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .year {
+      grid-template-columns: 17rem minmax(0, 1fr);
+    }
+
+    .year header {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+    }
+  }
+
+  @media (max-width: 47rem) {
+    .plot li a {
+      gap: 0;
+      padding-right: 0;
+    }
+
+    .plot .name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .year > ol > .first {
+      grid-template-columns: 2.25rem 2.5rem minmax(0, 1fr);
+    }
+
+    .first > img {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+</style>
