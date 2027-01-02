@@ -10,5 +10,5 @@ if (problems.length) {
 const unverified = data.events.filter((e) => e.evidence === null).length;
 console.log(
   `ok: ${data.events.length} events (${unverified} without a quote), ${data.series.length} series, ` +
-    `${data.matrix.cells.length} matrix cells, ${data.notes.length} notes, ${data.agents.agents.length} agents, ${data.evaluations.length} evaluations`,
+    `${data.matrix.cells.length} matrix cells, ${data.notes.length} notes, ${data.agents.agents.length} agents, ${data.evaluations.length} evaluations, ${data.map.relations.length} relations`,
 );

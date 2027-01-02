@@ -140,6 +140,28 @@ export interface Agent {
   endingChecked: string[];
 }
 
+export const RELATION_KINDS = ["bought", "code", "inside", "people"] as const;
+export type RelationKind = (typeof RELATION_KINDS)[number];
+
+/** A company, product or project on the map: a row of the table, or a node of relations.yaml. */
+export interface MapNode {
+  key: string;
+  name: string;
+  logo: string;
+  /** Its row in data/agents.yaml. */
+  agent?: string;
+}
+
+export interface Relation {
+  kind: RelationKind;
+  from: string;
+  to: string;
+  ended: boolean;
+  text: { en: string; ja: string };
+  source: string;
+  evidence: string;
+}
+
 /** An agent outside lists name that has no row, and why. */
 export interface SkippedAgent {
   name: string;
@@ -164,6 +186,7 @@ export interface Strata {
   matrix: { capabilities: Capability[]; clients: Client[]; cells: Cell[] };
   notes: Note[];
   agents: { checked: string; makers: Maker[]; agents: Agent[]; skipped: SkippedAgent[] };
+  map: { nodes: MapNode[]; relations: Relation[] };
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -461,6 +484,44 @@ function loadSkipped(p: Problems, agents: Agent[]): SkippedAgent[] {
   });
 }
 
+function loadRelations(p: Problems, agents: Agent[]): Strata["map"] {
+  const path = join(DATA, "relations.yaml");
+  if (!existsSync(path)) return { nodes: [], relations: [] };
+  const raw = read(path) as any;
+  const rows = new Map(agents.map((a) => [a.id, a]));
+  const logos = new Set(readdirSync(join(ROOT, "src/assets/logos")).map((f) => f.replace(/\.\w+$/, "")));
+  const nodes = new Map<string, MapNode>();
+  for (const [key, n] of Object.entries<any>(raw?.nodes ?? {})) {
+    const at = `relations.yaml nodes.${key}`;
+    if (rows.has(key)) p.add(at, "is already a row in agents.yaml");
+    if (!str(n?.name)) p.add(at, "missing name");
+    if (!logos.has(n?.logo)) p.add(at, `no logo ${n?.logo} in src/assets/logos/`);
+    if (n?.agent !== undefined && !rows.has(n.agent)) p.add(at, `unknown agent ${n.agent}`);
+    nodes.set(key, { key, name: n?.name, logo: n?.logo, agent: n?.agent });
+  }
+  const used = new Set<string>();
+  const seen = new Set<string>();
+  const relations: Relation[] = (raw?.relations ?? []).map((r: any) => {
+    const at = `relations.yaml ${r?.from} > ${r?.to}`;
+    if (!RELATION_KINDS.includes(r?.kind)) p.add(at, `bad kind ${r?.kind}`);
+    for (const k of ["en", "ja", "evidence"]) if (!str(r?.[k])) p.add(at, `missing ${k}`);
+    if (!url(r?.source)) p.add(at, "bad source");
+    if (r?.from === r?.to) p.add(at, "ties a thing to itself");
+    for (const key of [r?.from, r?.to]) {
+      const row = rows.get(key);
+      if (row) nodes.set(key, { key, name: row.name, logo: row.id, agent: row.id });
+      else if (!nodes.has(key)) p.add(at, `${key} is neither a row in agents.yaml nor a node`);
+      used.add(key);
+    }
+    const pair = [r?.from, r?.to].sort().join(" ");
+    if (seen.has(pair)) p.add(at, "these two already have a relation");
+    seen.add(pair);
+    return { kind: r?.kind, from: r?.from, to: r?.to, ended: r?.ended === true, text: { en: r?.en, ja: r?.ja }, source: r?.source, evidence: r?.evidence };
+  });
+  for (const key of nodes.keys()) if (!used.has(key)) p.add(`relations.yaml nodes.${key}`, "no relation names it");
+  return { nodes: [...nodes.values()], relations };
+}
+
 function loadEvaluations(p: Problems, today: string, agents: Agent[], skipped: SkippedAgent[]): Pick<Strata, "rated" | "evaluations" | "rankings"> {
   const path = join(DATA, "evaluations.yaml");
   const raw = existsSync(path) ? (read(path) as any) : undefined;
@@ -546,6 +607,7 @@ export function load(today = new Date().toISOString().slice(0, 10)): { data: Str
     matrix: loadMatrix(p, today),
     notes: loadNotes(p),
     agents,
+    map: loadRelations(p, agents.agents),
     ...loadEvaluations(p, today, agents.agents, agents.skipped),
   };
   return { data, problems: p.list };
