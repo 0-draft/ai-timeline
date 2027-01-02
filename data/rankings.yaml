@@ -98,8 +98,8 @@
       name: Manus
       logo: manus
       agent: manus
-      why_en: "Version 2.0 starts work by itself when an email arrives. Good, but the big names now do much of the same."
-      why_ja: "2.0 では、メールが届けば勝手に作業を始める。いい出来だが、大手も似たことをやるようになった。"
+      why_en: "Version 2.0 starts work by itself when an email arrives. A solid step, but not one that changed what others do."
+      why_ja: "2.0 では、メールが届けば勝手に作業を始める。順当な進化で、周りを動かすほどではなかった。"
       entries:
         - 2026-09-28-manus-20-adds-event-triggered-automations-and-a
 

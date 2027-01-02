@@ -378,7 +378,7 @@
   summary_en: "v0 turns a written description into a website interface. Vercel says 100,000 people joined the waitlist in three weeks, and lets in 5,000 more."
   summary_ja: "v0 は文章での説明から Web サイトの画面を作る。Vercel によると 3 週間で 10 万人が順番待ちに登録し、新たに 5,000 人に開放した。"
   source: https://vercel.com/blog/announcing-v0-generative-ui
-  evidence: "100,000 people registering for the waitlist in just three weeks"
+  evidence: "rolling out access to 5,000 additional users, and introducing subscription plans"
   tags:
     - v0
     - app-builder
