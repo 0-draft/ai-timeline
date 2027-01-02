@@ -38,7 +38,7 @@ nodes:
   conductor: { name: Conductor, logo: conductor }
   codegen: { name: Codegen, logo: codegen }
 relations:
-  - { kind: bought, from: spacex, to: cursor, en: "Cursor is now part of SpaceX, and its editor is now called Grok Build.", ja: "Cursor は SpaceX の傘下に入り、エディタは Grok Build という名前になった。", source: "https://cursor.com/", evidence: "Cursor is now a part of SpaceX", also: [{ source: "https://cursor.com/", evidence: "Cursor is now Grok Build" }] }
+  - { kind: bought, from: spacex, to: cursor, en: "SpaceX acquired Cursor, whose editor is now called Grok Build.", ja: "SpaceX が Cursor を買収し、エディタは Grok Build という名前になった。", source: "https://cursor.com/blog/joining-spacex", evidence: "Cursor has officially been acquired by SpaceX", also: [{ source: "https://cursor.com/", evidence: "Cursor is now Grok Build" }] }
   - { kind: bought, from: cursor, to: graphite, en: "Graphite agreed to be acquired by Cursor.", ja: "Graphite が Cursor による買収に合意した。", source: "https://cursor.com/blog/graphite", evidence: "Graphite has entered into a definitive agreement to be acquired by Cursor" }
   - { kind: bought, from: cursor, to: continue, en: "Cursor acquired Continue.", ja: "Cursor が Continue を買収した。", source: "https://www.continue.dev/", evidence: "Continue was acquired by Cursor. Our mission was always to ensure developers are amplified" }
   - { kind: bought, from: cursor, to: supermaven, en: "Supermaven joined Cursor in November 2024.", ja: "Supermaven は 2024 年 11 月に Cursor に加わった。", source: "https://cursor.com/blog/supermaven", evidence: "I’m excited to announce that Supermaven is joining Cursor" }
