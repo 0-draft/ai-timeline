@@ -32,7 +32,7 @@ If a page shows prices only to a browser, or changes its text between requests, 
 
 Nobody sets a place by hand. `src/lib/ranking.ts` works the places out from `data/evaluations.yaml`, so ranking a year means adding that year's evaluations.
 
-- Use a survey or benchmark run by someone other than the makers of the agents it compares, or one where the maker is only one of many rated. It must rate at least two agents on the same question.
+- Use a survey or benchmark run by someone other than the makers of the agents it compares, or one where the maker is only one of many rated. It must rate at least two agents on the same question. Boards that makers fill with their own runs, such as SWE-bench, do not count.
 - Copy every figure for an agent listed under `agents`, good or bad. Skip write-in answers: nobody else had the option.
 - One question is one evaluation. A survey that asks what people use and what they like gives two.
 - Put it under the year its answers or results are from. If the figures are not in the page text, say where they are in `note_en`/`note_ja`.

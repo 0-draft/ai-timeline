@@ -40,7 +40,6 @@ agents:
   factory: { name: "Factory", group: coding, logo: factory, agent: factory }
   mistral-vibe: { name: "Mistral Vibe", group: coding, logo: mistral-vibe, agent: mistral-vibe }
   coderabbit: { name: "CodeRabbit", group: coding, logo: coderabbit, agent: coderabbit }
-  rovo: { name: "Rovo Dev", group: coding, logo: rovo, agent: rovo }
   kimi: { name: "Kimi Code CLI", group: coding, logo: kimi, agent: kimi }
   grok-build: { name: "Grok Build", group: coding, logo: grok, agent: grok }
   gemini-cli: { name: "Gemini CLI", group: coding, logo: gemini-cli, agent: gemini }
@@ -107,7 +106,7 @@ evaluations:
     respondents: 410
     unit: "%"
     source: "https://arxiv.org/html/2303.17125v2"
-    evidence: "GitHub Copilot 306 30.5%"
+    evidence: "GitHub Copilot 306 30.5% 46% 30% TabNine 118 20% 27% 66%"
     results: { copilot: 46, tabnine: 27, amazon-q: 24 }
   - id: humaneval-2023
     year: 2023
@@ -181,18 +180,6 @@ evaluations:
     note_en: "Read off the chart, which shows bars without numbers."
     note_ja: "数字のない棒グラフから読み取った値。"
     results: { copilot: 145, jetbrains-ai: 12, tabnine: 7, cursor: 6, windsurf: 6, cody: 5, qodo: 5, amazon-q: 3, continue: 2, gitlab-duo: 2 }
-  - id: swe-bench-2024
-    year: 2024
-    kind: tested
-    publisher: "SWE-bench"
-    title_en: "SWE-bench Verified: GitHub issues fixed"
-    title_ja: "SWE-bench Verified: 直せた GitHub の Issue"
-    unit: "%"
-    source: "https://www.swebench.com/"
-    evidence: "A human-filtered subset of SWE-bench"
-    note_en: "Best result dated that year. Makers submit their own runs."
-    note_ja: "その年の日付が付いた最高点。開発元が自分で提出した結果。"
-    results: { amazon-q: 55.0, openhands: 53.0, jules: 52.2, trae: 50.0 }
   - id: so-2025-agents
     year: 2025
     kind: used
@@ -270,18 +257,6 @@ evaluations:
     note_en: "Cursor and Windsurf come from the survey's page on editors, and the app builders from its page on code generation."
     note_ja: "Cursor と Windsurf は同じ調査のエディタのページ、アプリ生成ツールはコード生成のページの数字。"
     results: { copilot: 71.1, cursor: 33.1, v0: 26.5, tabnine: 17.1, bolt: 13.3, jetbrains-ai: 12.7, supermaven: 9.9, qodo: 7.6, windsurf: 7.5, amazon-q: 7.1, replit: 4.4, aider: 3.1, lovable: 3.1 }
-  - id: swe-bench-2025
-    year: 2025
-    kind: tested
-    publisher: "SWE-bench"
-    title_en: "SWE-bench Verified: GitHub issues fixed"
-    title_ja: "SWE-bench Verified: 直せた GitHub の Issue"
-    unit: "%"
-    source: "https://www.swebench.com/"
-    evidence: "A human-filtered subset of SWE-bench"
-    note_en: "Best result dated that year. Makers submit their own runs."
-    note_ja: "その年の日付が付いた最高点。開発元が自分で提出した結果。"
-    results: { trae: 78.8, openhands: 77.6, rovo: 76.8, warp: 75.6, qodo: 71.2, augment: 70.4, amazon-q: 65.4, blackbox: 62.8 }
   - id: so-2026-used
     year: 2026
     kind: used
@@ -397,8 +372,8 @@ evaluations:
     unit: "points"
     source: "https://artificialanalysis.ai/agents/coding-agents"
     evidence: "Artificial Analysis Coding Agent Index v2.1 incorporates 3 benchmarks"
-    note_en: "Best model and setting of each agent, as shown on January 3, 2027."
-    note_ja: "エージェントごとに一番良いモデルと設定の点。2027 年 1 月 3 日時点。"
+    note_en: "Best model and setting of each agent, read from the page's data on January 2, 2027."
+    note_ja: "エージェントごとに一番良いモデルと設定の点。2027 年 1 月 2 日にページのデータから読み取った。"
     results: { copilot: 60.1, claude-code: 59.8, antigravity: 58.8, devin: 58.4, codex: 55.3, muse-code: 54.5, deepseek-harness: 49, kimi: 48.6, mistral-vibe: 47.5, grok-build: 41.6, opencode: 40.1, zcode: 36.8, qwen-code: 34.7, pi: 29.8 }
   - id: terminal-bench-2026
     year: 2026
@@ -409,6 +384,6 @@ evaluations:
     unit: "%"
     source: "https://www.tbench.ai/"
     evidence: "Resolution rate of Terminal-Bench 4.1 tasks"
-    note_en: "Best model and setting of each agent, as shown on January 3, 2027."
-    note_ja: "エージェントごとに一番良いモデルと設定の点。2027 年 1 月 3 日時点。"
+    note_en: "Best model and setting of each agent, read from the page's data on January 2, 2027."
+    note_ja: "エージェントごとに一番良いモデルと設定の点。2027 年 1 月 2 日にページのデータから読み取った。"
     results: { copilot: 71.21, claude-code: 70.3, codex: 68.18, antigravity: 64.55, muse-code: 47.27, grok-build: 38.79 }
