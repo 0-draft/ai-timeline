@@ -24,6 +24,14 @@ Append to `data/events/<track>.yaml`:
 
 ## Adding an agent
 
+A product gets a row when all three hold:
+
+1. It is an agent, or a tool for building agents: it takes a goal and carries out several steps with tools. A chatbot, a model, a gateway or a workflow engine is not.
+2. People can start using it today, and an official page says what it is.
+3. A company sells or publishes it, or its public repository has at least 1,000 GitHub stars.
+
+When an outside list names something that does not qualify, or that closed or merged, put it in `data/agents-skipped.yaml` with the reason. `scripts/coverage.ts` reads outside lists of agents each week and reports every name that is in neither file. If a list writes a name differently, add that spelling to `also`.
+
 Add the product to `agents` in `data/agents.yaml`, its maker to `makers` if it is new, and a logo named after the product's `id` to `src/assets/logos/` (SVG, or PNG 96 px wide). The comment at the top of the file explains the fields. Each price and each country needs a source and a phrase copied from it. Products sold on one subscription share a row.
 
 If a page shows prices only to a browser, or changes its text between requests, quote what the browser shows and set `browser: true`. If it needs a login or blocks scripts, use `unread` and leave `plans` empty.
@@ -46,6 +54,7 @@ data/events/       one YAML file per track
 data/series.yaml   numeric series for /numbers/
 data/matrix.yaml   client support table for /matrix/
 data/agents.yaml   AI agents, makers and prices for /agents/
+data/agents-skipped.yaml agents left out of /agents/, with the reason
 data/evaluations.yaml surveys and benchmarks /rankings/ is computed from
 data/notes.yaml    margin notes on the timeline, one per quarter at most
 data/sources.yaml  feeds the weekly collector reads
