@@ -101,7 +101,7 @@ evaluations:
     results: { copilot: 306, tabnine: 118, amazon-q: 50 }
   - id: cmu-2023-often
     year: 2023
-    kind: liked
+    kind: used
     publisher: "Liang, Yang and Myers"
     title_en: "Usability survey of AI programming assistants: uses it daily, of those who tried it"
     title_ja: "AI プログラミング支援の使いやすさ調査: 試した人のうち毎日使う人"
@@ -109,6 +109,8 @@ evaluations:
     unit: "%"
     source: "https://arxiv.org/html/2303.17125v2"
     evidence: "(306), with 46% of its users reporting using the tool frequently"
+    note_en: "Frequently is once a day or more in the paper."
+    note_ja: "論文では 1 日 1 回以上を「頻繁」としている。"
     results: { copilot: 46, tabnine: 27, amazon-q: 24 }
   - id: humaneval-2023
     year: 2023
@@ -217,7 +219,7 @@ evaluations:
     title_ja: "Developer Survey 2025: 使い続けたい"
     unit: "%"
     source: "https://survey.stackoverflow.co/2025/technology"
-    evidence: "AI-enabled editors like Claude Code and Cursor are attracting interest"
+    evidence: "the proportion of users that have used the same technology in the past year and want to continue using it"
     note_en: "The Cline figure covers Cline and Roo Code. The figures are in the page's chart, not its text."
     note_ja: "Cline は Roo Code との合算。数字はページ内のグラフにある。"
     results: { claude-code: 52.55, cursor: 46.7, cline: 44.77, aider: 43.85, windsurf: 41.76, trae: 41.55, lovable: 36.6, bolt: 36.39 }
