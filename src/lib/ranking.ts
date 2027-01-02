@@ -1,9 +1,10 @@
 // Places of a year, worked out from the evaluations in data/evaluations.yaml.
 //
-// Every two agents are compared on the evaluations that rated both. The one ahead
-// in more of them beats the other. An agent's score is the share of its rivals it
-// beat (a draw is half). Shares, head counts and benchmark points never have to be
-// put on one scale this way.
+// Every two agents are compared on the evaluations that rated both. In each one an
+// agent takes its part of the two figures added up: 60 against 40 is 0.6, a tie is 0.5.
+// Its share is the mean over those evaluations, then over all its rivals, so a wide
+// lead counts for more than a narrow one. Percentages, head counts and benchmark points
+// all turn into the same kind of number this way.
 
 export const GROUPS = ["coding", "builder"] as const;
 export type Group = (typeof GROUPS)[number];
@@ -44,8 +45,8 @@ export interface Rank {
   name: string;
   logo: string;
   agent?: string;
-  beaten: number;
-  drawn: number;
+  /** From 0 to 1; 0.5 is level with its rivals. Places follow this. */
+  share: number;
   rivals: number;
   /** One line per evaluation that rated it: its figure, and its place among its group there. */
   results: { evaluation: string; value: number; place: number; of: number }[];
@@ -65,6 +66,9 @@ export interface YearRanking {
 export const ENOUGH: Record<Group, number> = { coding: 3, builder: 2 };
 export const SHOWN = 10;
 
+const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
+const part = (a: number, b: number) => (a + b ? a / (a + b) : 0.5);
+
 export function rankYear(year: number, group: Group, agents: RatedAgent[], all: Evaluation[]): YearRanking {
   const inGroup = new Map(agents.filter((a) => a.group === group).map((a) => [a.key, a]));
   const evaluations = all.filter((e) => e.year === year && Object.keys(e.results).filter((k) => inGroup.has(k)).length > 1);
@@ -73,30 +77,27 @@ export function rankYear(year: number, group: Group, agents: RatedAgent[], all: 
   const keys = [...seen].filter(([, n]) => n >= ENOUGH[group]).map(([k]) => k);
 
   const scored = keys.map((a) => {
-    let beaten = 0;
-    let drawn = 0;
-    let rivals = 0;
+    const shares: number[] = [];
     for (const b of keys) {
       const both = a === b ? [] : evaluations.filter((e) => a in e.results && b in e.results);
       if (!both.length) continue;
-      const lead = both.reduce((n, e) => n + Math.sign(e.results[a] - e.results[b]), 0);
-      rivals++;
-      if (lead > 0) beaten++;
-      else if (lead === 0) drawn++;
+      shares.push(mean(both.map((e) => part(e.results[a], e.results[b]))));
     }
-    return { key: a, beaten, drawn, rivals, score: rivals ? (beaten + drawn / 2) / rivals : 0 };
+    // Rounded, so a difference in the last digits of a sum does not break a tie.
+    return { key: a, share: shares.length ? Number(mean(shares).toFixed(6)) : 0, rivals: shares.length };
   });
-  scored.sort((x, y) => y.score - x.score || seen.get(y.key)! - seen.get(x.key)! || x.key.localeCompare(y.key));
+  scored.sort((x, y) => y.share - x.share || seen.get(y.key)! - seen.get(x.key)! || x.key.localeCompare(y.key));
 
-  const ranks = scored.map(({ key, score, ...counts }): Rank => {
+  const ranks = scored.map(({ key, share, rivals }): Rank => {
     const agent = inGroup.get(key)!;
     return {
-      place: 1 + scored.filter((o) => o.score > score).length,
+      place: 1 + scored.filter((o) => o.share > share).length,
       key,
       name: agent.names[year] ?? agent.name,
       logo: agent.logo ?? "",
       agent: agent.agent,
-      ...counts,
+      share,
+      rivals,
       results: evaluations
         .filter((e) => key in e.results)
         .map((e) => {

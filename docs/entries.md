@@ -50,7 +50,7 @@ The positions are worked out at build time by `src/lib/map.ts`. Nothing is place
 
 ## Ranking a year
 
-Nobody sets a place by hand. `src/lib/ranking.ts` works the places out from `data/evaluations.yaml`, so ranking a year means adding that year's evaluations.
+Nobody sets a place by hand. `src/lib/ranking.ts` works the places out from `data/evaluations.yaml`, so ranking a year means adding that year's evaluations. Places follow the average share an agent takes against each rival, so the size of a lead counts. If the method changes, say on the page what changed, when, and which first places it moved.
 
 - Use a survey or benchmark run by someone other than the makers of the agents it compares, or one where the maker is only one of many rated. It must rate at least two agents on the same question. Boards that makers fill with their own runs, such as SWE-bench, do not count.
 - Copy every figure for an agent listed under `agents`, good or bad. Skip write-in answers: nobody else had the option.
