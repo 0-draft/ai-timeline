@@ -354,8 +354,8 @@
   track: usage
   kind: milestone
   subject: cursor-revenue
-  title_en: "Cursor passes $500M in ARR"
-  title_ja: "Cursor の ARR が 5 億ドルを超える"
+  title_en: "Cursor says it passed $500M in ARR"
+  title_ja: "Cursor「ARR が 5 億ドルを突破」"
   summary_en: "Raising $900 million at a $9.9 billion valuation, Cursor says it has over $500 million in ARR and is used by over half of the Fortune 500."
   summary_ja: "評価額 99 億ドルで 9 億ドルを調達し、ARR は 5 億ドル超、Fortune 500 の半数以上が利用していると述べた。"
   source: https://cursor.com/blog/series-c
@@ -711,8 +711,8 @@
   track: usage
   kind: report
   subject: pragmatic-engineer-ai-tooling-2026
-  title_en: "Pragmatic Engineer survey 2026: Claude Code is the most used and most loved tool"
-  title_ja: "Pragmatic Engineer 2026 年調査: 最も使われ、最も好かれるのは Claude Code"
+  title_en: "Pragmatic Engineer reader survey 2026: Claude Code is the most loved tool"
+  title_ja: "Pragmatic Engineer 読者調査 2026: 最も好かれているのは Claude Code"
   summary_en: "Over 900 of the newsletter's readers answered. 46% name Claude Code as the tool they love most, ahead of Cursor (19%) and GitHub Copilot (9%)."
   summary_ja: "ニュースレター読者 900 人超が回答。最も好きなツールは Claude Code が 46% で、Cursor 19%、GitHub Copilot 9% を上回った。"
   source: https://newsletter.pragmaticengineer.com/p/ai-tooling-2026

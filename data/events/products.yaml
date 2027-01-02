@@ -174,19 +174,6 @@
     - plugins
     - tools
     - ecosystem
-- date: 2023-04-06
-  track: products
-  kind: agent
-  subject: cursor
-  title_en: "Cursor 0.2.0 moves the AI editor onto a VS Code base"
-  title_ja: "Cursor 0.2.0、AI エディタの土台を VS Code 系に変更"
-  summary_en: "Cursor now builds on a fork of VSCodium instead of its own Codemirror editor, so it can focus on AI features. It says the goal is an IDE made for pair-programming with AI."
-  summary_ja: "自前の Codemirror ベースのエディタから VSCodium のフォークに移り、AI 機能に集中できるようにした。AI とのペアプログラミング向けの IDE を目指すとしている。"
-  source: https://cursor.com/changelog/0-2-0
-  evidence: "We've transitioned to building Cursor on top of a fork of VSCodium"
-  tags:
-    - cursor
-    - coding-agent
 - date: 2023-04-12
   track: products
   kind: agent
@@ -1647,8 +1634,8 @@
   track: products
   kind: agent
   subject: openclaw
-  title_en: "OpenClaw takes its final name after passing 100,000 GitHub stars"
-  title_ja: "OpenClaw が正式名に。GitHub スターは 10 万超"
+  title_en: "OpenClaw takes its current name after passing 100,000 GitHub stars"
+  title_ja: "OpenClaw が現在の名前に。GitHub スターは 10 万超"
   summary_en: "Peter Steinberger's open source agent, earlier called Clawd and Moltbot, runs on the user's own machine and works from chat apps such as WhatsApp and Slack."
   summary_ja: "Peter Steinberger のオープンソースのエージェント。旧名は Clawd、Moltbot。利用者自身のマシンで動き、WhatsApp や Slack などのチャットから使う。"
   context_en: "It began as a weekend project two months earlier."
