@@ -90,6 +90,10 @@ export const COUNTRY_LABEL: Record<Country, Record<Lang, string>> = {
   AU: { en: "Australia", ja: "オーストラリア" },
   JP: { en: "Japan", ja: "日本" },
   SG: { en: "Singapore", ja: "シンガポール" },
+  GB: { en: "United Kingdom", ja: "イギリス" },
+  NZ: { en: "New Zealand", ja: "ニュージーランド" },
+  LT: { en: "Lithuania", ja: "リトアニア" },
+  NO: { en: "Norway", ja: "ノルウェー" },
 };
 
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

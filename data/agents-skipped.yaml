@@ -1,0 +1,70 @@
+# Agents that outside lists name and /agents/ does not show, and why. scripts/coverage.ts
+# reads this file, so a name here is not reported again. The rule for what gets a row is
+# in docs/entries.md. also: other names for it. Not shown on the site.
+- name: Anything
+  reason: Its pricing page says new plans and upgrades are no longer available.
+  source: https://www.createanything.com/pricing
+- name: Conductor
+  reason: It has no agent of its own; it runs Claude Code, Codex and others side by side. The company is joining Meta.
+  source: https://www.conductor.build/announcement
+- name: Continue
+  reason: Cursor acquired it, and its repository is read-only.
+  source: https://www.continue.dev/
+- name: Corust Agent
+  reason: Its site did not answer when checked, and its repository has fewer than 1,000 stars.
+  source: https://github.com/rustingai/corust-agent-release
+- name: Coze
+  also: [扣子]
+  reason: The Chinese product is now TRAE 轻量版, which has a row. The plan page of the international one could not be read.
+  source: https://docs-lite.trae.cn/coze-brand-upgrade-for-personal
+- name: crow-cli
+  reason: An open source project with fewer than 1,000 GitHub stars and no company selling it.
+  source: https://github.com/crow-cli/crow-cli
+- name: Cua
+  reason: It supplies desktops and automation tools to agents that the user brings, and has no agent of its own to subscribe to.
+  source: https://github.com/trycua/cua
+- name: Firebase Studio
+  reason: Google closed it to new users on June 22, 2026 and shuts it down on March 22, 2027.
+  source: https://firebase.google.com/docs/studio/pricing?hl=en
+- name: Flowise
+  reason: The project was archived on August 13, 2026 and its repository is read-only.
+  source: https://github.com/FlowiseAI/Flowise
+- name: Gemini Code Assist
+  reason: Google stopped it for individuals on June 18, 2026 and points them to Antigravity, which is on the Gemini row. Only the business editions remain.
+  source: https://codeassist.google/
+- name: Harn
+  reason: An open source project with fewer than 1,000 GitHub stars and no company selling it.
+  source: https://github.com/burin-labs/harn
+- name: Meta AI
+  reason: Its page describes a chatbot. Muse, the Meta product that acts, has a row.
+  source: https://www.meta.ai/
+- name: Minion Code
+  reason: An open source project with fewer than 1,000 GitHub stars and no company selling it.
+  source: https://github.com/femto/minion-code
+- name: Mirror
+  reason: A harness of Reflection AI that Artificial Analysis tested with its Beam model. Reflection's site has no page for it.
+  source: https://artificialanalysis.ai/agents/coding-agents
+- name: Orchids
+  reason: Its whole site is a page saying the deployment is paused.
+  source: https://www.orchids.app/
+- name: Portkey AI
+  reason: A gateway that passes requests to models, not an agent.
+  source: https://openrouter.ai/apps/portkey-ai
+- name: Roo Code
+  reason: It was shut down on May 15, 2026 and its repository is read-only.
+  source: https://github.com/RooCodeInc/Roo-Code
+- name: siGit Code
+  reason: An open source project with fewer than 1,000 GitHub stars and no company selling it.
+  source: https://github.com/getsigit/sigit
+- name: Supermaven
+  reason: Its makers announced that it was being sunset and pointed users to Cursor. Its site is now paused.
+  source: https://supermaven.com/blog/sunsetting-supermaven
+- name: Temporal
+  reason: A platform for running long workflows reliably, which agent frameworks can use. It is not an agent or an agent framework.
+  source: https://temporal.io/solutions/ai
+- name: VT Code
+  reason: An open source project with fewer than 1,000 GitHub stars and no company selling it.
+  source: https://github.com/vinhnx/VTCode
+- name: You.com
+  reason: It now sells search, answer and research APIs to developers, not an agent people subscribe to.
+  source: https://you.com/pricing

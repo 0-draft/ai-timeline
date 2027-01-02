@@ -9,7 +9,10 @@
 # plans:   price is per month when billed monthly. annual: true means the page only
 #          shows the monthly price of a yearly contract. per: seat is per user.
 #          usage_en/usage_ja replace price when there is no monthly fee.
-#          Enterprise plans with no published price are left out.
+#          Enterprise plans with no published price are left out, unless the product has no other plan (custom: true).
+# also:    other names outside lists use. Not shown; scripts/coverage.ts reads them.
+# ending_checked: phrases on the page that sound like a closing or merger and are not,
+#          or are already in the note. scripts/coverage.ts skips them.
 # note:    note_source and note_evidence are for a note that states a fact the
 #          plans do not show.
 # browser: true marks a page that scripts cannot read, or that does not give every
@@ -88,6 +91,77 @@ makers:
   coderabbit: { name: CodeRabbit, country: US, source: "https://www.coderabbit.ai/terms-of-service", evidence: "This Agreement is governed by the laws of the State of California" }
   qodo: { name: Qodo, country: IL, source: "https://www.qodo.ai/terms/", evidence: "exclusively before the courts of Tel Aviv, Israel" }
   stackai: { name: StackAI, country: US, source: "https://www.stack-ai.com/privacy", evidence: "Stack AI (Eigen Inc.) Attn: Privacy 88 Webster Ave Cambridge, MA 02141" }
+  cline: { name: Cline (joining Replit), country: null }
+  alibaba: { name: Alibaba, country: CN, source: "https://www.alibabagroup.com/en-US/faqs-corporate-information", evidence: "located at 969 West Wen Yi Road, Yuhang District, Hangzhou, China" }
+  charm: { name: Charm, country: US, source: "https://hyper.charm.land/terms", evidence: "This Agreement is governed by the laws of the State of Delaware", browser: true }
+  meta: { name: Meta, country: US, source: "https://dev.meta.ai/legal/terms-of-service", evidence: "Meta Platforms Inc, to 1 Meta Way, Menlo Park, CA 94025, US" }
+  deepseek: { name: DeepSeek, country: CN, source: "https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html", evidence: "杭州深度求索人工智能基础技术研究有限公司及其关联公司" }
+  tabnine: { name: Tabnine (Tricentis), country: US, source: "https://www.tricentis.com/locations", evidence: "Headquarters Texas Austin Tricentis USA Corp. 5301 Southwest Parkway" }
+  graphite: { name: Graphite (Cursor), country: US, source: "https://graphite.com/terms-of-service", evidence: "Screenplay Studios Inc. 434 Broadway Floor 5, New York, NY 10013" }
+  greptile: { name: Greptile, country: US, source: "https://www.greptile.com/terms-of-service", evidence: "construed and enforced in accordance with the laws of the State of Delaware" }
+  cubic: { name: cubic, country: US, source: "https://www.cubic.dev/terms", evidence: "MRGE, Inc. (\"we\", \"us\", \"cubic\" or \"our\"), a Delaware corporation, United States" }
+  commandcode: { name: Command Code, country: US, source: "https://commandcode.ai/terms", evidence: "the Federal Arbitration Act and the laws of Delaware, United States" }
+  cosine: { name: Cosine, country: GB, source: "https://cosine.sh/about", evidence: "Cosine is a UK-based AI research lab building advanced models" }
+  tembo: { name: Tembo, country: US, source: "https://www.tembo.io/terms", evidence: "Tembo Data Systems, Inc., a Delaware corporation located at 646 Main St, Cincinnati, OH 45202" }
+  poolside: { name: Poolside, country: US, source: "https://poolside.ai/legal/eula", evidence: "Poolside, Inc., a Delaware corporation with offices at 548 Market St., PMB 53385, San Francisco, CA" }
+  gitlab: { name: GitLab, country: US, source: "https://handbook.gitlab.com/handbook/legal/subscription-agreement/", evidence: "GitLab Inc. with offices at 268 Bush Street, Suite 350, San Francisco, CA 94104" }
+  ibm: { name: IBM, country: US, source: "https://www.ibm.com/contact/global", evidence: "Corporate address 1 New Orchard Road Armonk, New York 10504-1722 United States" }
+  snowflake: { name: Snowflake, country: US, source: "https://www.snowflake.com/en/legal/terms-of-service/", evidence: "This Agreement will be governed by the laws of the State of Delaware, U.S.A." }
+  blitzy: { name: Blitzy, country: US, source: "https://blitzy.com/contact", evidence: "Blitzy One Kendall Square, Cambridge, MA 02139" }
+  freebuff: { name: Freebuff, country: US, source: "https://www.codebuff.com/terms-of-service", evidence: "These Terms are governed by the laws of the State of Delaware" }
+  stakpak: { name: Stakpak (joining Vercel), country: US, source: "https://stakpak.dev/terms-of-service/", evidence: "governed and construed in accordance with the laws of the United States" }
+  strix: { name: Strix, country: US, source: "https://www.strix.ai/terms", evidence: "provided by OmniSecure, Inc., a Delaware corporation" }
+  autohand: { name: Autohand AI, country: NZ, source: "https://autohand.ai/policies", evidence: "Autohand AI Limited, a New Zealand company, provides the Services", browser: true }
+  sourcegraph: { name: Sourcegraph, country: US, source: "https://sourcegraph.com/terms/tos", evidence: "Sourcegraph, Inc., located at 548 Market St PMB 20739, San Francisco, CA 94104-5401" }
+  ona: { name: Ona (OpenAI), country: DE, source: "https://ona.com/legal/imprint", evidence: "Gitpod GmbH Managing Directors: Moritz Eysholdt, Kai Klasen Am Germaniahafen 1 24143 Kiel Germany" }
+  figma: { name: Figma, country: US, source: "https://www.figma.com/legal/tos/", evidence: "760 Market St, Floor 10, San Francisco, CA 94102" }
+  hostinger: { name: Hostinger, country: LT, source: "https://www.hostinger.com/about", evidence: "founded in 2004 in Kaunas, Lithuania, and headquartered in Vilnius" }
+  softr: { name: Softr, country: DE, source: "https://www.softr.io/terms", evidence: "Softr Platforms GmbH, Rosenthaler Straße 13, 10119 Berlin, Germany" }
+  a0: { name: a0.dev, country: US, source: "https://a0.dev/privacy", evidence: "Country refers to: California, United States" }
+  amazon: { name: Amazon, country: US, source: "https://shipping.amazon.com/site-terms", evidence: "Amazon.com, Inc. P.O. Box 81226 Seattle, WA 98108-1226" }
+  notion: { name: Notion, country: US, source: "https://trust.notion.com/terms-and-privacy", evidence: "Notion Labs, Inc. 685 Market Street San Francisco, CA 94105 United States" }
+  superhuman: { name: Superhuman, country: US, source: "https://superhuman.com/terms", evidence: "Superhuman Platform Inc., 2261 Market Street STE 85232, San Francisco, CA 94114, United States" }
+  motion: { name: Motion, country: US, source: "https://www.usemotion.com/legal/terms-of-service", evidence: "Nexusbird, Inc Address: 251 Little Falls Drive Wilmington, Delaware 19808" }
+  fyxer: { name: Fyxer, country: GB, source: "https://www.fyxer.com/for-ai-assistants", evidence: "Registered UK address: Fyxer AI Limited, Chancery House, 53-64 Chancery Lane, London" }
+  skywork: { name: Skywork (Kunlun Tech), country: CN, source: "https://www.kunlun.com/en/", evidence: "Add:Block B, Mingyang International Center, Beijing Tel: 010-65210329" }
+  flowith: { name: Flowith, country: SG, source: "https://flowith.io/compliance/terms-of-service/", evidence: "a Private Company Limited by Shares incorporated in the Republic of Singapore" }
+  nanoco: { name: NanoCo, country: US, source: "https://nanoclaw.dev/terms", evidence: "These Terms are governed by the laws of the State of Delaware, USA" }
+  zeroclaw: { name: ZeroClaw Labs, country: null }
+  rabbit: { name: rabbit, country: US, source: "https://www.rabbit.tech/terms-of-use", evidence: "1626 Montana Avenue, Suite 162, Santa Monica, California 90403, USA" }
+  autogpt: { name: AutoGPT, country: GB, source: "https://agpt.co/terms", evidence: "Determinist Ltd (trading as AutoGPT), a company registered in England and Wales" }
+  consensus: { name: Consensus, country: US, source: "https://consensus.app/home/terms-of-service/", evidence: "867 Boylston Street 5th Floor #1244 Boston MA 02116" }
+  browsercompany: { name: The Browser Company, country: US, source: "https://www.diabrowser.com/termsofuse", evidence: "285 N 6th St 5th Floor Brooklyn, NY 11211" }
+  opera: { name: Opera, country: "NO", source: "https://www.opera.com/terms", evidence: "Opera Norway AS (P.O. Box 4214, Nydalen, 0401, Oslo, Norway)" }
+  harvey: { name: Harvey, country: US, source: "https://www.harvey.ai/legal/privacy-policy", evidence: "Harvey AI Corporation, 201 3rd St, Suite 500, San Francisco California 94103 USA" }
+  hebbia: { name: Hebbia, country: US, source: "https://www.hebbia.com/privacy/", evidence: "Hebbia Inc., 233 Spring St, 9th Floor, New York, NY 10013" }
+  sierra: { name: Sierra, country: US, source: "https://sierra.ai/privacy-policy", evidence: "Sierra Technologies, Inc. 150 Sutter St. #690 San Francisco, CA 94104" }
+  decagon: { name: Decagon, country: US, source: "https://decagon.ai/legal/privacy", evidence: "2261 Market Street STE 5378 San Francisco, CA 94114 USA" }
+  glean: { name: Glean, country: US, source: "https://www.glean.com/privacy-policy", evidence: "Attn: Privacy Department, 634 2nd Street, San Francisco, CA 94107, USA" }
+  databricks: { name: Databricks, country: US, source: "https://www.databricks.com/company/contact", evidence: "Databricks Inc. 1 Sansome St., Suite 2900 San Francisco, CA 94104" }
+  celonis: { name: Make (Celonis), country: DE, source: "https://www.celonis.com/legal/", evidence: "Celonis SE Theresienstr. 6 80333 Munich Germany" }
+  clay: { name: Clay, country: US, source: "https://www.clay.com/terms-of-service", evidence: "governed by the laws of the State of New York and the United States" }
+  servicenow: { name: ServiceNow, country: US, source: "https://www.servicenow.com/company/locations.html", evidence: "Headquarters 2225 Lawson Lane Santa Clara, CA 95054", browser: true }
+  sap: { name: SAP, country: DE, source: "https://www.sap.com/corporate/en/legal/impressum.html", evidence: "Dietmar-Hopp-Allee 16 69190 Walldorf Telephone: +49/6227/7-47474" }
+  hubspot: { name: HubSpot, country: US, source: "https://www.hubspot.com/company/contact", evidence: "Global Headquarters 2 Canal Park Cambridge, MA 02141 United States" }
+  zendesk: { name: Zendesk, country: US, source: "https://www.zendesk.com/contact/", evidence: "181 Fremont St. San Francisco, CA 94105" }
+  writer: { name: Writer, country: US, source: "https://writer.com/legal/terms-of-use/", evidence: "the application of the laws of the State of California, United States" }
+  kore: { name: Kore.ai, country: US, source: "https://www.kore.ai/privacy-policy", evidence: "7380 West Sand Lake Road, Suite 390 Orlando, Florida 32819, United States" }
+  cognigy: { name: Cognigy (NiCE), country: DE, source: "https://www.cognigy.com/legal-notice", evidence: "Cognigy GmbH Kesselstraße 3 40221 Düsseldorf Commercial Register: HRB 79167" }
+  bland: { name: Bland AI, country: US, source: "https://www.bland.ai/legal/terms-of-service", evidence: "These Terms are governed by the laws of the State of California" }
+  synthflow: { name: Synthflow (AgentFlow AI), country: DE, source: "https://docs.synthflow.ai/imprint", evidence: "AgentFlow AI GmbH Kurfürstendamm 15 10719 Berlin" }
+  browserbase: { name: Browserbase, country: US, source: "https://www.browserbase.com/terms-of-service", evidence: "The owner of the Platform is based in the State of California" }
+  letta: { name: Letta, country: US, source: "https://www.letta.com/terms-of-service", evidence: "governed by the laws of the State of California, United States of America" }
+  pydantic: { name: Pydantic, country: US, source: "https://pydantic.dev/legal/terms-of-service", evidence: "made available by Pydantic Services Inc., a Delaware corporation" }
+  workday: { name: Workday, country: US, source: "https://www.workday.com/en-us/company/about-workday/contact-us.html", evidence: "Headquarters 6110 Stoneridge Mall Road Pleasanton, CA 94588" }
+  oracle: { name: Oracle, country: US, source: "https://www.oracle.com/legal/terms/", evidence: "a state or federal court in San Francisco or Santa Clara County, California" }
+  castai: { name: Kimchi (Cast AI), country: US, source: "https://cast.ai/terms-of-service/", evidence: "construed in accordance with the laws of the State of Delaware, U.S.A." }
+  fazhi: { name: 法至科技, country: CN, source: "https://dimagent.cn/terms", evidence: "DimAgent 是由上海法至科技有限公司（以下简称\"法至\"或\"我们\"）开发并运营的通用 Agent 客户端产品" }
+  blackbox: { name: Blackbox AI, country: US, source: "https://www.blackbox.ai/terms-of-service", evidence: "having a place of business at 535 Mission Street, San Francisco, CA, USA" }
+  stencil: { name: Stencil Labs, country: null }
+  sweagent: { name: SWE-agent project, country: null }
+  compass: { name: Compass Agentic Platform, country: null }
+  dirac: { name: Dirac, country: null }
+  evalstate: { name: fast-agent, country: null }
 
 agents:
   # ---- everyday assistants that act ----
@@ -112,6 +186,7 @@ agents:
       - { name: Business, price: 25, per: seat, evidence: "$25 per user per month when billed monthly" }
   - id: claude
     name: Claude
+    also: [Claude Agent]
     includes: [Claude Code, Cowork]
     maker: anthropic
     uses: [general, coding, research]
@@ -128,6 +203,7 @@ agents:
       - { name: Team Premium, price: 125, per: seat, evidence: "$100 Per seat / month if billed annually. $125 if billed monthly" }
   - id: gemini
     name: Gemini
+    also: [Google Antigravity, Gemini CLI]
     includes: [Antigravity, Jules]
     maker: google
     uses: [general, coding, research]
@@ -144,6 +220,7 @@ agents:
       - { name: Enterprise, price: 30, per: seat, annual: true, evidence: "Starting at $30 USD Per seat per month billed annually" }
   - id: grok
     name: Grok
+    also: [Cursor]
     includes: [Grok Build, Grok Bot]
     maker: xai
     uses: [general, coding]
@@ -228,6 +305,7 @@ agents:
       - { name: Ultra, price: 1399, evidence: "Ultra ¥1,399/month ¥13,428/year ¥1,119/month" }
   - id: openclaw
     name: OpenClaw
+    ending_checked: ["Tencent is joining the OpenClaw Foundation"]
     maker: openclaw
     uses: [general, automation]
     for: [personal, developer]
@@ -311,10 +389,127 @@ agents:
       - { name: Free, price: 0, evidence: "$0 Free · credits refreshed daily" }
       - { name: Pay as you go, price: 50, evidence: "$50 /mo Pay as you go For individuals who run Sai regularly" }
       - { name: Unlimited, price: 500, evidence: "$500 /mo Sai Unlimited For running everything at once" }
+  - id: alexa-plus
+    name: Alexa+
+    maker: amazon
+    uses: [general, secretary]
+    for: [personal]
+    job_en: Takes spoken or typed requests to book rides and tickets, order food and run the smart home
+    job_ja: 声や文字の頼みで、配車やチケットの予約、食事の注文、家電の操作をする
+    note_en: Included in a Prime membership at no extra cost. Standard is for people without Prime.
+    note_ja: Prime 会員は追加料金なしで使える。Standard は Prime なしで使う人向け。
+    note_source: https://www.amazon.com/dp/B0DCCNHWV5
+    note_evidence: full access to Alexa+ is included for free with an active Prime membership
+    source: https://www.amazon.com/dp/B0DCCNHWV5
+    plans:
+      - { name: Free, price: 0, evidence: "compatible Fire TV devices, and Amazon Alexa Tablets ($0/month)" }
+      - { name: Prime, price: 14.99, evidence: "Prime membership $14.99/month after free trial (if applicable)" }
+      - { name: Standard, price: 19.99, evidence: "customers can get the Standard plan for $19.99/month" }
+  - id: muse
+    name: Muse
+    maker: meta
+    uses: [general, secretary, browser]
+    for: [personal]
+    job_en: Sorts email, books, shops and makes phone calls from its own cloud computer
+    job_ja: 専用のクラウド PC で動き、メール整理、予約、買い物、電話をこなす
+    source: https://www.meta.com/help/subscriptions/1021145227643680/
+    plans:
+      - { name: Free, price: 0, evidence: "Muse is available for free with a usage limit", browser: true }
+      - { name: Power, price: 20, evidence: "Power plan ($20/month) 500M Muse tokens per week", browser: true }
+      - { name: Maximum, price: 100, evidence: "Maximum plan ($100/month) 3B Muse tokens per week", browser: true }
+  - id: rabbit
+    name: rabbit OS3
+    includes: [rabbit r1]
+    maker: rabbit
+    uses: [general]
+    for: [personal]
+    job_en: Works through tasks on the computers you connect, from a browser, a desktop app or the r1 handheld
+    job_ja: つないだ PC の上で作業を進める。ブラウザ、デスクトップアプリ、携帯端末 r1 から頼める
+    note_en: The plans have no names on the page; these are its descriptions. Your own model API key also works.
+    note_ja: プランに名前はなく、ページの説明文を載せた。自分のモデルの API キーでも使える。
+    note_source: https://www.rabbit.tech/pricing
+    note_evidence: choose a plan when you're ready, or bring your own model
+    source: https://www.rabbit.tech/pricing
+    plans:
+      - { name: Free usage, price: 0, evidence: "every new account gets free usage of the rabbit-hosted model" }
+      - { name: Everyday use, price: 20, evidence: "everyday use $ 20/mo included usage every week" }
+      - { name: Frequent use, price: 99, evidence: "frequent use throughout the working day $ 99/mo" }
+      - { name: Heavy use, price: 199, evidence: "heavy use with more or longer tasks $ 199/mo" }
+  - id: nanoclaw
+    name: NanoClaw
+    maker: nanoco
+    uses: [general, automation]
+    for: [personal, developer]
+    open_source: true
+    job_en: A small personal agent on your own machine that runs each chat session in its own container
+    job_ja: 自分の PC で動く小さな個人用エージェント。会話ごとに別のコンテナで動かす
+    note_en: Free software; you pay your model provider.
+    note_ja: 本体は無料。モデルの利用料は別にかかる。
+    source: https://nanoclaw.dev/
+    plans:
+      - { name: Open source, price: 0, evidence: "NanoClaw is free and open source under the MIT license" }
+  - id: zeroclaw
+    name: ZeroClaw
+    maker: zeroclaw
+    uses: [general, automation]
+    for: [personal, developer]
+    open_source: true
+    job_en: A personal agent in one Rust program, run on your own machine and reached from chat apps
+    job_ja: Rust の単一プログラムで動く個人用エージェント。自分の PC に置き、チャットアプリから使う
+    note_en: Free software; you pay your model provider.
+    note_ja: 本体は無料。モデルの利用料は別にかかる。
+    source: https://zeroclaw.com/
+    plans:
+      - { name: Open source, price: 0, evidence: "ZeroClaw is open source, dual-licensed MIT OR Apache-2.0. There is no subscription" }
+  - id: skywork
+    name: Skywork
+    maker: skywork
+    uses: [general, research]
+    for: [personal, team]
+    job_en: Slides, documents, sheets, websites and research from one prompt
+    job_ja: ひとつの指示からスライド、文書、表、サイトを作り、調べものもする
+    source: https://skywork.ai/
+    unread: login
+    plans: []
+  - id: flowith
+    name: Flowith
+    maker: flowith
+    uses: [general, research]
+    for: [personal, team]
+    job_en: Writing, images, video and websites made by agents on one canvas
+    job_ja: 1 枚のキャンバス上で、エージェントが文章、画像、動画、サイトを作る
+    note_en: New Year sale prices. The page says renewals stay at the same price.
+    note_ja: 新年セールの価格。更新後も同じ価格だとページにある。
+    source: https://flowith.io/pricing
+    plans:
+      - { name: Pro, price: 16.5, annual: true, evidence: "$198/yr · Renews at the same price", browser: true }
+      - { name: Ultimate, price: 39, annual: true, evidence: "$468/yr · Renews at the same price", browser: true }
+      - { name: Infinite, price: 180, annual: true, evidence: "$2,160/yr · Renews at the same price", browser: true }
+      - { name: Studio 10 seats, price: 1000, per: team, annual: true, evidence: "$12,000/yr · Renews at the same price", browser: true }
+  - id: trae-lite
+    name: TRAE 轻量版 (Coze)
+    maker: bytedance
+    uses: [general, apps, automation]
+    for: [personal, team]
+    job_en: Office work such as slides and data analysis, plus building agents, workflows and apps by chat
+    job_ja: スライドやデータ分析などの事務作業と、チャットでのエージェント、ワークフロー、アプリ作り
+    note_en: The Chinese Coze (扣子) took this name on December 11, 2026. Prices are for one month bought singly; auto-renewal costs less.
+    note_ja: 中国版 Coze（扣子）が 2026 年 12 月 11 日に改称した。価格は 1 か月ずつ買う場合。自動更新にすると安い。
+    note_source: https://docs-lite.trae.cn/coze-brand-upgrade-for-personal
+    note_evidence: 12 月 11 日起，扣子正式升级为 TRAE 轻量版
+    source: https://docs-lite.trae.cn/guides_edition
+    currency: CNY
+    plans:
+      - { name: Free, price: 0, evidence: "价格（月） 0 49 元 99 元 239 元 699 元" }
+      - { name: Lite, price: 49, evidence: "价格（月） 0 49 元 99 元 239 元 699 元" }
+      - { name: Pro, price: 99, evidence: "价格（月） 0 49 元 99 元 239 元 699 元" }
+      - { name: Pro+, price: 239, evidence: "价格（月） 0 49 元 99 元 239 元 699 元" }
+      - { name: Ultra, price: 699, evidence: "价格（月） 0 49 元 99 元 239 元 699 元" }
 
   # ---- coding ----
   - id: github-copilot
     name: GitHub Copilot
+    also: [Copilot CLI]
     maker: github
     uses: [coding, review]
     for: [developer, team, enterprise]
@@ -330,6 +525,7 @@ agents:
       - { name: Enterprise, price: 39, per: seat, evidence: "Copilot Enterprise $39 USD per granted seat per month" }
   - id: devin
     name: Devin
+    also: [Devin Fusion CLI]
     includes: [Windsurf]
     maker: cognition
     uses: [coding, review]
@@ -397,6 +593,7 @@ agents:
       - { name: Business, price: 30, per: seat, evidence: "Business $30per seat, per month" }
   - id: factory
     name: Factory (Droid)
+    also: [Factory Droid]
     maker: factory
     uses: [coding]
     for: [developer, team, enterprise]
@@ -425,6 +622,7 @@ agents:
       - { name: Gigawatt, price: 200, evidence: "Gigawatt ($200/month) includes $200 of agent usage" }
   - id: augment
     name: Augment Code
+    also: [Auggie CLI]
     maker: augment
     uses: [coding]
     for: [team, enterprise]
@@ -447,6 +645,7 @@ agents:
       - { name: Scale, price: 250, per: team, evidence: "$250 / month per team + usage" }
   - id: kilo
     name: Kilo Code
+    ending_checked: ["Kilo has been acquired by Anaconda"]
     maker: kilo
     uses: [coding]
     for: [developer, team]
@@ -522,6 +721,7 @@ agents:
       - { name: Ultra, price: 200, evidence: "Ultra $200 per month, auto-renews", browser: true }
   - id: qoder
     name: Qoder
+    also: [Tongyi Lingma, 通义灵码]
     maker: qoder
     uses: [coding, apps]
     for: [developer, team]
@@ -538,6 +738,7 @@ agents:
       - { name: Ultra, price: 200, evidence: "Ultra $ 200 /月 サブスクライブ", browser: true }
   - id: workbuddy
     name: WorkBuddy
+    also: [CodeBuddy Code]
     includes: [WorkBuddy Code]
     maker: tencent
     uses: [general, coding]
@@ -552,6 +753,7 @@ agents:
       - { name: Ultra, price: 100, evidence: "Monthly subscription — US$10 / month US$25 / month US$100 / month" }
   - id: glm
     name: GLM Coding Plan
+    also: [GLM Agent]
     includes: [ZCode, AutoClaw]
     maker: zhipu
     uses: [coding, general]
@@ -565,6 +767,7 @@ agents:
       - { name: Max, price: 168, evidence: "Power use $117.6/month $168/month", browser: true }
   - id: minimax
     name: MiniMax Code
+    also: [MiniMax Code]
     maker: minimax
     uses: [coding, general]
     for: [personal, developer]
@@ -590,6 +793,7 @@ agents:
       - { name: Essentials, usage_en: $1 per review, usage_ja: 1 レビュー $1, evidence: "1 Carrot = $1 Essentials 1 Carrot / review" }
   - id: qodo
     name: Qodo
+    also: [CodiumAI]
     maker: qodo
     uses: [review]
     for: [team]
@@ -598,6 +802,407 @@ agents:
     source: https://www.qodo.ai/pricing/
     plans:
       - { name: Pro team, price: 30, per: team, evidence: "Shared credits that scale with your team $30 /mo" }
+  - id: cline
+    name: Cline
+    maker: cline
+    uses: [coding]
+    for: [developer]
+    open_source: true
+    job_en: An open source agent for the editor, terminal and desktop that asks before each edit and command
+    job_ja: エディタ、ターミナル、デスクトップで動くオープンソースのエージェント。編集やコマンドの前に確認を取る
+    note_en: Cline is joining Replit and closed new account sign-ups on December 16, 2026. Existing credits work until January 15, 2027. The open source agent still runs with your own model key.
+    note_ja: Cline は Replit に加わる。新規アカウント登録は 2026 年 12 月 16 日に終了し、既存のクレジットは 2027 年 1 月 15 日まで使える。オープンソース版は自分のモデルキーで引き続き使える。
+    note_source: https://cline.bot/announcement
+    note_evidence: As of Dec 16, 2026, new account sign ups are closed.
+    source: https://github.com/cline/cline
+    plans:
+      - { name: Own model key, usage_en: Model cost only, usage_ja: モデル利用料のみ, evidence: "Cline is not locked to a single AI provider. Use whichever model fits your workflow" }
+  - id: qwen-code
+    name: Qwen Code
+    maker: alibaba
+    uses: [coding]
+    for: [developer]
+    open_source: true
+    job_en: Alibaba's open source coding agent for the terminal, editor, desktop and browser
+    job_ja: Alibaba のオープンソース開発エージェント。ターミナル、エディタ、デスクトップ、ブラウザで使う
+    note_en: Qwen Plus and Pro subscribers can also sign in with their account. Those prices are shown only inside Qwen's app, so they are not listed here.
+    note_ja: Qwen の Plus か Pro の契約者は、そのアカウントでも使える。料金は Qwen のアプリ内にしか出ないので、ここには載せていない。
+    note_source: https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/
+    note_evidence: sign in with your Qwen account and use your Plus or Pro subscription from chat.qwen.ai
+    source: https://github.com/QwenLM/qwen-code
+    plans:
+      - { name: Own model key, usage_en: Model cost only, usage_ja: モデル利用料のみ, evidence: "Any third-party provider or local model (Ollama / vLLM). Switch at runtime." }
+  - id: crush
+    name: Crush
+    maker: charm
+    uses: [coding]
+    for: [developer]
+    job_en: A terminal coding agent that works with most models; Charm's Hyper plans add hosted open-weight models
+    job_ja: 多くのモデルに対応するターミナルの開発エージェント。Charm の Hyper プランでオープンウェイトのモデルも使える
+    note_en: The paid plans are for Charm Hyper, the official model provider for Crush. They are optional.
+    note_ja: 有料プランは Crush 公式のモデル提供サービス Charm Hyper のもの。契約しなくても Crush は使える。
+    note_source: https://github.com/charmbracelet/crush
+    note_evidence: Hyper, from Charm, is the official model provider for Crush
+    source: https://hyper.charm.land/
+    plans:
+      - { name: Own model key, usage_en: Model cost only, usage_ja: モデル利用料のみ, source: "https://github.com/charmbracelet/crush", evidence: "choose from a wide range of LLMs or add your own via OpenAI- or Anthropic-compatible APIs" }
+      - { name: Hyper Diet, price: 10, evidence: "Shred Diet $10 per month", browser: true }
+      - { name: Hyper Classic, price: 20, evidence: "Shred Classic $20 per month", browser: true }
+      - { name: Hyper Energy, price: 50, evidence: "Shred Energy $50 per month", browser: true }
+      - { name: Hyper Nitro, price: 100, evidence: "Shred Nitro $100 per month", browser: true }
+      - { name: Hyper Animal, price: 200, evidence: "Shred Animal $200 per month", browser: true }
+  - id: muse-code
+    name: Muse Code
+    maker: meta
+    uses: [coding]
+    for: [developer]
+    job_en: Meta's terminal coding agent, built for its own Muse models
+    job_ja: Meta のターミナル開発エージェント。自社の Muse モデル専用に作られている
+    note_en: Subscriptions start in Contributor mode, which lets Meta train on your prompts and code. You can turn it off.
+    note_ja: サブスクは Contributor モードで始まり、プロンプトやコードが Meta の学習に使われる。設定でオフにできる。
+    note_source: https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription
+    note_evidence: Muse Code subscriptions default to Contributor mode
+    source: https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription
+    plans:
+      - { name: Pay as you go, usage_en: Per token, usage_ja: トークン従量, evidence: "Pay-as-you-go: billed per token consumed with your Meta Model API key" }
+      - { name: Everyday, price: 5, evidence: "Everyday Usage ($5/month): Access to Muse Ember" }
+      - { name: High, price: 15, evidence: "High Usage ($15/month): Everything from the Everyday Usage plan" }
+      - { name: Power, price: 50, evidence: "Power Usage ($50/month): Everything from the High Usage plan" }
+      - { name: Maximum, price: 200, evidence: "Maximum Usage ($200/month): Everything from the Power Usage plan" }
+  - id: deepseek-harness
+    name: DeepSeek Harness
+    also: [DSH]
+    maker: deepseek
+    uses: [coding, general]
+    for: [developer]
+    open_source: true
+    job_en: DeepSeek's open source agent for code and office work, built entirely from plugins
+    job_ja: DeepSeek のオープンソースエージェント。開発と事務作業に使い、機能はすべてプラグインでできている
+    note_en: DeepSeek calls it a developer preview and warns of breaking changes.
+    note_ja: DeepSeek は開発者向けプレビューとしており、互換性を壊す変更があると断っている。
+    note_source: https://github.com/deepseek-ai/deepseek-harness
+    note_evidence: DeepSeek Harness is in developer preview and iterating rapidly
+    source: https://deepseek-harness.github.io/deepseek-harness/en/guide/quickstart
+    plans:
+      - { name: Own model key, usage_en: Model cost only, usage_ja: モデル利用料のみ, evidence: "enter a DeepSeek API key, and save it" }
+  - id: tabnine
+    name: Tabnine
+    maker: tabnine
+    uses: [coding]
+    for: [enterprise]
+    job_en: A coding agent for companies that need to run it inside their own environment
+    job_ja: 自社環境の中で動かしたい企業向けの開発エージェント
+    note_en: Tricentis bought Tabnine in 2026. Tabnine's pricing page now opens the Tricentis sales form.
+    note_ja: Tabnine は 2026 年に Tricentis が買収した。料金ページは Tricentis の営業窓口に転送される。
+    note_source: https://www.tricentis.com/news/tricentis-acquires-tabnine
+    note_evidence: Tricentis Acquires Tabnine to Further Scale Agentic Quality Engineering for the Enterprise
+    source: https://www.tabnine.com/pricing/
+    plans:
+      - { name: Enterprise, custom: true, evidence: "just want more information on our products, our sales team is here to help" }
+  - id: graphite
+    name: Graphite
+    maker: graphite
+    uses: [review]
+    for: [developer, team]
+    job_en: Stacked pull requests, AI reviews and a merge queue for teams on GitHub
+    job_ja: GitHub を使うチーム向け。PR を積み重ねて出し、AI レビューとマージキューも使える
+    note_en: Cursor agreed to buy Graphite, which keeps its own product and plans. Prices are for yearly billing.
+    note_ja: Cursor が買収に合意した。製品とプランは独立して続いている。価格は年払いのもの。
+    note_source: https://cursor.com/blog/graphite
+    note_evidence: Graphite has entered into a definitive agreement to be acquired by Cursor
+    source: https://graphite.com/pricing
+    plans:
+      - { name: Hobby, price: 0, evidence: "Hobby Code review essentials for personal projects. Free" }
+      - { name: Starter, price: 20, per: seat, annual: true, evidence: "$ 20 Per user/month, billed annually" }
+      - { name: Team, price: 40, per: seat, annual: true, evidence: "$ 40 Per user/month, billed annually" }
+  - id: greptile
+    name: Greptile
+    maker: greptile
+    uses: [review]
+    for: [developer, team, enterprise]
+    job_en: Reviews pull requests with an index of the whole codebase
+    job_ja: コードベース全体の索引を使って PR をレビューする
+    note_en: A base review costs 1 credit. The first 100 credits are free.
+    note_ja: 標準のレビューは 1 回 1 クレジット。最初の 100 クレジットは無料。
+    note_source: https://www.greptile.com/pricing
+    note_evidence: Start with 100 free credits Then pay as you go at $1 per credit
+    source: https://www.greptile.com/pricing
+    plans:
+      - { name: Pro, usage_en: $1 per credit, usage_ja: 1 クレジット $1, evidence: "Then pay as you go at $1 per credit Unlimited developers and agents" }
+      - { name: Core, price: 100, evidence: "Then $100 per month for unlimited Lite reviews" }
+  - id: cubic
+    name: cubic
+    maker: cubic
+    uses: [review]
+    for: [team]
+    job_en: Reviews pull requests, fixes what it finds and scans whole repositories for bugs
+    job_ja: PR をレビューして見つけた問題を直す。リポジトリ全体のバグ検査もできる
+    source: https://www.cubic.dev/pricing
+    plans:
+      - { name: Starter, price: 0, source: "https://www.cubic.dev/pricing-plans", evidence: "Free 20 PR reviews a month to try cubic" }
+      - { name: Team, price: 40, per: seat, evidence: "Team Core AI reviews $40" }
+      - { name: Pro, price: 99, per: seat, evidence: "Pro Recommended Every feature $99" }
+      - { name: Max, price: 200, per: seat, evidence: "Pro with 2× the review allowance $200" }
+  - id: command-code
+    name: Command Code
+    maker: commandcode
+    uses: [coding]
+    for: [developer, team]
+    job_en: A terminal coding agent for open models that learns your coding style
+    job_ja: オープンモデル向けのターミナル開発エージェント。書き方の好みを覚える
+    note_en: A processing fee is added to each price. The $1 Go plan may show ads.
+    note_ja: 各料金に決済手数料が加わる。$1 の Go プランは広告が出ることがある。
+    note_source: https://commandcode.ai/pricing
+    note_evidence: Only this $1 plan may include ads
+    source: https://commandcode.ai/pricing
+    plans:
+      - { name: Go, price: 1, evidence: "Go $ 1/month+ processing fee" }
+      - { name: GOAT, price: 10, evidence: "GOAT $ 10/month+ processing fee" }
+      - { name: Pro, price: 20, evidence: "Pro ($20) adds premium models to the shared pool" }
+      - { name: Max 10×, price: 100, evidence: "Max 10× ($100) keeps up with daily shipping" }
+      - { name: Max 20×, price: 200, evidence: "Max 20× ($200) goes all-out" }
+      - { name: Teams, price: 40, per: team, evidence: "Teams $ 40/month+ processing fee" }
+  - id: cosine
+    name: Cosine
+    maker: cosine
+    uses: [coding]
+    for: [developer, team, enterprise]
+    job_en: A coding agent for the command line and desktop that can also run cut off from the internet
+    job_ja: CLI とデスクトップの開発エージェント。インターネットから切り離した環境でも動かせる
+    source: https://cosine.sh/pricing
+    plans:
+      - { name: Starter, price: 19, evidence: "Starting from: $19/month 4M credits/month" }
+      - { name: Team, price: 199, per: team, evidence: "Team $199/month 47M credits/month $5.00 per 1M add-on credits" }
+      - { name: Enterprise, price: 999, per: team, evidence: "Enterprise $999/month 240M credits/month $4.50 per 1M add-on credits" }
+  - id: tembo
+    name: Tembo
+    maker: tembo
+    uses: [coding, review]
+    for: [developer, team]
+    job_en: Runs Claude Code, Codex and other agents in the cloud, started from Slack, Linear or GitHub
+    job_ja: Claude Code や Codex などをクラウドで動かす。Slack、Linear、GitHub から頼める
+    source: https://www.tembo.io/pricing
+    plans:
+      - { name: Pro, price: 60, per: team, evidence: "$60/month Includes $90 in usage every month" }
+      - { name: Max, price: 200, per: team, evidence: "$200/month Includes $400 in usage every month" }
+  - id: poolside
+    name: Poolside Agent
+    also: [Poolside]
+    maker: poolside
+    uses: [coding]
+    for: [developer, enterprise]
+    job_en: A terminal and editor coding agent for Poolside's own open-weight Laguna models
+    job_ja: 自社のオープンウェイトモデル Laguna で動く、ターミナルとエディタの開発エージェント
+    source: https://docs.poolside.ai/get-started/quickstart
+    plans:
+      - { name: Free, price: 0, evidence: "Choose this option for fast, free developer access" }
+  - id: gitlab-duo
+    name: GitLab Duo Agent Platform
+    maker: gitlab
+    uses: [coding, review]
+    for: [team, enterprise]
+    job_en: Agents inside GitLab that write code, review merge requests and fix pipelines
+    job_ja: GitLab の中で動くエージェント。コードを書き、マージリクエストをレビューし、パイプラインを直す
+    note_en: Agents use GitLab Credits. Premium includes $8 of credits per user a month; Ultimate includes $16 but has no published price.
+    note_ja: エージェントは GitLab Credits を使う。Premium は 1 人あたり月 $8 分を含む。Ultimate は $16 分を含むが、料金は公開されていない。
+    note_source: https://about.gitlab.com/pricing/
+    note_evidence: $8 included GitLab Credits per user/month to access AI features
+    source: https://about.gitlab.com/pricing/
+    plans:
+      - { name: GitLab Credits, usage_en: $1 per credit, usage_ja: 1 クレジット $1, evidence: "available with annual commitment $ 1 per GitLab Credit" }
+      - { name: Premium, price: 29, per: seat, annual: true, evidence: "$ 29 per user/month, billed annually" }
+  - id: ibm-bob
+    name: IBM Bob
+    also: [Bob Shell, Bob]
+    maker: ibm
+    uses: [coding, general]
+    for: [developer, enterprise]
+    job_en: A coding agent for the editor, desktop and shell, with add-ons for Java, IBM i and IBM Z
+    job_ja: エディタ、デスクトップ、シェルで使う開発エージェント。Java、IBM i、IBM Z 向けの追加パックがある
+    source: https://bob.ibm.com/pricing
+    plans:
+      - { name: Pro, price: 20, evidence: "$20 per month 50 Bobcoins" }
+      - { name: Pro+, price: 60, evidence: "Pro+ $60 per month 180 Bobcoins" }
+      - { name: Ultra, price: 200, evidence: "Ultra $200 per month 1000 Bobcoins" }
+  - id: snowflake-coco
+    name: Snowflake CoCo (Cortex Code)
+    also: [Cortex Code]
+    maker: snowflake
+    uses: [coding, research]
+    for: [developer, enterprise]
+    job_en: A coding agent for data pipelines, analysis and machine learning, in the CLI, desktop and Snowflake's web app
+    job_ja: データパイプライン、分析、機械学習のためのエージェント。CLI、デスクトップ、Snowflake の Web で使う
+    note_en: The $20 plan follows a 30-day trial. Use on an existing Snowflake account consumes Snowflake credits.
+    note_ja: $20 のプランは 30 日間の試用のあとに始まる。既存の Snowflake アカウントで使うと Snowflake のクレジットを消費する。
+    note_source: https://docs.snowflake.com/en/user-guide/cortex-code/cost-controls
+    note_evidence: several complementary ways to manage and control CoCo credit consumption
+    source: https://signup.snowflake.com/cortex-code
+    plans:
+      - { name: CoCo subscription, price: 20, evidence: "$20 USD monthly subscription fee for all Snowflake CoCo inference and data platform consumption", browser: true }
+  - id: blitzy
+    name: Blitzy
+    maker: blitzy
+    uses: [coding]
+    for: [enterprise]
+    job_en: Maps a large codebase, then runs agents for days to deliver a migration or feature as a pull request
+    job_ja: 大きなコードベースを解析し、エージェントを何日も動かして移行や機能追加を PR で出す
+    source: https://blitzy.com/contact
+    plans:
+      - { name: Enterprise, custom: true, evidence: "Talk to an expert: Evaluate with certainty" }
+  - id: freebuff
+    name: Freebuff
+    includes: [Codebuff]
+    maker: freebuff
+    uses: [coding, general, apps]
+    for: [personal, developer]
+    open_source: true
+    job_en: A free agent for code, chat and errands on desktop, phone and terminal, paid for by ads
+    job_ja: コード、チャット、用事の代行に使える無料エージェント。デスクトップ、スマホ、ターミナルで動き、広告で運営する
+    note_en: Codebuff's pricing page now opens Freebuff, and the same terms cover both.
+    note_ja: Codebuff の料金ページは今は Freebuff に転送される。利用規約は両方に共通。
+    note_source: https://www.codebuff.com/terms-of-service
+    note_evidence: govern your use of Freebuff and Codebuff, including the websites, apps, and other services
+    source: https://freebuff.com/free
+    plans:
+      - { name: Free, price: 0, evidence: "Ads pay for it, so you don’t. Use it as much as you like." }
+  - id: strix
+    name: Strix
+    maker: strix
+    uses: [review]
+    for: [developer, team, enterprise]
+    open_source: true
+    job_en: Attacks your app the way a hacker would, proves what it finds and reviews pull requests for security
+    job_ja: 攻撃者のようにアプリを試して脆弱性を実証し、PR のセキュリティレビューもする
+    note_en: Pentests are billed separately, at $100 to $400 each.
+    note_ja: ペネトレーションテストは別料金で、1 回 $100〜$400。
+    note_source: https://www.strix.ai/pricing
+    note_evidence: $100–$400 for a Rightsized Pentest. 1 credit = $1
+    source: https://www.strix.ai/pricing
+    plans:
+      - { name: Open source, price: 0, source: "https://github.com/usestrix/strix", evidence: "Open Source - free, runs locally with Docker and your own LLM key" }
+      - { name: Pro, price: 29, per: seat, evidence: "Pro Plan $29 /dev / month" }
+  - id: autohand
+    name: Autohand Code
+    maker: autohand
+    uses: [coding]
+    for: [developer, team, enterprise]
+    job_en: A coding agent for the terminal, editor, desktop, web and phone, with hosted models or your own key
+    job_ja: ターミナル、エディタ、デスクトップ、Web、スマホで使う開発エージェント。モデルは付属のものか自分のキーで
+    source: https://docs.autohand.ai/getting-started/plans-and-pricing/pricing-limits
+    plans:
+      - { name: Free, price: 0, source: "https://docs.autohand.ai/getting-started/plans-and-pricing/free", evidence: "Free: US$0 / month. 15 credits per rolling 5-hour window" }
+      - { name: Lite, price: 6, source: "https://docs.autohand.ai/getting-started/plans-and-pricing/lite", evidence: "Lite: US$6 / month. 125 credits per rolling 5-hour window" }
+      - { name: Pro, price: 20, source: "https://docs.autohand.ai/getting-started/plans-and-pricing/pro", evidence: "Pro: US$20 / month. 250 credits per rolling 5-hour window" }
+      - { name: Pro+, price: 59, source: "https://docs.autohand.ai/getting-started/plans-and-pricing/pro-plus", evidence: "Pro+: US$59 / month. 1,000 credits per rolling 5-hour window" }
+      - { name: Max, price: 200, source: "https://docs.autohand.ai/getting-started/plans-and-pricing/max", evidence: "Max: US$200 / month. 3,000 credits per rolling 5-hour window" }
+      - { name: Team, price: 59, per: seat, source: "https://docs.autohand.ai/getting-started/plans-and-pricing/team", evidence: "Team: US$59 / seat / month. Each member receives 3,000 credits" }
+      - { name: Enterprise, price: 119, per: seat, source: "https://docs.autohand.ai/getting-started/plans-and-pricing/enterprise", evidence: "Enterprise: US$119 / seat / month. Each member receives 3,000 credits" }
+  - id: cody
+    name: Sourcegraph Cody
+    maker: sourcegraph
+    uses: [coding]
+    for: [enterprise]
+    job_en: An editor assistant that searches a company's repositories for context before it answers or edits
+    job_ja: 社内のリポジトリを検索して文脈を集め、回答や編集をするエディタの助手
+    note_en: Cody is sold only with Sourcegraph Enterprise. The Free and Pro plans ended on July 23, 2025.
+    note_ja: 今は Sourcegraph Enterprise でのみ提供。Free と Pro は 2025 年 7 月 23 日に終了した。
+    note_source: https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans
+    note_evidence: As of July 23, 2025, the following plans will no longer be available
+    source: https://sourcegraph.com/docs/cody
+    plans:
+      - { name: Enterprise, custom: true, evidence: "Get in touch with our team to try Cody for Sourcegraph Enterprise" }
+  - id: ona
+    name: Ona
+    ending_checked: ["Part of OpenAI"]
+    maker: ona
+    uses: [coding, review]
+    for: [enterprise]
+    job_en: Runs coding agents in the background in your own cloud, for migrations, fixes and reviews across many repositories
+    job_ja: 自社クラウドの裏側で開発エージェントを動かし、多数のリポジトリの移行、修正、レビューを進める
+    note_en: Ona, formerly Gitpod, is now part of OpenAI.
+    note_ja: Ona (旧 Gitpod) は今は OpenAI の傘下。
+    note_source: https://ona.com/
+    note_evidence: Ona · Run background agents Part of OpenAI
+    source: https://ona.com/pricing
+    plans:
+      - { name: Enterprise, custom: true, evidence: "Fill out the form below and our team will get in touch" }
+  - id: letta-code
+    name: Letta Code
+    maker: letta
+    uses: [coding, general]
+    for: [developer]
+    open_source: true
+    job_en: An agent in the terminal or browser that keeps its memory between sessions
+    job_ja: ターミナルやブラウザで動き、前回までの記憶を持ち続けるエージェント
+    source: https://github.com/letta-ai/letta-code
+    plans:
+      - { name: Open source, price: 0, evidence: "Apache-2.0 license Security More items Letta Code npm Discord Letta Code is a stateful agent harness" }
+  - id: kimchi
+    name: Kimchi
+    ending_checked: ["Ergo is now part of Kimchi"]
+    maker: castai
+    uses: [coding, review]
+    for: [developer, team, enterprise]
+    job_en: Coding agents for planning, code, review and deployment, with spending limits set by the team
+    job_ja: 計画、実装、レビュー、デプロイを進める開発エージェント。チームで費用の上限を決められる
+    source: https://kimchi.dev/pricing
+    plans:
+      - { name: Coder, price: 20, evidence: "For individual developers who want full access. $20/mo" }
+      - { name: Teams, price: 35, per: seat, evidence: "For teams collaborating and shipping together. $35/seat /mo" }
+  - id: dirac
+    name: Dirac
+    maker: dirac
+    uses: [coding]
+    for: [developer]
+    open_source: true
+    job_en: An open source agent for VS Code and the terminal that tries to spend few tokens
+    job_ja: トークンの節約を重視したオープンソースのエージェント。VS Code とターミナルで動く
+    source: https://github.com/dirac-run/dirac
+    plans:
+      - { name: Open source, price: 0, evidence: "Dirac is an open-source coding agent you can use in VS Code, from the terminal" }
+  - id: fast-agent
+    name: fast-agent
+    maker: evalstate
+    uses: [coding, platform]
+    for: [developer]
+    open_source: true
+    job_en: A terminal coding agent and Python framework with full MCP support
+    job_ja: MCP に広く対応した、ターミナルの開発エージェント兼 Python フレームワーク
+    source: https://github.com/evalstate/fast-agent
+    plans:
+      - { name: Open source, price: 0, evidence: "Apache-2.0 license More items fast-agent — The harness your model deserves" }
+  - id: blackbox
+    name: Blackbox AI
+    maker: blackbox
+    uses: [coding, platform]
+    for: [enterprise]
+    job_en: Cloud coding agents and a command line tool over one API for many models
+    job_ja: 多数のモデルを 1 つの API で使えるクラウドの開発エージェントと CLI
+    source: https://www.blackbox.ai/pricing
+    plans:
+      - { name: Enterprise, custom: true, evidence: "Commit annual enterprise spend, and the balance decreases as your teams consume it" }
+  - id: omp
+    name: omp (oh my pi)
+    maker: stencil
+    uses: [coding]
+    for: [developer]
+    open_source: true
+    job_en: A terminal coding agent forked from Pi, with editor features such as code lookup and debugging built in
+    job_ja: Pi から分かれたターミナルの開発エージェント。コード検索やデバッガーなどエディタの機能を組み込んでいる
+    source: https://github.com/can1357/oh-my-pi
+    plans:
+      - { name: Open source, price: 0, evidence: "MIT license Security More items omp A coding agent with the IDE wired in" }
+  - id: mini-swe-agent
+    name: mini-swe-agent
+    maker: sweagent
+    uses: [coding]
+    for: [developer]
+    open_source: true
+    job_en: A coding agent of about 100 lines of Python, often used as the baseline in benchmarks
+    job_ja: 約 100 行の Python で書かれた開発エージェント。ベンチマークの基準としてよく使われる
+    source: https://github.com/SWE-agent/mini-swe-agent
+    plans:
+      - { name: Open source, price: 0, evidence: "MIT license Security More items mini-swe-agent banner The minimal AI software engineering agent" }
 
   # ---- apps without code ----
   - id: replit
@@ -685,6 +1290,59 @@ agents:
       - { name: Starter, price: 20, evidence: "Starter $20/ month Get Starter 100 credits" }
       - { name: Pro, price: 50, evidence: "Pro $50/ month Get Pro 250 credits" }
       - { name: Ultra, price: 200, evidence: "$200/ month Get Ultra 1,000 credits" }
+  - id: figma-make
+    name: Figma Make
+    maker: figma
+    uses: [apps]
+    for: [personal, team]
+    job_en: Turns prompts and Figma designs into working prototypes and apps
+    job_ja: 指示や Figma のデザインから、動く試作品やアプリを作る
+    note_en: Prices are for a Full seat, which also covers Figma's design tools.
+    note_ja: 価格は Full シートのもの。Figma のデザインツールも使える。
+    source: https://www.figma.com/pricing/
+    plans:
+      - { name: Starter, price: 0, evidence: "Starter Free Free limited access to Figma products" }
+      - { name: Professional, price: 16, per: seat, annual: true, evidence: "Professional MonthlyAnnual Full seat $16/mo + 3,000 AI credits/mo" }
+      - { name: Organization, price: 55, per: seat, annual: true, evidence: "Organization Billed annually Full seat $55/mo + 3,500 AI credits/mo" }
+      - { name: Enterprise, price: 90, per: seat, annual: true, evidence: "Enterprise Billed annually Full seat $90/mo + 4,250 AI credits/mo" }
+  - id: hostinger
+    name: Hostinger AI Builder (Horizons)
+    maker: hostinger
+    uses: [apps]
+    for: [personal]
+    job_en: Builds and hosts websites, web apps and games from a chat
+    job_ja: チャットからサイト、Web アプリ、ゲームを作り、そのまま公開する
+    note_en: Prices are the yearly renewal rates; the first 48 months, paid up front, cost less.
+    note_ja: 価格は 1 年ごとの更新時のもの。最初の 48 か月は前払いで、これより安い。
+    source: https://www.hostinger.com/horizons
+    plans:
+      - { name: Premium, price: 10.99, annual: true, evidence: "Today you pay $95.52 for 48 months. Renews at $10.99/mo for 12 months" }
+      - { name: Unlimited, price: 16.99, annual: true, evidence: "Today you pay $143.52 for 48 months. Renews at $16.99/mo for 12 months" }
+      - { name: Pro, price: 25.99, annual: true, evidence: "Today you pay $335.52 for 48 months. Renews at $25.99/mo for 12 months" }
+  - id: softr
+    name: Softr
+    maker: softr
+    uses: [apps, automation]
+    for: [team]
+    job_en: Client portals and internal tools built by chat, with agents that work on their data
+    job_ja: 顧客向けポータルや社内ツールをチャットで作り、そのデータをエージェントに扱わせる
+    source: https://www.softr.io/pricing
+    plans:
+      - { name: Free, price: 0, evidence: "Is Softr's Free plan really free? Yes. Our Free plan is free forever" }
+      - { name: Basic, price: 25, evidence: "Basic: $25/month billed monthly, or $19/month billed annually" }
+      - { name: Pro, price: 119, per: team, evidence: "Pro: $119/month billed monthly, or $99/month billed annually" }
+      - { name: Business, price: 395, per: team, evidence: "Business: $395/month billed monthly, or $329/month billed annually" }
+  - id: a0
+    name: a0
+    maker: a0
+    uses: [apps]
+    for: [personal, developer]
+    job_en: Mobile apps built by chat and submitted to the app stores
+    job_ja: チャットでモバイルアプリを作り、アプリストアに出す
+    source: https://a0.dev/pricing
+    plans:
+      - { name: Pro, price: 20, evidence: "Pro 100 credits per month. $20/month Expanded messaging limits", browser: true }
+      - { name: Max, price: 200, evidence: "Max 1,250 credits per month. $200/month Everything in pro, plus", browser: true }
 
   # ---- research and documents ----
   - id: elicit
@@ -735,6 +1393,38 @@ agents:
     plans:
       - { name: Pay as you go, usage_en: From $75 per run, usage_ja: 1 回 $75 から, evidence: "$75 (Sunlight) to $225 (Twilight / Midnight) per run" }
       - { name: Team, price: 3125, per: team, evidence: "Team $3,125/月/month 月払いBilled monthly" }
+  - id: consensus
+    name: Consensus
+    maker: consensus
+    uses: [research]
+    for: [personal, team]
+    job_en: Searches peer-reviewed papers and writes answers and literature reviews with citations
+    job_ja: 査読済み論文を探し、引用付きの回答や文献レビューを書く
+    source: https://help.consensus.app/en/articles/10087865-subscription-plans
+    plans:
+      - { name: Free, price: 0, evidence: "Free Tier Cost: $0 Description: Ideal for users just getting started with Consensus" }
+      - { name: Pro, price: 20, evidence: "Pro Subscription Cost: $20/month or $144/year (billed annually, equivalent to $12/month)" }
+      - { name: Deep, price: 65, evidence: "Deep Plan Cost: $65/month or $540/year (billed annually, equivalent to $45/month)" }
+  - id: harvey
+    name: Harvey
+    maker: harvey
+    uses: [research, automation]
+    for: [enterprise]
+    job_en: Legal research, drafting and document review for law firms and legal teams
+    job_ja: 法律事務所や法務部の判例調査、起案、書類の確認
+    source: https://www.harvey.ai/request-a-demo
+    plans:
+      - { name: Enterprise, custom: true, evidence: "Book a demo to see Harvey in action" }
+  - id: hebbia
+    name: Hebbia
+    maker: hebbia
+    uses: [research]
+    for: [enterprise]
+    job_en: Reads filings, contracts and deal documents for investment firms and banks
+    job_ja: 投資会社や銀行向けに、開示書類、契約書、案件資料を読んで調べる
+    source: https://www.hebbia.com/demo
+    plans:
+      - { name: Enterprise, custom: true, evidence: "Schedule a demo with one of our AI strategists" }
 
   # ---- work automation and office ----
   - id: m365-copilot
@@ -872,6 +1562,216 @@ agents:
     source: https://www.uipath.com/pricing
     plans:
       - { name: Basic, price: 25, evidence: "Basic Starting at $25 per month" }
+  - id: stakpak
+    name: Stakpak
+    ending_checked: ["Stakpak is joining Vercel"]
+    maker: stakpak
+    uses: [automation]
+    for: [developer, team]
+    open_source: true
+    job_en: Runs your apps in production, finds what broke and fixes it, then reports to Slack
+    job_ja: 本番のアプリを見張り、壊れた原因を探して直し、Slack に報告する
+    note_en: Stakpak is joining Vercel. Its plans were still on sale when checked.
+    note_ja: Stakpak は Vercel に加わる。確認した時点ではプランの販売は続いている。
+    note_source: https://stakpak.dev/pricing
+    note_evidence: Ship your code, on autopilot Stakpak is joining Vercel
+    source: https://stakpak.dev/pricing
+    plans:
+      - { name: Open source, price: 0, evidence: "Always Free Bring your own keys or run your own models" }
+      - { name: Hacker, price: 15, evidence: "$15/mo 3 apps managed · $10 credits/mo" }
+      - { name: Builder, price: 45, evidence: "$45/mo 10 apps managed · $35 credits/mo" }
+      - { name: Team, price: 450, per: team, evidence: "$450/mo 50 apps managed · $350 shared credits/mo" }
+  - id: notion
+    name: Notion
+    includes: [Notion Agent, Custom Agents]
+    maker: notion
+    uses: [general, automation]
+    for: [personal, team]
+    job_en: Agents that write, edit and update pages and databases in your Notion workspace
+    job_ja: Notion のページやデータベースを、エージェントが書き、直し、更新する
+    note_en: Yen prices as shown in Japan. Free and Plus include only a trial of the agent.
+    note_ja: 日本で表示される円価格。Free と Plus で使えるエージェントはお試し分だけ。
+    note_source: https://www.notion.com/pricing
+    note_evidence: Standard Credits Limited Trial Limited Trial 1500 per seat/month
+    source: https://www.notion.com/pricing
+    currency: JPY
+    plans:
+      - { name: Free, price: 0, per: seat, evidence: "Free ¥0per seat / month For individuals to organize personal projects and life", browser: true }
+      - { name: Plus, price: 1650, per: seat, annual: true, evidence: "Plus ¥1,650per seat / month For small teams and professionals to work together", browser: true }
+      - { name: Business, price: 3150, per: seat, annual: true, evidence: "¥3,150per seat / month For growing businesses to streamline teamwork", browser: true }
+  - id: superhuman
+    name: Superhuman
+    includes: [Superhuman Go, Grammarly, Superhuman Mail]
+    maker: superhuman
+    uses: [secretary, general]
+    for: [personal, team]
+    job_en: Go drafts, looks things up and runs agents inside the apps you already use; Mail comes with Business
+    job_ja: 普段のアプリの中で、Go が下書き、調べもの、エージェントの実行をする。Mail は Business から付く
+    source: https://superhuman.com/plans
+    plans:
+      - { name: Free, price: 0, evidence: "AI assistance in all your favorite apps. $0 Get Superhuman Free" }
+      - { name: Pro, price: 15, per: seat, evidence: "$12 per member / month, billed annually $15 when billed monthly" }
+      - { name: Business, price: 40, per: seat, evidence: "$33 per member / month, billed annually $40 when billed monthly" }
+  - id: motion
+    name: Motion
+    maker: motion
+    uses: [secretary]
+    for: [personal, team]
+    job_en: Plans your day by placing tasks and meetings on the calendar
+    job_ja: タスクと会議をカレンダーに割り付けて、1 日の予定を組む
+    source: https://www.usemotion.com/pricing
+    plans:
+      - { name: Pro AI, price: 19, per: seat, annual: true, evidence: "$ 19 /seat /mo Try for free AI Chat AI Projects & Tasks" }
+      - { name: Business AI, price: 29, per: seat, annual: true, evidence: "$ 29 /seat /mo Try for free Everything in Pro AI" }
+  - id: fyxer
+    name: Fyxer
+    maker: fyxer
+    uses: [secretary]
+    for: [personal, team]
+    job_en: Sorts the inbox, drafts replies in your tone and takes meeting notes
+    job_ja: 受信箱を仕分け、本人の文体で返信を下書きし、会議メモを取る
+    source: https://www.fyxer.com/pricing
+    plans:
+      - { name: Free, price: 0, evidence: "Free$0Start trial Pro$37/ person / mo" }
+      - { name: Pro, price: 49, per: seat, evidence: "With monthly billing, Pro is $49 per seat per month and Team is $99" }
+      - { name: Team, price: 99, per: seat, evidence: "With monthly billing, Pro is $49 per seat per month and Team is $99" }
+  - id: autogpt
+    name: AutoGPT
+    maker: autogpt
+    uses: [automation, general]
+    for: [personal, developer]
+    job_en: Ready-made AI workers for research, content and sales, plus a visual workflow builder
+    job_ja: 調査、記事作り、営業を受け持つ既製の AI 担当者と、画面で組むワークフロー
+    note_en: The platform can also be self-hosted free for personal and internal use. Its licence, Polyform Shield, bars selling it as a competing service.
+    note_ja: 個人や社内での利用なら、無料で自分のサーバーでも動かせる。ライセンスは Polyform Shield で、競合サービスとしての販売は禁止。
+    note_source: https://github.com/Significant-Gravitas/AutoGPT
+    note_evidence: Polyform Shield Free for personal and internal business use; cannot be sold as a competing
+    source: https://agpt.co/pricing
+    plans:
+      - { name: Pro, price: 50, evidence: "Pro 7-day free trial $50.00/ month billed monthly" }
+      - { name: Max, price: 320, evidence: "Max 8.5x usage $320.00/ month billed monthly" }
+  - id: glean
+    name: Glean
+    maker: glean
+    uses: [general, automation, research]
+    for: [enterprise]
+    job_en: Company-wide search, an assistant, and agents built on the same index
+    job_ja: 社内全体の検索と助手。同じ索引を使うエージェントも作れる
+    source: https://www.glean.com/
+    plans:
+      - { name: Enterprise, custom: true, evidence: "See Enterprise AI in action Get a demo" }
+  - id: writer
+    name: WRITER
+    maker: writer
+    uses: [general, automation]
+    for: [team, enterprise]
+    job_en: An agent for marketing and office work that follows saved playbooks
+    job_ja: 保存した手順書どおりにマーケティングや事務を進めるエージェント
+    note_en: Starter has a 14-day free trial; the page does not show its price.
+    note_ja: Starter は 14 日間の無料試用がある。価格はページに出ていない。
+    source: https://writer.com/plans/
+    plans:
+      - { name: Enterprise, custom: true, evidence: "scaling agentic workflows with control, and compliance Contact sales" }
+  - id: make
+    name: Make
+    maker: celonis
+    uses: [automation]
+    for: [personal, team]
+    job_en: Connects apps on a canvas, with AI agents as steps
+    job_ja: 画面上でアプリをつなぐ自動化。AI エージェントも部品として置ける
+    note_en: The plan page blocks scripts, so the prices are from Make's own blog, as of December 2026, for 10,000 credits a month.
+    note_ja: 料金ページは機械で読めないため、Make 公式ブログの 2026 年 12 月時点の価格。月 1 万クレジットの場合。
+    source: https://www.make.com/blog/best-ai-agent-platforms
+    plans:
+      - { name: Free, price: 0, evidence: "the Free plan includes Make AI Agents on 1,000 credits per month" }
+      - { name: Core, price: 11, annual: true, evidence: "Core costs $11 per month, Pro $20, and Teams $36 for 10,000 credits on annual billing" }
+      - { name: Pro, price: 20, annual: true, evidence: "Core costs $11 per month, Pro $20, and Teams $36 for 10,000 credits on annual billing" }
+      - { name: Teams, price: 36, per: team, annual: true, evidence: "Core costs $11 per month, Pro $20, and Teams $36 for 10,000 credits on annual billing" }
+  - id: clay
+    name: Clay
+    includes: [Claygent]
+    maker: clay
+    uses: [automation, research]
+    for: [team]
+    job_en: Finds sales leads and fills in their data, with an agent that researches the web
+    job_ja: 営業先を探して情報を埋める。Web を調べるエージェントが付く
+    source: https://www.clay.com/pricing
+    plans:
+      - { name: Free, price: 0, evidence: "Free — A low risk way to learn and experiment with Clay" }
+      - { name: Flex, price: 50, per: team, evidence: "Bring your own API key Flex Monthly only $50/mo" }
+      - { name: Launch, price: 185, per: team, evidence: "Launch (starting at $185/mo) — The best way to start building in Clay" }
+      - { name: Growth, price: 495, per: team, evidence: "Growth (starting at $495/mo) — For teams scaling their GTM motion" }
+  - id: servicenow
+    name: ServiceNow AI Agents
+    maker: servicenow
+    uses: [automation, support]
+    for: [enterprise]
+    job_en: Agents that handle IT, HR and customer service requests on ServiceNow
+    job_ja: ServiceNow 上で IT、人事、顧客対応の依頼を処理するエージェント
+    source: https://www.servicenow.com/products/ai-agents.html
+    plans:
+      - { name: Enterprise, custom: true, evidence: "Book Your Demo Calculate Your Value", browser: true }
+  - id: joule
+    name: SAP Joule
+    includes: [Joule Agents, Joule Studio]
+    maker: sap
+    uses: [automation, platform]
+    for: [enterprise]
+    job_en: Assistant and agents for finance, supply chain and HR work in SAP
+    job_ja: SAP 上の財務、調達、人事の作業を進める助手とエージェント
+    note_en: Basic Joule comes with SAP cloud subscriptions; agents use paid AI Units.
+    note_ja: 基本の Joule は SAP のクラウド契約に付く。エージェントは有料の AI Units を使う。
+    source: https://www.sap.com/products/artificial-intelligence/pricing.html
+    plans:
+      - { name: Premium AI, custom: true, evidence: "from everyday productivity to automated business processes and outcomes. Request a quote" }
+  - id: workday
+    name: Workday agents
+    includes: [Sana]
+    maker: workday
+    uses: [automation]
+    for: [enterprise]
+    job_en: Agents for HR, payroll and finance work in Workday, reached through Sana
+    job_ja: Workday の人事、給与、財務を進めるエージェント。窓口は Sana
+    source: https://www.workday.com/en-us/ai-agents/ai-flex-credits.html
+    plans:
+      - { name: Flex Credits, custom: true, evidence: "Your Flex Credits subscription is an annual purchase of credits" }
+  - id: oracle-ai-studio
+    name: Oracle Fusion AI Studio
+    maker: oracle
+    uses: [platform, automation]
+    for: [enterprise]
+    job_en: Build and run agents inside Oracle Fusion business applications
+    job_ja: Oracle Fusion の業務アプリの中でエージェントを作って動かす
+    note_en: Formerly AI Agent Studio.
+    note_ja: 旧称は AI Agent Studio。
+    source: https://www.oracle.com/applications/fusion-ai/ai-agents/
+    plans:
+      - { name: Enterprise, custom: true, evidence: "how you can achieve results at scale. Request a demo Contact Sales" }
+  - id: dimagent
+    name: DimAgent
+    includes: [DimCode]
+    maker: fazhi
+    uses: [general, coding]
+    for: [personal, developer]
+    job_en: A desktop and terminal agent for office files and code that runs several models as a team
+    job_ja: 事務ファイルとコードを扱うデスクトップとターミナルのエージェント。複数のモデルを組ませて動かす
+    source: https://dimagent.cn/
+    unread: login
+    plans: []
+  - id: compass
+    name: Compass
+    includes: [Nova]
+    maker: compass
+    uses: [automation, coding]
+    for: [team, enterprise]
+    job_en: Agents for reports, meetings and Microsoft 365 work, with Nova for the command line and IDE
+    job_ja: レポート、会議、Microsoft 365 の作業を進めるエージェント。CLI と IDE 用の Nova もある
+    source: https://www.compassap.ai/
+    currency: EUR
+    plans:
+      - { name: Essential, price: 20, per: seat, evidence: "For teams getting started with AI agents across their tools €20/ seat / month" }
+      - { name: Professional, price: 85, per: seat, evidence: "AI every day across the platform €85/ seat / month" }
+      - { name: Enterprise, price: 200, per: seat, evidence: "power users and organisations running AI at scale €200/ seat / month" }
 
   # ---- customer service and phone ----
   - id: fin
@@ -912,6 +1812,7 @@ agents:
       - { name: Business, price: 990, per: team, evidence: "$9,900 a year regular price $990, now $825/mo" }
   - id: retell
     name: Retell AI
+    ending_checked: ["Retell is now part of the Claude Startup Stack"]
     maker: retell
     uses: [voice, support]
     for: [team, enterprise]
@@ -932,6 +1833,93 @@ agents:
       - { name: No package, usage_en: Per minute, usage_ja: 分単位の従量課金, evidence: "started for free, and then pay only for the minutes that run" }
       - { name: Core, price: 29, evidence: "Core For builders & early teams $29 / month" }
       - { name: Pro, price: 999, per: team, evidence: "$999/mo minimum 10 organizations" }
+  - id: sierra
+    name: Sierra
+    maker: sierra
+    uses: [support, voice]
+    for: [enterprise]
+    job_en: Customer service agents for large brands, over chat and phone
+    job_ja: 大手ブランド向けの接客エージェント。チャットと電話に対応
+    source: https://sierra.ai/
+    plans:
+      - { name: Outcome-based, custom: true, evidence: "Ensure you only pay for the value Sierra delivers with outcome-based pricing" }
+  - id: decagon
+    name: Decagon
+    maker: decagon
+    uses: [support, voice]
+    for: [enterprise]
+    job_en: Customer service agents for chat, email and phone
+    job_ja: チャット、メール、電話の問い合わせに答えるエージェント
+    source: https://decagon.ai/
+    plans:
+      - { name: Enterprise, custom: true, evidence: "The AI concierge for every customer. Get a demo" }
+  - id: zendesk
+    name: Zendesk AI agents
+    maker: zendesk
+    uses: [support]
+    for: [team, enterprise]
+    job_en: Answers customer questions inside Zendesk and charges for resolved ones
+    job_ja: Zendesk の中で問い合わせに答え、解決した分だけ課金する
+    note_en: AI agents come with every Zendesk Suite and Support plan, with a few resolutions included.
+    note_ja: AI エージェントは Zendesk の Suite と Support の全プランに付き、少数の解決が含まれる。
+    source: https://www.zendesk.com/pricing/
+    plans:
+      - { name: Suite Team, price: 69, per: seat, evidence: "Monthly subscription (per agent/month) $25 $69 $149", browser: true }
+      - { name: Committed resolutions, usage_en: $1.50 per resolution, usage_ja: 解決 1 件 $1.50, evidence: "better align with your business needs. Learn more. $1.50 $1.50 $1.50", browser: true }
+      - { name: Pay-as-you-go resolutions, usage_en: $2 per resolution, usage_ja: 解決 1 件 $2, evidence: "automated resolutions tailored to your needs. Learn more. $2.00 $2.00 $2.00", browser: true }
+  - id: hubspot
+    name: HubSpot agents
+    includes: [Customer Agent, Prospecting Agent, Agent Builder]
+    maker: hubspot
+    uses: [support, automation]
+    for: [team]
+    job_en: Customer service and sales agents that use HubSpot's customer records
+    job_ja: HubSpot の顧客データを使う接客と営業のエージェント
+    source: https://www.hubspot.com/products/artificial-intelligence/ai-customer-service-agent
+    plans:
+      - { name: Customer Agent, usage_en: $0.50 per resolution, usage_ja: 解決 1 件 $0.50, evidence: "Customer agent is priced per conversation resolved, at $0.50 per resolution" }
+      - { name: Prospecting Agent, usage_en: $1 per lead, usage_ja: 見込み客 1 件 $1, source: "https://www.hubspot.com/products/sales/ai-prospecting-agent", evidence: "You pay $1 for each lead prospecting agent recommends outreach for" }
+  - id: kore
+    name: Kore.ai
+    maker: kore
+    uses: [support, automation, platform]
+    for: [enterprise]
+    job_en: Build and run agents for customer service and internal work
+    job_ja: 顧客対応と社内業務のエージェントを作って動かす
+    source: https://www.kore.ai/contact-us
+    plans:
+      - { name: Enterprise, custom: true, evidence: "Get a personalized quote tailored to your needs, upload your RFP below" }
+  - id: cognigy
+    name: NiCE Cognigy
+    maker: cognigy
+    uses: [support, voice]
+    for: [enterprise]
+    job_en: Phone and chat agents for contact centres, with help for human staff
+    job_ja: コールセンターの電話とチャットに答え、人の担当者も補助する
+    source: https://www.cognigy.com/
+    plans:
+      - { name: Enterprise, custom: true, evidence: "Any volume. One governed workforce. See a demo" }
+  - id: bland
+    name: Bland
+    maker: bland
+    uses: [voice, support]
+    for: [developer, team, enterprise]
+    job_en: Phone agents that answer and make calls, run on Bland's own models
+    job_ja: 電話を受け、かけるエージェント。自社製モデルで動く
+    source: https://www.bland.ai/pricing
+    plans:
+      - { name: Start, usage_en: $0.14 per minute, usage_ja: 1 分 $0.14, evidence: "$0.14/min $0 platform fee. No card required" }
+      - { name: Build, price: 299, per: team, evidence: "$0.12/min $299/month platform fee Start building" }
+  - id: synthflow
+    name: Synthflow
+    maker: synthflow
+    uses: [voice, support]
+    for: [enterprise]
+    job_en: Phone agents for companies with high call volumes
+    job_ja: 通話量の多い企業向けの電話エージェント
+    source: https://synthflow.ai/pricing
+    plans:
+      - { name: Core Enterprise, custom: true, evidence: "Core Enterprise is sold on a custom annual agreement scoped to your call volume" }
 
   # ---- browser and computer operation ----
   - id: browser-use
@@ -967,6 +1955,45 @@ agents:
       - { name: Free, price: 0, evidence: "Free $0per month Build for free" }
       - { name: Builder, price: 20, evidence: "Builder Popular $20per month Choose Builder" }
       - { name: Startup, price: 200, per: team, evidence: "Startup $200per month Choose Startup" }
+  - id: dia
+    name: Dia
+    maker: browsercompany
+    uses: [browser, secretary]
+    for: [personal, team]
+    job_en: A browser that briefs you each morning, answers from your work apps and fills in forms
+    job_ja: 朝に予定とメールをまとめ、仕事のアプリから答えを探し、フォーム入力も代行するブラウザ
+    note_en: The free plan has no AI. Paid plans started with new Mac users; Windows and earlier users keep what they had.
+    note_ja: 無料プランに AI 機能はない。有料プランは Mac の新規ユーザーから始まり、Windows と以前からのユーザーは従来どおり使える。
+    note_source: https://www.diabrowser.com/pricing
+    note_evidence: A clean, calm, effortlessly organized browser with no AI features
+    source: https://www.diabrowser.com/pricing
+    plans:
+      - { name: Free, price: 0, evidence: "A better browser, without the AI. Free Download Dia for free" }
+      - { name: Better Answers, price: 10, evidence: "Better Answers ($10/month) — Start every day briefed, with Dia ready to work for you" }
+      - { name: Better Days, price: 100, evidence: "Better Days ($100/month) — Everything in Better Answers, with 20x more asks" }
+  - id: opera-neon
+    name: Opera Neon
+    maker: opera
+    uses: [browser, research]
+    for: [personal]
+    job_en: A browser whose agents browse, research and act on pages for you
+    job_ja: エージェントがページの閲覧、調査、操作を代行するブラウザ
+    source: https://www.operaneon.com/
+    plans:
+      - { name: Subscription, price: 19.9, evidence: "See everything Neon unlocks for $19.90/month here" }
+  - id: browserbase
+    name: Browserbase
+    includes: [Stagehand]
+    maker: browserbase
+    uses: [browser, platform]
+    for: [developer]
+    job_en: Cloud browsers, hosted browser agents and the Stagehand library
+    job_ja: クラウドブラウザ、ブラウザを操作するエージェント、Stagehand ライブラリ
+    source: https://www.browserbase.com/pricing
+    plans:
+      - { name: Free, price: 0, evidence: "Free Plan $0/mo Start for free Get started with Browserbase" }
+      - { name: Developer, price: 20, evidence: "Developer Plan $20/mo Get Developer Build and test real workflows" }
+      - { name: Startup, price: 99, per: team, evidence: "Startup Plan $99/mo Get Startup Run in production" }
 
   # ---- building your own ----
   - id: dify
@@ -994,6 +2021,7 @@ agents:
       - { name: Basic, price: 0, evidence: "Basic Free Build an agentic workflow today" }
   - id: langsmith
     name: LangSmith
+    also: [DeepAgents]
     includes: [LangGraph, LangChain]
     maker: langchain
     uses: [platform]
@@ -1058,3 +2086,78 @@ agents:
     source: https://strandsagents.com/
     plans:
       - { name: Open source, price: 0, evidence: "The open source toolkit for production AI agents" }
+  - id: agent-bricks
+    name: Agent Bricks
+    maker: databricks
+    uses: [platform]
+    for: [developer, enterprise]
+    job_en: Build, test and run agents on company data held in Databricks
+    job_ja: Databricks にある社内データを使うエージェントを作り、評価し、動かす
+    source: https://www.databricks.com/product/artificial-intelligence/agent-bricks
+    plans:
+      - { name: Pay as you go, usage_en: Per second of use, usage_ja: 秒単位の従量課金, evidence: "Only pay for the products you use at per-second granularity" }
+  - id: langflow
+    name: Langflow
+    maker: ibm
+    uses: [platform, automation]
+    for: [developer, team]
+    open_source: true
+    job_en: Build agents and workflows by connecting blocks on a canvas
+    job_ja: 画面上で部品をつないでエージェントやワークフローを作る
+    source: https://docs.langflow.org/
+    plans:
+      - { name: Open source, price: 0, evidence: "Langflow is an open-source, Python-based, customizable framework for building AI applications" }
+  - id: microsoft-agent-framework
+    name: Microsoft Agent Framework
+    maker: microsoft
+    uses: [platform]
+    for: [developer]
+    open_source: true
+    job_en: Microsoft's library for agents in .NET and Python, the successor to AutoGen and Semantic Kernel
+    job_ja: .NET と Python でエージェントを書く Microsoft のライブラリ。AutoGen と Semantic Kernel の後継
+    source: https://github.com/microsoft/agent-framework
+    plans:
+      - { name: Open source, price: 0, evidence: "MIT license Security More items Microsoft Agent Framework Welcome to Microsoft Agent Framework" }
+  - id: openai-agents-sdk
+    name: OpenAI Agents SDK
+    maker: openai
+    uses: [platform]
+    for: [developer]
+    open_source: true
+    job_en: OpenAI's library for agents that use tools and hand work to each other
+    job_ja: 道具を使い、互いに仕事を渡すエージェントを書く OpenAI のライブラリ
+    source: https://github.com/openai/openai-agents-python
+    plans:
+      - { name: Open source, price: 0, evidence: "MIT license Security More items OpenAI Agents SDK PyPI The OpenAI Agents SDK is a lightweight yet powerful framework" }
+  - id: claude-agent-sdk
+    name: Claude Agent SDK
+    maker: anthropic
+    uses: [platform]
+    for: [developer]
+    job_en: The tools and agent loop of Claude Code as a Python and TypeScript library
+    job_ja: Claude Code の道具と実行ループを Python と TypeScript から使うライブラリ
+    source: https://code.claude.com/docs/en/agent-sdk/overview
+    plans:
+      - { name: API key, usage_en: Claude API prices, usage_ja: Claude API の料金, evidence: "install the SDK, set your API key, and build your first agent" }
+  - id: pydantic-ai
+    name: Pydantic AI
+    maker: pydantic
+    uses: [platform]
+    for: [developer]
+    open_source: true
+    job_en: A Python library for agents with typed inputs and outputs
+    job_ja: 入出力に型を付けてエージェントを書く Python ライブラリ
+    source: https://github.com/pydantic/pydantic-ai
+    plans:
+      - { name: Open source, price: 0, evidence: "MIT license Security More items Pydantic AI How Python does AI" }
+  - id: ai-sdk
+    name: AI SDK
+    maker: vercel
+    uses: [platform]
+    for: [developer]
+    open_source: true
+    job_en: Vercel's TypeScript library for AI apps and agents that call tools in a loop
+    job_ja: AI アプリと、道具を繰り返し使うエージェントを書く Vercel の TypeScript ライブラリ
+    source: https://ai-sdk.dev/
+    plans:
+      - { name: Open source, price: 0, evidence: "The open-source AI toolkit designed to help developers build AI-powered applications and agents" }

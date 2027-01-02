@@ -25,10 +25,10 @@ agents:
   junie: { name: "JetBrains Junie", group: coding, logo: junie, agent: junie }
   windsurf: { name: "Windsurf", group: coding, logo: windsurf, agent: devin, names: { 2023: "Codeium", 2024: "Codeium" } }
   devin: { name: "Devin", group: coding, logo: devin, agent: devin }
-  tabnine: { name: "Tabnine", group: coding, logo: tabnine }
+  tabnine: { name: "Tabnine", group: coding, logo: tabnine, agent: tabnine }
   amazon-q: { name: "Amazon Q Developer", group: coding, logo: amazon-q, agent: amazon-q, names: { 2023: "Amazon CodeWhisperer" } }
-  cody: { name: "Sourcegraph Cody", group: coding, logo: cody }
-  cline: { name: "Cline", group: coding, logo: cline }
+  cody: { name: "Sourcegraph Cody", group: coding, logo: cody, agent: cody }
+  cline: { name: "Cline", group: coding, logo: cline, agent: cline }
   trae: { name: "TRAE", group: coding, logo: trae, agent: trae, names: { 2024: "MarsCode" } }
   aider: { name: "Aider", group: coding, logo: aider, agent: aider }
   qodo: { name: "Qodo", group: coding, logo: qodo, agent: qodo, names: { 2024: "CodiumAI" } }
@@ -46,17 +46,17 @@ agents:
   grok-build: { name: "Grok Build", group: coding, logo: grok, agent: grok }
   gemini-cli: { name: "Gemini CLI", group: coding, logo: gemini-cli, agent: gemini }
   gemini-code-assist: { name: "Gemini Code Assist", group: coding }
-  jules: { name: "Google Jules", group: coding }
-  muse-code: { name: "Muse Code", group: coding }
-  deepseek-harness: { name: "DeepSeek Harness", group: coding }
-  qwen-code: { name: "Qwen Code", group: coding }
-  zcode: { name: "ZCode", group: coding }
+  jules: { name: "Google Jules", group: coding, logo: gemini, agent: gemini }
+  muse-code: { name: "Muse Code", group: coding, logo: muse-code, agent: muse-code }
+  deepseek-harness: { name: "DeepSeek Harness", group: coding, logo: deepseek-harness, agent: deepseek-harness }
+  qwen-code: { name: "Qwen Code", group: coding, logo: qwen-code, agent: qwen-code }
+  zcode: { name: "ZCode", group: coding, logo: glm, agent: glm }
   supermaven: { name: "Supermaven", group: coding }
-  blackbox: { name: "Blackbox AI", group: coding }
+  blackbox: { name: "Blackbox AI", group: coding, logo: blackbox, agent: blackbox }
   roo-code: { name: "Roo Code", group: coding }
   continue: { name: "Continue", group: coding }
-  lingma: { name: "Tongyi Lingma", group: coding }
-  gitlab-duo: { name: "GitLab Duo", group: coding }
+  lingma: { name: "Tongyi Lingma", group: coding, logo: qoder, agent: qoder }
+  gitlab-duo: { name: "GitLab Duo", group: coding, logo: gitlab-duo, agent: gitlab-duo }
   lovable: { name: "Lovable", group: builder, logo: lovable, agent: lovable }
   v0: { name: "v0", group: builder, logo: v0, agent: v0 }
   bolt: { name: "Bolt", group: builder, logo: bolt, agent: bolt }

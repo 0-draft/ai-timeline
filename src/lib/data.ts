@@ -6,6 +6,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
+import { agentKey } from "./names.ts";
 import { EVALUATION_KINDS, GROUPS, rankYear, type Evaluation, type RatedAgent, type YearRanking } from "./ranking.ts";
 import { sourceKind, SOURCE_KINDS, type SourceKind } from "./source.ts";
 
@@ -89,7 +90,7 @@ export const USES = ["general", "coding", "review", "apps", "research", "secreta
 export type Use = (typeof USES)[number];
 export const AUDIENCES = ["personal", "developer", "team", "enterprise"] as const;
 export type Audience = (typeof AUDIENCES)[number];
-export const COUNTRIES = ["US", "CN", "FR", "DE", "NL", "SE", "IL", "AU", "JP", "SG"] as const;
+export const COUNTRIES = ["US", "CN", "FR", "DE", "NL", "SE", "IL", "AU", "JP", "SG", "GB", "NZ", "LT", "NO"] as const;
 export type Country = (typeof COUNTRIES)[number];
 export const CURRENCIES = ["USD", "EUR", "CNY", "JPY"] as const;
 export type Currency = (typeof CURRENCIES)[number];
@@ -133,6 +134,18 @@ export interface Agent {
   /** Why there are no plans: the price page needs a login, or blocks scripts. */
   unread?: "login" | "bot";
   plans: Plan[];
+  /** Other names outside lists use for it. Not shown; scripts/coverage.ts reads them. */
+  also: string[];
+  /** Phrases on its page that read like a closing or a merger and are not one. */
+  endingChecked: string[];
+}
+
+/** An agent outside lists name that has no row, and why. */
+export interface SkippedAgent {
+  name: string;
+  also: string[];
+  reason: string;
+  source?: string;
 }
 
 export interface Note {
@@ -150,7 +163,7 @@ export interface Strata {
   series: Series[];
   matrix: { capabilities: Capability[]; clients: Client[]; cells: Cell[] };
   notes: Note[];
-  agents: { checked: string; makers: Maker[]; agents: Agent[] };
+  agents: { checked: string; makers: Maker[]; agents: Agent[]; skipped: SkippedAgent[] };
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -346,7 +359,7 @@ function loadMatrix(p: Problems, today: string): Strata["matrix"] {
 
 function loadAgents(p: Problems, today: string): Strata["agents"] {
   const path = join(DATA, "agents.yaml");
-  if (!existsSync(path)) return { checked: today, makers: [], agents: [] };
+  if (!existsSync(path)) return { checked: today, makers: [], agents: [], skipped: [] };
   const raw = read(path) as any;
   if (!realDate(raw?.checked)) p.add("agents.yaml", `bad checked ${raw?.checked}`);
   else if (raw.checked > today) p.add("agents.yaml", "checked is in the future");
@@ -417,15 +430,38 @@ function loadAgents(p: Problems, today: string): Strata["agents"] {
       currency: a?.currency ?? "USD",
       unread: a?.unread,
       plans,
+      also: a?.also ?? [],
+      endingChecked: a?.ending_checked ?? [],
     };
   });
   for (const id of makers.keys()) if (!used.has(id)) p.add(`agents.yaml makers.${id}`, "no agent uses this maker");
   const logos = new Set(readdirSync(join(ROOT, "src/assets/logos")).map((f) => f.replace(/\.\w+$/, "")));
   for (const a of agents) if (!logos.has(a.id)) p.add(`agents.yaml ${a.id}`, "no logo in src/assets/logos/");
-  return { checked: raw?.checked, makers: [...makers.values()], agents };
+  return { checked: raw?.checked, makers: [...makers.values()], agents, skipped: loadSkipped(p, agents) };
 }
 
-function loadEvaluations(p: Problems, today: string, agents: Agent[]): Pick<Strata, "rated" | "evaluations" | "rankings"> {
+function loadSkipped(p: Problems, agents: Agent[]): SkippedAgent[] {
+  const path = join(DATA, "agents-skipped.yaml");
+  const owner = new Map<string, string>();
+  const claim = (who: string, names: string[]) => {
+    for (const key of new Set(names.map(agentKey))) {
+      if (!key) p.add(who, "has a name that is empty once cleaned up");
+      else if (owner.has(key)) p.add(who, `shares a name with ${owner.get(key)}`);
+      else owner.set(key, who);
+    }
+  };
+  for (const a of agents) claim(`agents.yaml ${a.id}`, [a.id, a.name, ...a.includes, ...a.also]);
+  const raw = existsSync(path) ? ((read(path) as any) ?? []) : [];
+  return raw.map((s: any, i: number) => {
+    const at = `agents-skipped.yaml ${s?.name ?? `#${i + 1}`}`;
+    if (!str(s?.name) || !str(s?.reason)) p.add(at, "needs name and reason");
+    if (s?.source !== undefined && !url(s.source)) p.add(at, "bad source");
+    claim(at, [s?.name ?? "", ...(s?.also ?? [])]);
+    return { name: s?.name, also: s?.also ?? [], reason: s?.reason, source: s?.source };
+  });
+}
+
+function loadEvaluations(p: Problems, today: string, agents: Agent[], skipped: SkippedAgent[]): Pick<Strata, "rated" | "evaluations" | "rankings"> {
   const path = join(DATA, "evaluations.yaml");
   const raw = existsSync(path) ? (read(path) as any) : undefined;
   if (!raw?.evaluations?.length) {
@@ -433,6 +469,7 @@ function loadEvaluations(p: Problems, today: string, agents: Agent[]): Pick<Stra
     return { rated: [], evaluations: [], rankings: [] };
   }
   const agentIds = new Set(agents.map((a) => a.id));
+  const skips = new Set(skipped.flatMap((s) => [s.name, ...s.also]).map(agentKey));
   const logos = new Set(readdirSync(join(ROOT, "src/assets/logos")).map((f) => f.replace(/\.\w+$/, "")));
   const rated: RatedAgent[] = Object.entries<any>(raw.agents ?? {}).map(([key, a]) => {
     const at = `evaluations.yaml agents.${key}`;
@@ -440,6 +477,7 @@ function loadEvaluations(p: Problems, today: string, agents: Agent[]): Pick<Stra
     if (!GROUPS.includes(a?.group)) p.add(at, `bad group ${a?.group}`);
     if (a?.logo !== undefined && !logos.has(a.logo)) p.add(at, `no logo ${a.logo} in src/assets/logos/`);
     if (a?.agent !== undefined && !agentIds.has(a.agent)) p.add(at, `unknown agent ${a.agent}`);
+    if (a?.agent === undefined && str(a?.name) && !skips.has(agentKey(a.name))) p.add(at, "needs agent: <its row>, or a reason in agents-skipped.yaml");
     return { key, name: a?.name, names: a?.names ?? {}, group: a?.group, logo: a?.logo, agent: a?.agent };
   });
   const keys = new Set(rated.map((a) => a.key));
@@ -508,7 +546,7 @@ export function load(today = new Date().toISOString().slice(0, 10)): { data: Str
     matrix: loadMatrix(p, today),
     notes: loadNotes(p),
     agents,
-    ...loadEvaluations(p, today, agents.agents),
+    ...loadEvaluations(p, today, agents.agents, agents.skipped),
   };
   return { data, problems: p.list };
 }
