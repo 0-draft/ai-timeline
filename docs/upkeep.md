@@ -37,7 +37,8 @@ For each quote listed, open the page. If the wording moved, copy the new phrase.
 
 ## Each January
 
-- Rank the year that just ended in `data/rankings.yaml`. See [entries.md](entries.md#ranking-a-year).
+- Look for evaluations of the year that just ended and add the missing ones to `data/evaluations.yaml`: Stack Overflow, JetBrains, The Pragmatic Engineer, State of AI, Artificial Analysis, Terminal-Bench. See [entries.md](entries.md#ranking-a-year).
+- Benchmark pages change all year. Take the last figures of the year in the first days of January, and write the date in the note.
 
 ## Checks before pushing
 

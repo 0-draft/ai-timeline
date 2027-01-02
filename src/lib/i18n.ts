@@ -128,7 +128,7 @@ export const UI = {
     asOf: "As of",
     matrixLead:
       "Which AI clients can talk to MCP servers, and how they sign in to them. Drag the date to watch support spread. A question mark means no source was found, not that the feature is missing.",
-    rankingsLead: "The best AI agents of each year, in this site's own opinion. No votes and no benchmark score, but every pick links to what happened that year.",
+    rankingsLead: "Coding agents of each year, placed by outside evaluations: developer surveys and public benchmarks. No place is set by hand, and every figure links to its source.",
     agentsLead:
       "What each agent is for, who makes it, where the maker is based, and what it costs a month. Every price links to the page it was read from.",
     cellsFilled: "Supported features across all clients",
@@ -167,7 +167,7 @@ export const UI = {
     asOf: "時点",
     matrixLead:
       "どの AI クライアントが MCP サーバーにつながり、どうやってサインインするか。日付を動かすと対応が広がっていく様子が見えます。「?」は出典が見つかっていないという意味で、未対応とは限りません。",
-    rankingsLead: "このサイトが独断で決めた、年ごとの AI エージェントの順位。投票もベンチマークの点数もなし。ただし、選んだ理由にはその年の記録を付けています。",
+    rankingsLead: "開発者への調査と公開ベンチマークだけで決めた、年ごとのコーディングエージェントの順位。手で決めた順位はなく、どの数字にも出典を付けました。",
     agentsLead: "どのエージェントが何に向いていて、どの国の誰が作り、月いくらかかるか。価格はすべて、読み取った元のページにリンクしています。",
     cellsFilled: "全クライアントで対応済みの機能の数",
     numbersLead: "発表元が公表した数字そのままです。各点から元のページに飛べます。",

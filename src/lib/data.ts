@@ -6,6 +6,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
+import { EVALUATION_KINDS, GROUPS, rankYear, type Evaluation, type RatedAgent, type YearRanking } from "./ranking.ts";
 import { sourceKind, SOURCE_KINDS, type SourceKind } from "./source.ts";
 
 // Paths are relative to the repo root: npm scripts, Astro and CI all run there
@@ -140,23 +141,10 @@ export interface Note {
   ja: string;
 }
 
-export interface Rank {
-  /** The same key in two years is the same agent. */
-  key: string;
-  name: string;
-  logo: string;
-  agent?: string;
-  why: { en: string; ja: string };
-  entries: StrataEvent[];
-}
-
-export interface YearRanking {
-  year: number;
-  title: { en: string; ja: string };
-  ranks: Rank[];
-}
-
 export interface Strata {
+  /** Outside evaluations and the agents they rate; rankings are computed from them, newest year first. */
+  rated: RatedAgent[];
+  evaluations: Evaluation[];
   rankings: YearRanking[];
   events: StrataEvent[];
   series: Series[];
@@ -437,44 +425,62 @@ function loadAgents(p: Problems, today: string): Strata["agents"] {
   return { checked: raw?.checked, makers: [...makers.values()], agents };
 }
 
-function loadRankings(p: Problems, events: StrataEvent[], agents: Agent[]): YearRanking[] {
-  const path = join(DATA, "rankings.yaml");
-  if (!existsSync(path)) {
-    p.add("rankings.yaml", "missing; the front page and /rankings/ need at least one year");
-    return [];
+function loadEvaluations(p: Problems, today: string, agents: Agent[]): Pick<Strata, "rated" | "evaluations" | "rankings"> {
+  const path = join(DATA, "evaluations.yaml");
+  const raw = existsSync(path) ? (read(path) as any) : undefined;
+  if (!raw?.evaluations?.length) {
+    p.add("evaluations.yaml", "missing or empty; the front page and /rankings/ need at least one year");
+    return { rated: [], evaluations: [], rankings: [] };
   }
-  const byId = new Map(events.map((e) => [e.id, e]));
   const agentIds = new Set(agents.map((a) => a.id));
   const logos = new Set(readdirSync(join(ROOT, "src/assets/logos")).map((f) => f.replace(/\.\w+$/, "")));
-  const years = new Set<number>();
-  const out: YearRanking[] = ((read(path) as any) ?? []).map((y: any, i: number) => {
-    const at = `rankings.yaml ${y?.year ?? `#${i + 1}`}`;
-    if (!Number.isInteger(y?.year)) p.add(at, "bad year");
-    if (years.has(y?.year)) p.add(at, "duplicate year");
-    years.add(y?.year);
-    if (!str(y?.title_en) || !str(y?.title_ja)) p.add(at, "needs title_en and title_ja");
-    if (!Array.isArray(y?.ranks) || !y.ranks.length || y.ranks.length > 10) p.add(at, "needs 1 to 10 ranks");
-    const keys = new Set<string>();
-    const ranks: Rank[] = (y?.ranks ?? []).map((r: any) => {
-      const rat = `${at} ${r?.key}`;
-      for (const k of ["key", "name", "logo", "why_en", "why_ja"]) if (!str(r?.[k])) p.add(rat, `missing ${k}`);
-      if (keys.has(r?.key)) p.add(rat, "ranked twice");
-      keys.add(r?.key);
-      if (!logos.has(r?.logo)) p.add(rat, `no logo ${r?.logo} in src/assets/logos/`);
-      if (r?.agent !== undefined && !agentIds.has(r.agent)) p.add(rat, `unknown agent ${r.agent}`);
-      if (!r?.entries?.length) p.add(rat, "needs at least one entry");
-      const entries = (r?.entries ?? []).flatMap((id: string) => {
-        const e = byId.get(id);
-        if (!e) p.add(rat, `no entry ${id}`);
-        else if (!e.date.startsWith(`${y.year}-`)) p.add(rat, `entry ${id} is not from ${y.year}`);
-        return e ? [e] : [];
-      });
-      return { key: r?.key, name: r?.name, logo: r?.logo, agent: r?.agent, why: { en: r?.why_en, ja: r?.why_ja }, entries };
-    });
-    return { year: y?.year, title: { en: y?.title_en, ja: y?.title_ja }, ranks };
+  const rated: RatedAgent[] = Object.entries<any>(raw.agents ?? {}).map(([key, a]) => {
+    const at = `evaluations.yaml agents.${key}`;
+    if (!str(a?.name)) p.add(at, "missing name");
+    if (!GROUPS.includes(a?.group)) p.add(at, `bad group ${a?.group}`);
+    if (a?.logo !== undefined && !logos.has(a.logo)) p.add(at, `no logo ${a.logo} in src/assets/logos/`);
+    if (a?.agent !== undefined && !agentIds.has(a.agent)) p.add(at, `unknown agent ${a.agent}`);
+    return { key, name: a?.name, names: a?.names ?? {}, group: a?.group, logo: a?.logo, agent: a?.agent };
   });
-  if (!out.length) p.add("rankings.yaml", "needs at least one year");
-  return out.sort((a, b) => b.year - a.year);
+  const keys = new Set(rated.map((a) => a.key));
+  const used = new Set<string>();
+  const ids = new Set<string>();
+  const evaluations: Evaluation[] = raw.evaluations.map((e: any, i: number) => {
+    const at = `evaluations.yaml ${e?.id ?? `#${i + 1}`}`;
+    for (const k of ["id", "publisher", "title_en", "title_ja", "evidence"]) if (!str(e?.[k])) p.add(at, `missing ${k}`);
+    if (ids.has(e?.id)) p.add(at, "duplicate id");
+    ids.add(e?.id);
+    if (!Number.isInteger(e?.year) || e.year > Number(today.slice(0, 4))) p.add(at, `bad year ${e?.year}`);
+    if (!EVALUATION_KINDS.includes(e?.kind)) p.add(at, `bad kind ${e?.kind}`);
+    if (!["%", "people", "points"].includes(e?.unit)) p.add(at, `bad unit ${e?.unit}`);
+    if (!/^https:\/\//.test(e?.source ?? "")) p.add(at, "source must be an https URL");
+    if (str(e?.note_en) !== str(e?.note_ja)) p.add(at, "needs note_en and note_ja together");
+    const results = e?.results ?? {};
+    if (Object.keys(results).length < 2) p.add(at, "needs at least two results");
+    for (const [k, v] of Object.entries(results)) {
+      if (!keys.has(k)) p.add(at, `unknown agent ${k}`);
+      if (typeof v !== "number" || v < 0 || (e.unit === "%" && v > 100)) p.add(at, `bad value for ${k}: ${v}`);
+      used.add(k);
+    }
+    return {
+      id: e?.id,
+      year: e?.year,
+      kind: e?.kind,
+      publisher: e?.publisher,
+      title: { en: e?.title_en, ja: e?.title_ja },
+      respondents: e?.respondents,
+      unit: e?.unit,
+      source: e?.source,
+      evidence: e?.evidence,
+      note: str(e?.note_en) ? { en: e.note_en, ja: e.note_ja } : undefined,
+      results,
+    };
+  });
+  for (const k of keys) if (!used.has(k)) p.add(`evaluations.yaml agents.${k}`, "no evaluation rates it");
+  const years = [...new Set(evaluations.map((e) => e.year))].sort((a, b) => b - a);
+  const rankings = years.flatMap((y) => GROUPS.map((g) => rankYear(y, g, rated, evaluations))).filter((r) => r.ranks.length > 1);
+  for (const r of rankings) for (const x of r.ranks) if (!x.logo) p.add(`evaluations.yaml agents.${x.key}`, `ranked in ${r.year}, so it needs a logo`);
+  return { rated, evaluations, rankings };
 }
 
 function loadNotes(p: Problems): Note[] {
@@ -499,7 +505,7 @@ export function load(today = new Date().toISOString().slice(0, 10)): { data: Str
     matrix: loadMatrix(p, today),
     notes: loadNotes(p),
     agents,
-    rankings: loadRankings(p, events, agents.agents),
+    ...loadEvaluations(p, today, agents.agents),
   };
   return { data, problems: p.list };
 }
