@@ -41,6 +41,7 @@ let quotes: Quote[] = [
   ...data.agents.makers.filter((m) => m.country).map((m) => ({ where: `maker ${m.id}`, source: m.source!, evidence: m.evidence!, browser: m.browser })),
   ...data.agents.agents.flatMap((a) => a.plans.map((pl) => ({ where: `agent ${a.id}/${pl.name}`, source: pl.source, evidence: pl.evidence, browser: pl.browser }))),
   ...data.evaluations.map((e) => ({ where: `evaluation ${e.id}`, source: e.source, evidence: e.evidence })),
+  ...data.map.relations.flatMap((r) => [r, ...r.also].map((q) => ({ where: `relation ${r.from} > ${r.to}`, source: q.source, evidence: q.evidence }))),
   ...data.agents.agents.filter((a) => a.note?.evidence).map((a) => ({ where: `agent ${a.id} note`, source: a.note!.source!, evidence: a.note!.evidence! })),
 ];
 

@@ -31,7 +31,7 @@ For each quote listed, open the page. If the wording moved, copy the new phrase.
 ## When "Agents to add or update" opens
 
 - A name that is not here: apply the rule in [entries.md](entries.md#adding-an-agent), then add a row or a reason.
-- A page that may announce a closing or merger: read it. Update the row (note, price, maker), or move it to `data/agents-skipped.yaml` if it is gone. Then put the phrase in the row's `ending_checked` so it is not reported again.
+- A page that may announce a closing or merger: read it. Update the row (note, price, maker), or move it to `data/agents-skipped.yaml` if it is gone. If someone bought it, add that to `data/relations.yaml`. Then put the phrase in the row's `ending_checked` so it is not reported again.
 - A list that could not be read: the site changed. Fix its pattern in `scripts/coverage.ts`, or replace the list.
 
 ## Each quarter
@@ -40,6 +40,7 @@ For each quote listed, open the page. If the wording moved, copy the new phrase.
 - Look at blank cells in `data/matrix.yaml` (the support table). Client release notes are the source; a cell with only a current docs page gets `date_precision: observed`.
 - Check whether a new client or capability belongs in the table, and whether a series has a new annual value (Stack Overflow survey in summer, Pew, McKinsey/AI Index in spring).
 - Re-read the prices in `data/agents.yaml` and set `checked` to the day you did. `verify.ts` catches a changed price only where its quote changed; open the entries with `browser: true` or `unread` by hand. The weekly check covers coding agents well and little else, because no machine-readable list of the others was found. Search by hand for new assistants, app builders, research, support, voice and business agents, and compare with the table.
+- Re-read `data/relations.yaml`: deals that were announced and may have closed or fallen through, and buyers or forks of agents added since. Each tie in the file needs its sentence to still be true. See [entries.md](entries.md#adding-a-relation).
 - Look at `data/sources.yaml`: a feed that returned nothing for three months may have moved; a place that supplied two one-off entries deserves a feed.
 
 ## Each January
