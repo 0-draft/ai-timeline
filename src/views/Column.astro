@@ -13,7 +13,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = UI[lang];
-const { events, notes, matrix, series } = strata();
+const { events, notes, matrix, series, agents } = strata();
 
 const today = new Date().toISOString().slice(0, 10);
 const first = events.length ? quarterOf(events[0].date) : quarterOf(today);
@@ -33,6 +33,14 @@ const latest = newest.slice(0, 6);
 const latestWeek = isoWeek(newest[0].date);
 // The other ways into the same record, each by the question it answers.
 const ways = [
+  {
+    href: "agents/",
+    title: { en: "Which AI agent does what, and what does it cost?", ja: "どの AI エージェントが何に使えて、いくらか" },
+    text: {
+      en: `${agents.agents.length} products with their use, maker, country and monthly price.`,
+      ja: `${agents.agents.length} 製品の用途、開発元、国、月額を一覧に。`,
+    },
+  },
   {
     href: "matrix/",
     title: { en: "Which AI clients support MCP, and how do they sign in?", ja: "どの AI クライアントが MCP に対応し、どうサインインするか" },
@@ -278,8 +286,8 @@ const payload = Object.fromEntries(
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 1rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem 2rem;
   }
 
   .ways a {

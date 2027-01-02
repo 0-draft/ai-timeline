@@ -18,6 +18,8 @@ interface Quote {
   where: string;
   source: string;
   evidence: string;
+  /** The page needs a browser, so a phrase missing from the fetched text says nothing. */
+  browser?: boolean;
 }
 
 const args = process.argv.slice(2);
@@ -36,18 +38,23 @@ let quotes: Quote[] = [
   ...data.events.filter((e) => e.evidence).map((e) => ({ where: `event ${e.id}`, source: e.source, evidence: e.evidence! })),
   ...data.series.flatMap((s) => s.points.map((p) => ({ where: `series ${s.id} ${p.date}`, source: p.source, evidence: p.evidence }))),
   ...data.matrix.cells.map((c) => ({ where: `matrix ${c.client}/${c.capability}`, source: c.source, evidence: c.evidence })),
+  ...data.agents.makers.filter((m) => m.country).map((m) => ({ where: `maker ${m.id}`, source: m.source!, evidence: m.evidence!, browser: m.browser })),
+  ...data.agents.agents.flatMap((a) => a.plans.map((pl) => ({ where: `agent ${a.id}/${pl.name}`, source: pl.source, evidence: pl.evidence, browser: pl.browser }))),
+  ...data.agents.agents.filter((a) => a.note?.evidence).map((a) => ({ where: `agent ${a.id} note`, source: a.note!.source!, evidence: a.note!.evidence! })),
 ];
 
 const ref = flag("--diff");
 if (ref) {
   const old = new Set<string>();
   const files = execFileSync("git", ["ls-tree", "-r", "--name-only", ref, "data/"], { encoding: "utf8" }).split("\n").filter((f) => f.endsWith(".yaml"));
-  const walk = (v: unknown): void => {
-    if (Array.isArray(v)) v.forEach(walk);
+  // A plan in agents.yaml without its own source uses its agent's.
+  const walk = (v: unknown, outer?: string): void => {
+    if (Array.isArray(v)) v.forEach((x) => walk(x, outer));
     else if (v && typeof v === "object") {
       const o = v as Record<string, unknown>;
-      if (typeof o.source === "string" && typeof o.evidence === "string") old.add(`${o.source}\n${o.evidence}`);
-      Object.values(o).forEach(walk);
+      const source = typeof o.source === "string" ? o.source : outer;
+      if (source && typeof o.evidence === "string") old.add(`${source}\n${o.evidence}`);
+      Object.values(o).forEach((x) => walk(x, source));
     }
   };
   for (const f of files) walk(parse(execFileSync("git", ["show", `${ref}:${f}`], { encoding: "utf8" })));
@@ -68,7 +75,9 @@ for (const q of quotes) {
     unreachable.push({ ...q, why: page.error ?? `HTTP ${page.status}` });
     continue;
   }
-  if (!normalise(page.text).includes(phrase(q.evidence))) missing.push(q);
+  if (normalise(page.text).includes(phrase(q.evidence))) continue;
+  if (q.browser) unreachable.push({ ...q, why: "needs a browser" });
+  else missing.push(q);
 }
 
 const lines: string[] = [];

@@ -1,4 +1,4 @@
-import type { Track } from "./data.ts";
+import type { Audience, Country, Track, Use } from "./data.ts";
 
 export type Lang = "en" | "ja";
 
@@ -58,6 +58,40 @@ export const KIND_LABEL: Record<string, Record<Lang, string>> = {
   standard: { en: "Standard", ja: "標準" },
 };
 
+export const USE_LABEL: Record<Use, Record<Lang, string>> = {
+  general: { en: "Everyday work", ja: "なんでも" },
+  coding: { en: "Coding", ja: "開発" },
+  review: { en: "Code review", ja: "コードレビュー" },
+  apps: { en: "Making apps without code", ja: "コードなしのアプリ作り" },
+  research: { en: "Research", ja: "調べもの" },
+  secretary: { en: "Email and calendar", ja: "メールと予定" },
+  automation: { en: "Automating work", ja: "業務の自動化" },
+  support: { en: "Customer support", ja: "問い合わせ対応" },
+  voice: { en: "Phone and voice", ja: "電話と音声" },
+  browser: { en: "Operating screens", ja: "画面の操作" },
+  platform: { en: "Building agents", ja: "エージェント開発" },
+};
+
+export const AUDIENCE_LABEL: Record<Audience, Record<Lang, string>> = {
+  personal: { en: "Individuals", ja: "個人" },
+  developer: { en: "Developers", ja: "開発者" },
+  team: { en: "Teams", ja: "チーム" },
+  enterprise: { en: "Large companies", ja: "大企業" },
+};
+
+export const COUNTRY_LABEL: Record<Country, Record<Lang, string>> = {
+  US: { en: "United States", ja: "アメリカ" },
+  CN: { en: "China", ja: "中国" },
+  FR: { en: "France", ja: "フランス" },
+  DE: { en: "Germany", ja: "ドイツ" },
+  NL: { en: "Netherlands", ja: "オランダ" },
+  SE: { en: "Sweden", ja: "スウェーデン" },
+  IL: { en: "Israel", ja: "イスラエル" },
+  AU: { en: "Australia", ja: "オーストラリア" },
+  JP: { en: "Japan", ja: "日本" },
+  SG: { en: "Singapore", ja: "シンガポール" },
+};
+
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function fmtDate(date: string, lang: Lang, precision: "day" | "month" | "year" = "day"): string {
@@ -81,7 +115,7 @@ export const UI = {
   en: {
     siteName: "AI timeline",
     tagline: "AI products, how people use them, and how agents sign in and get permission, recorded week by week since 2022.",
-    nav: { column: "Timeline", matrix: "MCP client support", numbers: "Numbers", weeks: "Weekly", topics: "Topics", about: "Method" },
+    nav: { column: "Timeline", agents: "AI agents", matrix: "MCP client support", numbers: "Numbers", weeks: "Weekly", topics: "Topics", about: "Method" },
     otherLang: "日本語",
     newestTop: "Newest at the top. A quarter gets taller when more happened in it.",
     filter: "Show",
@@ -94,6 +128,8 @@ export const UI = {
     asOf: "As of",
     matrixLead:
       "Which AI clients can talk to MCP servers, and how they sign in to them. Drag the date to watch support spread. A question mark means no source was found, not that the feature is missing.",
+    agentsLead:
+      "What each agent is for, who makes it, where the maker is based, and what it costs a month. Every price links to the page it was read from.",
     cellsFilled: "Supported features across all clients",
     numbersLead: "Figures as their publishers reported them. Each point links to the page it came from.",
     weeksLead: "Every week that has entries. Future weeks are added as they are recorded.",
@@ -117,7 +153,7 @@ export const UI = {
   ja: {
     siteName: "AI timeline",
     tagline: "AI のプロダクト、使われ方、そしてエージェントの認証と認可。2022 年からの変化を週ごとに記録しています。",
-    nav: { column: "年表", matrix: "MCP クライアント対応表", numbers: "数字", weeks: "週ごと", topics: "トピック", about: "方法" },
+    nav: { column: "年表", agents: "AI エージェント", matrix: "MCP クライアント対応表", numbers: "数字", weeks: "週ごと", topics: "トピック", about: "方法" },
     otherLang: "English",
     newestTop: "新しいものが上。その四半期に起きたことが多いほど縦に長くなります。",
     filter: "表示",
@@ -130,6 +166,7 @@ export const UI = {
     asOf: "時点",
     matrixLead:
       "どの AI クライアントが MCP サーバーにつながり、どうやってサインインするか。日付を動かすと対応が広がっていく様子が見えます。「?」は出典が見つかっていないという意味で、未対応とは限りません。",
+    agentsLead: "どのエージェントが何に向いていて、どの国の誰が作り、月いくらかかるか。価格はすべて、読み取った元のページにリンクしています。",
     cellsFilled: "全クライアントで対応済みの機能の数",
     numbersLead: "発表元が公表した数字そのままです。各点から元のページに飛べます。",
     weeksLead: "記録がある週の一覧。これからの週も記録した分だけ増えていきます。",
