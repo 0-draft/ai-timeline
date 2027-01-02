@@ -8,7 +8,14 @@ interface Props {
 const { lang } = Astro.props;
 const ja = lang === "ja";
 const t = UI[lang];
-const { rankings } = strata();
+const { rankings, agents } = strata();
+
+// Say so when the product is now sold under another name (Cursor is on Grok's row).
+function soldAs(r: Rank): string {
+  const a = agents.agents.find((x) => x.id === r.agent);
+  if (!a || r.name.includes(a.name) || a.includes.includes(r.name)) return "";
+  return ja ? `現在は ${a.name} の一部` : `Now part of ${a.name}`;
+}
 
 const files = import.meta.glob<string>("../assets/logos/*", { eager: true, query: "?url", import: "default" });
 const logoOf = new Map(Object.entries(files).map(([path, src]) => [path.split("/").pop()!.replace(/\.\w+$/, ""), src]));
@@ -88,7 +95,7 @@ function change(year: number, r: Rank, place: number): string {
             <div class="body">
               <h3>
                 {r.agent ? <a href={`${href(lang, "agents/")}#${r.agent}`}>{r.name}</a> : r.name}
-                <span class="change">{change(y.year, r, i + 1)}</span>
+                <span class="change">{[change(y.year, r, i + 1), soldAs(r)].filter(Boolean).join(ja ? "、" : ", ")}</span>
               </h3>
               <p class="why">{r.why[lang]}</p>
               <ul>

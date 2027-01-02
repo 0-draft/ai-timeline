@@ -72,8 +72,8 @@
       name: Devin
       logo: devin
       agent: devin
-      why_en: "Two years after the famous demo, its maker crossed $1 billion in run-rate revenue. Patience paid off."
-      why_ja: "あの有名なデモから 2 年、開発元の年換算売上が 10 億ドルを超えた。粘り勝ち。"
+      why_en: "Its maker says it crossed $1 billion in run-rate revenue, less than two years after Devin went on general sale."
+      why_ja: "一般提供から 2 年足らずで、開発元の年換算売上が 10 億ドルを超えたという。"
       entries:
         - 2026-09-25-cognition-maker-of-devin-crosses-1b-in-run-rate
     - key: cursor
@@ -115,6 +115,7 @@
       why_ja: "2 月にプレビュー、11 月には年換算 10 億ドル。OpenAI は 4 月に自前のターミナル型で追いかけた。"
       entries:
         - 2025-02-24-anthropic-releases-claude-37-sonnet-and-previews
+        - 2025-04-16-openai-open-sources-codex-cli-a-terminal-coding
         - 2025-12-03-claude-code-reaches-1b-in-run-rate-revenue
     - key: cursor
       name: Cursor
@@ -222,8 +223,8 @@
       name: Claude
       logo: claude
       agent: claude
-      why_en: "Artifacts made output something you could use, and computer use let a model move the mouse. Clumsy, but first."
-      why_ja: "Artifacts で出力がそのまま使えるものになり、computer use でモデルがマウスを動かした。不器用だが、先に出した。"
+      why_en: "Artifacts made output something you could use, and computer use let a model move the mouse. Clumsy, and Anthropic said so itself."
+      why_ja: "Artifacts で出力がそのまま使えるものになり、computer use でモデルがマウスを動かした。動きはぎこちなく、Anthropic 自身もそう認めていた。"
       entries:
         - 2024-06-21-anthropic-releases-claude-35-sonnet-and-artifact
         - 2024-10-22-anthropic-releases-computer-use-in-public-beta
@@ -279,7 +280,7 @@
       name: AutoGPT
       logo: autogpt
       why_en: "It made \"agent\" a word people used. Getting it to finish anything was another matter."
-      why_ja: "「エージェント」という言葉を広めた張本人。最後までやり切れるかは別の話だった。"
+      why_ja: "「エージェント」という言葉を広めた。最後までやり切れるかは別の話だった。"
       entries:
         - 2023-04-12-autogpt-publishes-its-first-release-v010
     - key: copilot

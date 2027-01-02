@@ -193,8 +193,8 @@
   subject: autogpt
   title_en: "AutoGPT publishes its first release, v0.1.0"
   title_ja: "AutoGPT が最初のリリース v0.1.0 を公開"
-  summary_en: "The open source project, then named Auto-GPT, tags its first release on GitHub. Version 0.2.0 follows three days later with web browsing through Selenium."
-  summary_ja: "当時 Auto-GPT という名前だったオープンソースのプロジェクトが、GitHub で最初のリリースを出した。3 日後の 0.2.0 では Selenium による Web 閲覧が入った。"
+  summary_en: "The open source project, then named Auto-GPT, tags its first release on GitHub."
+  summary_ja: "当時 Auto-GPT という名前だったオープンソースのプロジェクトが、GitHub で最初のリリースを出した。"
   source: https://github.com/Significant-Gravitas/AutoGPT/releases/tag/v0.1.0
   evidence: "to master since this release v0.1.0 16b37ff First release"
   tags:
