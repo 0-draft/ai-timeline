@@ -1,3 +1,5 @@
+<img src="assets/logo.png" alt="A rabbit staring at a big red pocket watch" width="150" align="right">
+
 # AI timeline
 
 A dated record of AI products, how people use them, their security incidents, and how agents authenticate and get authorized. Each entry has a source and a phrase quoted from it. New entries are added every week.
