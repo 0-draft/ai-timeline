@@ -133,6 +133,8 @@ export async function fetchText(url: string, timeoutMs = 25000): Promise<Fetched
     }
     const body = decode(new Uint8Array(await res.arrayBuffer()), type);
     const text = /html|xml/.test(type) || /^\s*</.test(body) ? htmlToText(body) : body;
+    // Bot checks can answer 202 with an empty page, which says nothing about the quote.
+    if (res.ok && !text) return { ok: false, status: res.status, text, error: `HTTP ${res.status} with an empty page` };
     return { ok: res.ok, status: res.status, text };
   } catch (e) {
     return { ok: false, status: 0, text: "", error: (e as Error).message };
