@@ -648,8 +648,8 @@
   track: usage
   kind: milestone
   subject: lovable-projects
-  title_en: "Lovable says over 100,000 projects are started on it every day"
-  title_ja: "Lovable で毎日 10 万件超のプロジェクトが作られる"
+  title_en: "Lovable says over 100,000 projects are built on it every day"
+  title_ja: "Lovable「毎日 10 万件超のプロジェクトが作られている」"
   summary_en: "Raising $330 million at a $6.6 billion valuation, Lovable reports more than 25 million projects created in its first year."
   summary_ja: "評価額 66 億ドルで 3.3 億ドルを調達し、最初の 1 年で 2,500 万件超のプロジェクトが作られたと述べた。"
   source: https://lovable.dev/blog/series-b

@@ -1650,8 +1650,8 @@
   title_ja: "OpenClaw が正式名に。GitHub スターは 10 万超"
   summary_en: "Peter Steinberger's open source agent, earlier called Clawd and Moltbot, runs on the user's own machine and works from chat apps such as WhatsApp and Slack."
   summary_ja: "Peter Steinberger のオープンソースのエージェント。旧名は Clawd、Moltbot。利用者自身のマシンで動き、WhatsApp や Slack などのチャットから使う。"
-  context_en: "It began as a weekend project two months earlier. Within days researchers reported a one-click token theft and hundreds of malicious skills on its ClawHub registry."
-  context_ja: "2 か月前に週末の開発として始まった。数日後には、ワンクリックでのトークン窃取と、ClawHub に並ぶ数百の悪意あるスキルが報告された。"
+  context_en: "It began as a weekend project two months earlier."
+  context_ja: "2 か月前に週末の開発として始まった。"
   source: https://openclaw.ai/blog/introducing-openclaw
   evidence: "now has over 100,000 GitHub stars and drew 2 million visitors in a single week"
   tags:
