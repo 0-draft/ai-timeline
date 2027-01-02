@@ -11,7 +11,7 @@
 import { writeFileSync } from "node:fs";
 import { load } from "../src/lib/data.ts";
 import { agentKey } from "../src/lib/names.ts";
-import { fetchText } from "./lib/text.ts";
+import { fetchText, pool } from "./lib/text.ts";
 
 interface List {
   name: string;
@@ -104,21 +104,28 @@ if (broken.length) lines.push(`## Lists that could not be read (${broken.length}
 // look, `ending_checked` in the row records the phrase that was seen.
 const ENDING = /\b(?:is|are) (?:joining|shutting down|being discontinued|being sunset)\b|\b(?:has|have) (?:joined|been acquired by|been discontinued)\b|\bwill (?:shut down|be discontinued|be retired|no longer be available)\b|\bnow part of\b|\bpart of OpenAI\b/gi;
 const ending: string[] = [];
-const queue = [...agents];
-await Promise.all(
-  Array.from({ length: 8 }, async () => {
-    for (let a = queue.shift(); a; a = queue.shift()) {
-      const page = await fetchText(a.source);
-      const text = page.text.replace(/\s+/g, " ");
-      for (const m of text.matchAll(ENDING)) {
-        const phrase = text.slice(Math.max(0, m.index - 50), m.index + m[0].length + 50).trim();
-        if (a.endingChecked.some((p) => phrase.includes(p))) continue;
-        ending.push(`- ${a.name}: "${phrase}" on <${a.source}>`);
-      }
-    }
-  }),
-);
+const gone: string[] = [];
+const unread: string[] = [];
+await pool(agents, 8, async (a) => {
+  const page = await fetchText(a.source);
+  if (!page.ok) {
+    const line = `- ${a.name}: <${a.source}> (${page.status ? `HTTP ${page.status}` : "no answer"})`;
+    (page.status === 404 || page.status === 410 ? gone : unread).push(line);
+    return;
+  }
+  const text = page.text.replace(/\s+/g, " ");
+  for (const m of text.matchAll(ENDING)) {
+    const phrase = text.slice(Math.max(0, m.index - 50), m.index + m[0].length + 50).trim();
+    if (a.endingChecked.some((p) => phrase.includes(p))) continue;
+    ending.push(`- ${a.name}: "${phrase}" on <${a.source}>`);
+  }
+});
+if (gone.length) lines.push(`## Product pages that are gone (${gone.length})`, "", "The product may have closed, or its page moved.", "", ...gone, "");
 if (ending.length) lines.push(`## May be closing or merging (${ending.length})`, "", "Read the page. Update the row, or add the phrase to its `ending_checked` if it is about something else.", "", ...ending, "");
+
+// Some vendors refuse scripts, so a few unread pages are normal. Many mean the check saw nothing.
+if (unread.length > agents.length / 5) lines.push(`## Too many product pages could not be read (${unread.length} of ${agents.length})`, "", ...unread, "");
+else if (unread.length) console.log(`not read, ${unread.length} of ${agents.length} product pages:\n${unread.join("\n")}\n`);
 
 const report = lines.join("\n") || "Every agent on the lists is a row or has a reason.";
 console.log(report);

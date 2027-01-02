@@ -11,7 +11,7 @@ What runs by itself, and what a person (or Claude Code in this repo) has to do.
 | Every PR        | `pr-checks.yml`      | Schema, type check, build, and `verify.ts --diff` on the quotes the PR adds                    |
 | Every PR        | `claude-review.yml`  | Reads each changed entry against its source and the rules in `CLAUDE.md`; posts findings       |
 | Sunday 04:40    | `verify-quotes.yml`  | Re-checks every quote; opens or updates the "Quotes no longer on their pages" issue            |
-| Sunday 05:20    | `agent-coverage.yml` | Compares the agents table with the ACP registry, Artificial Analysis, Terminal-Bench and OpenRouter, and looks for closing or merger notices on each product page; opens, updates or closes the "Agents to add or update" issue |
+| Sunday 05:20    | `agent-coverage.yml` | Compares the agents table with the ACP registry, Artificial Analysis, Terminal-Bench and OpenRouter, and looks for missing product pages and closing or merger notices on them; opens, updates or closes the "Agents to add or update" issue |
 | Push to main    | `deploy-pages.yml`   | Builds and deploys the site; also weekly so the current quarter moves on                       |
 
 The weekly job needs a `CLAUDE_CODE_OAUTH_TOKEN` secret (`claude setup-token`) and "Allow GitHub Actions to create and approve pull requests" turned on in the repository settings.
