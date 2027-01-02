@@ -2057,3 +2057,29 @@
     - sdk
     - swift
     - oauth
+- date: 2025-12-29
+  track: products
+  kind: agent
+  subject: manus
+  title_en: Manus says it is joining Meta
+  title_ja: Manus が Meta への合流を発表
+  summary_en: Manus announced it is joining Meta. It said it would keep selling its subscription through its own app and website, and keep operating from Singapore.
+  summary_ja: Manus が Meta に加わると発表した。サブスクリプションは自社のアプリとサイトで売り続け、拠点もシンガポールのままとしている。
+  context_en: Manus announced in September 2026 that it had resumed independent operations.
+  context_ja: 2026 年 9 月、Manus は独立した運営に戻ったと発表した。
+  source: https://manus.im/blog/manus-joins-meta-for-next-era-of-innovation
+  evidence: "The news is out, and it's big: Manus is joining Meta"
+  tags: [manus, m-and-a]
+- date: 2026-09-01
+  track: products
+  kind: agent
+  subject: manus
+  title_en: Manus says it is independent again
+  title_ja: Manus が独立した運営に戻ったと発表
+  summary_en: Manus said it has formally resumed independent operations, led by its founding team. Some users had to back up and restore their data and lost access for a time.
+  summary_ja: Manus が、創業チームの主導で正式に独立した運営へ戻ったと発表した。一部のユーザーはデータのバックアップと復元が必要になり、一時的に使えなくなった。
+  context_en: It had announced in December 2025 that it was joining Meta. This post does not mention Meta.
+  context_ja: 2025 年 12 月には Meta への合流を発表していた。今回の記事は Meta に触れていない。
+  source: https://manus.im/blog/manus-resumes-independent-operations
+  evidence: Manus has formally resumed independent operations. Our founding team will continue to lead the company
+  tags: [manus, m-and-a]
